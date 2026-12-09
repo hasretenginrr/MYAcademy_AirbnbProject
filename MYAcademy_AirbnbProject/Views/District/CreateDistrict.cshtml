@@ -1,15 +1,15 @@
 ﻿@using MYAcademy_AirbnbProject.Dtos.DistrictDtos
 @model CreateDistrictDto
 @{
-    ViewData["Title"] = "Yeni Şehir";
+    ViewData["Title"] = "Yeni Bölge";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
 <style>
     /* =====================================================================
-               [CSS] CreateDistrict — sadece bu sayfaya ait stiller
-               (Genel .card, .btn, .badge vb. layout CSS'inden gelir)
-               ===================================================================== */
+           [CSS] CreateDistrict — sadece bu sayfaya ait stiller
+           (Genel .card, .btn, .badge vb. layout CSS'inden gelir)
+           ===================================================================== */
     .cc-grid {
         display: grid;
         grid-template-columns: minmax(0,1fr) 340px;
@@ -21,12 +21,6 @@
         padding: 20px;
         display: grid;
         gap: 18px
-    }
-
-    .cc-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px
     }
 
     .cc-field {
@@ -277,20 +271,6 @@
             font-weight: 600
         }
 
-    .cc-pv-country {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        margin-top: 3px;
-        font-size: 13px;
-        color: var(--muted)
-    }
-
-        .cc-pv-country svg {
-            width: 14px;
-            height: 14px
-        }
-
     .cc-pv-desc {
         margin: 10px 0 0;
         font-size: 13.5px;
@@ -317,10 +297,6 @@
     }
 
     @@media (max-width:640px) {
-        .cc-row {
-            grid-template-columns: 1fr
-        }
-
         .cc-body {
             padding: 16px 14px
         }
@@ -339,60 +315,37 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Şehir</h1>
-        <p>Konaklamaların listeleneceği yeni bir şehir ekleyin.</p>
+        <h1>Yeni Bölge</h1>
+        <p>Konaklamaların listeleneceği yeni bir bölge ekleyin.</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="DistrictList">← Şehir Listesi</a>
+        <a class="cc-cancel" asp-action="DistrictList">← Bölge Listesi</a>
     </div>
 </section>
 
 <div class="cc-grid">
 
     <!-- ▼▼▼ Form ▼▼▼ -->
-    <form class="card" asp-action="CreateDistrict" method="post" aria-labelledby="cityFormTitle">
+    <form class="card" asp-action="CreateDistrict" method="post" aria-labelledby="districtFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="cityFormTitle">Şehir Bilgileri</h2>
+            <h2 id="districtFormTitle">Bölge Bilgileri</h2>
             <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
         </div>
 
         <div class="cc-body">
             <div asp-validation-summary="ModelOnly" class="cc-err"></div>
 
-            <div class="cc-row">
-                <div class="cc-field">
-                    <label asp-for="DistrictName">Şehir Adı<span class="req">*</span></label>
-                    <input asp-for="DistrictName" class="cc-input" placeholder="Örn. Antalya" maxlength="60" required autocomplete="off" />
-                    <span asp-validation-for="DistrictName" class="cc-err"></span>
-                </div>
-
-                <div class="cc-field">
-                    <label asp-for="CountryName">Ülke<span class="req">*</span></label>
-                    <div class="cc-input-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z" /></svg>
-                        <input asp-for="CountryName" class="cc-input" placeholder="Örn. Türkiye" list="countryOptions" maxlength="60" required autocomplete="off" />
-                    </div>
-                    <datalist id="countryOptions">
-                        <option value="Türkiye"></option>
-                        <option value="Yunanistan"></option>
-                        <option value="İtalya"></option>
-                        <option value="İspanya"></option>
-                        <option value="Fransa"></option>
-                        <option value="Almanya"></option>
-                        <option value="Hollanda"></option>
-                        <option value="Portekiz"></option>
-                        <option value="Birleşik Krallık"></option>
-                        <option value="Amerika Birleşik Devletleri"></option>
-                    </datalist>
-                    <span asp-validation-for="CountryName" class="cc-err"></span>
-                </div>
+            <div class="cc-field">
+                <label asp-for="DistrictName">Bölge Adı<span class="req">*</span></label>
+                <input asp-for="DistrictName" class="cc-input" placeholder="Örn. Keşan" maxlength="60" required autocomplete="off" />
+                <span asp-validation-for="DistrictName" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
                 <label asp-for="Description">Açıklama</label>
-                <textarea asp-for="Description" class="cc-input" rows="4" maxlength="500" placeholder="Şehri misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…"></textarea>
+                <textarea asp-for="Description" class="cc-input" rows="4" maxlength="500" placeholder="Bölgeyi misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…"></textarea>
                 <div class="cc-hint">
-                    <span>Şehir sayfasında ve kartlarda gösterilir.</span>
+                    <span>Bölge sayfasında ve kartlarda gösterilir.</span>
                     <span><span id="descCount">0</span>/500</span>
                 </div>
                 <span asp-validation-for="Description" class="cc-err"></span>
@@ -402,7 +355,7 @@
                 <label asp-for="ImageUrl">Kapak Görseli URL</label>
                 <div class="cc-input-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
-                    <input asp-for="ImageUrl" type="url" class="cc-input" placeholder="https://…/antalya.jpg" autocomplete="off" />
+                    <input asp-for="ImageUrl" type="url" class="cc-input" placeholder="https://…/kesan.jpg" autocomplete="off" />
                 </div>
                 <div class="cc-hint">
                     <span id="imgHint">Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür.</span>
@@ -413,7 +366,7 @@
             <label class="cc-switch" for="IsActive">
                 <span>
                     <b>Yayında</b>
-                    <small>Kapalıysa şehir sitede listelenmez, sadece panelde görünür.</small>
+                    <small>Kapalıysa bölge sitede listelenmez, sadece panelde görünür.</small>
                 </span>
                 <input asp-for="IsActive" type="checkbox" role="switch" />
             </label>
@@ -423,7 +376,7 @@
             <a class="cc-cancel" asp-action="DistrictList">Vazgeç</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Şehri Kaydet
+                Bölgeyi Kaydet
             </button>
         </div>
     </form>
@@ -441,11 +394,7 @@
                 <span class="cc-pv-status" id="pvStatus"></span>
             </div>
             <div class="cc-pv-body">
-                <h3 id="pvName">Şehir adı</h3>
-                <div class="cc-pv-country">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
-                    <span id="pvCountry">Ülke</span>
-                </div>
+                <h3 id="pvName">Bölge adı</h3>
                 <p class="cc-pv-desc" id="pvDesc">Açıklama burada görünecek.</p>
             </div>
         </div>
@@ -455,7 +404,7 @@
 <script>
     (function () {
         var $ = function (id) { return document.getElementById(id); };
-        var nameIn = $("DistrictName"), countryIn = $("CountryName"), descIn = $("Description"),
+        var nameIn = $("DistrictName"), descIn = $("Description"),
             imgIn = $("ImageUrl"), activeIn = $("IsActive");
         var pvImg = $("pvImg"), pvWrap = $("pvImgWrap"), pvImgText = $("pvImgText");
 
@@ -469,8 +418,7 @@
             input.addEventListener("input", sync);
             sync();
         }
-        bindText(nameIn, $("pvName"), "Şehir adı");
-        bindText(countryIn, $("pvCountry"), "Ülke");
+        bindText(nameIn, $("pvName"), "Bölge adı");
         bindText(descIn, $("pvDesc"), "Açıklama burada görünecek.");
 
         // Açıklama karakter sayacı
@@ -509,4 +457,3 @@
         syncStatus();
     })();
 </script>
-

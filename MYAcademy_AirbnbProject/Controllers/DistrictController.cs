@@ -22,7 +22,7 @@ namespace MYAcademy_AirbnbProject.Controllers
         public async Task<IActionResult> CreateDistrict(CreateDistrictDto createDistrictDto)
         {
             await _districtService.CreateDistrictAsync(createDistrictDto);
-            return RedirectToAction("Districtlist");
+            return RedirectToAction("DistrictList");
 
         }
 

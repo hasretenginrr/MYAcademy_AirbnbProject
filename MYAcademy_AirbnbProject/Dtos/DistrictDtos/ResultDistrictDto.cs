@@ -6,8 +6,6 @@
 
         public string DistrictName { get; set; }
 
-        public string CountryName { get; set; }
-
         public string Description { get; set; }
 
         public string ImageUrl { get; set; }

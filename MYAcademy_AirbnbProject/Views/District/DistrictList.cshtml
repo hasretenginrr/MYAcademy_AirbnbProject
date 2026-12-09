@@ -1,26 +1,22 @@
 ﻿@using MYAcademy_AirbnbProject.Dtos.DistrictDtos
 @model List<ResultDistrictDto>
 @{
-    ViewData["Title"] = "Şehir Listesi";
+    ViewData["Title"] = "Bölge Listesi";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
-    var cities = Model ?? new List<ResultDistrictDto>();
-    var activeCount = cities.Count(x => x.IsActive);
-    var countryCount = cities
-        .Where(x => !string.IsNullOrWhiteSpace(x.CountryName))
-        .Select(x => x.CountryName.Trim())
-        .Distinct(StringComparer.OrdinalIgnoreCase)
-        .Count();
+    var districts = Model ?? new List<ResultDistrictDto>();
+    var activeCount = districts.Count(x => x.IsActive);
+    var passiveCount = districts.Count - activeCount;
 
     var rowNo = 0;
 }
 
 <style>
     /* =====================================================================
-               [CSS] DistrictList — sadece bu sayfaya ait stiller
-               (Genel .card, .btn, .table, .badge vb. layout CSS'inden gelir)
-               ===================================================================== */
+           [CSS] DistrictList — sadece bu sayfaya ait stiller
+           (Genel .card, .btn, .table, .badge vb. layout CSS'inden gelir)
+           ===================================================================== */
     .ct-table {
         min-width: 780px
     }
@@ -36,14 +32,14 @@
             white-space: nowrap
         }
 
-    .ct-city {
+    .ct-district {
         display: flex;
         align-items: center;
         gap: 12px;
         min-width: 0
     }
 
-    /* Şehir görseli küçük resmi */
+    /* Bölge görseli küçük resmi */
     .ct-thumb {
         position: relative;
         width: 56px;
@@ -70,24 +66,10 @@
             height: 20px
         }
 
-    .ct-city b {
+    .ct-district b {
         display: block;
         font-weight: 600
     }
-
-    .ct-country {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 12.5px;
-        color: var(--muted)
-    }
-
-        .ct-country svg {
-            width: 13px;
-            height: 13px;
-            flex: none
-        }
 
     .ct-desc {
         color: #4B5563;
@@ -232,7 +214,7 @@
                 display: none
             }
 
-            .ct-table td.c-city {
+            .ct-table td.c-district {
                 grid-column: 1
             }
 
@@ -279,32 +261,32 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Şehirler</h1>
-        <p>Konaklamaların listelendiği şehirleri görüntüleyin ve yönetin.</p>
+        <h1>Bölgeler</h1>
+        <p>Konaklamaların listelendiği bölgeleri görüntüleyin ve yönetin.</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-accent" asp-action="CreateDistrict">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Şehir
+            Yeni Bölge
         </a>
     </div>
 </section>
 
-<!-- ▼▼▼ Şehir tablosu ▼▼▼ -->
-<section class="card" aria-labelledby="cityTableTitle">
+<!-- ▼▼▼ Bölge tablosu ▼▼▼ -->
+<section class="card" aria-labelledby="districtTableTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="cityTableTitle">Tüm Şehirler <span class="count-chip">@cities.Count</span></h2>
+        <h2 id="districtTableTitle">Tüm Bölgeler <span class="count-chip">@districts.Count</span></h2>
         <span class="meta">Kayıt sırasına göre</span>
     </div>
 
-    @if (cities.Any())
+    @if (districts.Any())
     {
         <div class="ct-tools">
             <label class="ct-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" id="citySearch" placeholder="Şehir veya ülke ara…" aria-label="Şehir veya ülke ara" autocomplete="off" />
+                <input type="search" id="districtSearch" placeholder="Bölge ara…" aria-label="Bölge ara" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@countryCount</b> ülke</span>
+            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</span>
         </div>
     }
 
@@ -313,31 +295,31 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Şehir</th>
+                    <th scope="col">Bölge</th>
                     <th scope="col">Açıklama</th>
                     <th scope="col">Durum</th>
                     <th scope="col" class="t-right">İşlemler</th>
                 </tr>
             </thead>
             <tbody>
-                @if (!cities.Any())
+                @if (!districts.Any())
                 {
                     <tr>
                         <td class="ct-empty" colspan="5">
-                            Henüz şehir eklenmemiş. <a asp-action="CreateDistrict">İlk şehri ekleyin</a>.
+                            Henüz bölge eklenmemiş. <a asp-action="CreateDistrict">İlk bölgeyi ekleyin</a>.
                         </td>
                     </tr>
                 }
                 else
                 {
-                    foreach (var item in cities)
+                    foreach (var item in districts)
                     {
                         rowNo++;
                         var hasImg = !string.IsNullOrWhiteSpace(item.ImageUrl);
-                        <tr data-search="@($"{item.DistrictName} {item.CountryName}")">
+                        <tr data-search="@item.DistrictName">
                             <td class="c-no">@rowNo</td>
-                            <td class="c-city" data-label="Şehir">
-                                <div class="ct-city">
+                            <td class="c-district" data-label="Bölge">
+                                <div class="ct-district">
                                     <span class="ct-thumb">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
                                         @if (hasImg)
@@ -347,10 +329,6 @@
                                     </span>
                                     <div>
                                         <b>@item.DistrictName</b>
-                                        <span class="ct-country">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
-                                            @(string.IsNullOrWhiteSpace(item.CountryName) ? "—" : item.CountryName)
-                                        </span>
                                     </div>
                                 </div>
                             </td>
@@ -382,14 +360,14 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="5">Aramanızla eşleşen şehir bulunamadı.</td>
+                        <td class="ct-empty" colspan="5">Aramanızla eşleşen bölge bulunamadı.</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 
-    <div class="ct-foot">Toplam <b>@cities.Count</b> şehir</div>
+    <div class="ct-foot">Toplam <b>@districts.Count</b> bölge</div>
 </section>
 
 <script>
@@ -397,13 +375,13 @@
     document.querySelectorAll("[data-confirm]").forEach(function (a) {
         a.addEventListener("click", function (e) {
             var name = a.getAttribute("data-confirm");
-            if (!confirm('"' + name + '" şehri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) e.preventDefault();
+            if (!confirm('"' + name + '" bölgesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) e.preventDefault();
         });
     });
 
-    // Arama: şehir adı veya ülkeye göre satırları filtrele (Türkçe karakter duyarlı)
+    // Arama: bölge adına göre satırları filtrele (Türkçe karakter duyarlı)
     (function () {
-        var input = document.getElementById("citySearch");
+        var input = document.getElementById("districtSearch");
         if (!input) return;
         var rows = document.querySelectorAll("tr[data-search]");
         var noMatch = document.getElementById("noMatchRow");
@@ -420,4 +398,3 @@
         });
     })();
 </script>
-

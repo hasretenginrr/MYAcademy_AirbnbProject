@@ -8,7 +8,7 @@ namespace MYAcademy_AirbnbProject.Data
     public class MongoDbContext
     {
         public IMongoCollection<Category> Categories { get; }
-        public IMongoCollection<District> Cities { get; }
+        public IMongoCollection<District> Districts { get; }
         public IMongoCollection<House> Houses { get; }
         public IMongoCollection<AppUser> AppUsers { get; }
         public IMongoCollection<Reservation> Reservations { get; }
@@ -22,7 +22,7 @@ namespace MYAcademy_AirbnbProject.Data
             var database = client.GetDatabase(settings.DatabaseName);
 
             Categories = database.GetCollection<Category>(settings.CategoryCollectionName);
-            Cities = database.GetCollection<District>(settings.DistrictCollectionName);
+            Districts = database.GetCollection<District>(settings.DistrictCollectionName);
             Houses = database.GetCollection<House>(settings.HouseCollectionName);
             AppUsers = database.GetCollection<AppUser>(settings.AppUserCollectionName);
             Reservations = database.GetCollection<Reservation>(settings.ReservationCollectionName);
