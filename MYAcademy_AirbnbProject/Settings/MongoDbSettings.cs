@@ -8,7 +8,7 @@
 
         public string CategoryCollectionName { get; set; }
 
-        public string CityCollectionName { get; set; }
+        public string DistrictCollectionName { get; set; }
 
         public string HouseCollectionName { get; set; }
 

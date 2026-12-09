@@ -1,0 +1,14 @@
+﻿namespace MYAcademy_AirbnbProject.Dtos.DistrictDtos
+{
+    public class CreateDistrictDto
+    {
+
+        public string DistrictName { get; set; }
+
+        public string Description { get; set; }
+
+        public string ImageUrl { get; set; }
+
+        public bool IsActive { get; set; }
+    }
+}

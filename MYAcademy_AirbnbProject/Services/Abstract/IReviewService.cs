@@ -4,7 +4,7 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
 {
     public interface IReviewService
     {
-        Task<List<ResultReviewDto>> GetAllCitiesAsync();
+        Task<List<ResultReviewDto>> GetAllDistrictsAsync();
 
         Task CreateReviewAsync(CreateReviewDto createReviewDto);
 

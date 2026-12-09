@@ -1,10 +1,10 @@
-﻿namespace MYAcademy_AirbnbProject.Dtos.CityDtos
+﻿namespace MYAcademy_AirbnbProject.Dtos.DistrictDtos
 {
-    public class GetByIdCityDto
+    public class GetByIdDistrictDto
     {
-        public string CityId { get; set; }
+        public string DistrictId { get; set; }
 
-        public string CityName { get; set; }
+        public string DistrictName { get; set; }
 
         public string CountryName { get; set; }
 

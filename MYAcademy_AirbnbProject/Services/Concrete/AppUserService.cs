@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.AppUserDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
@@ -13,11 +14,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<AppUser> _appUserCollection;
         private readonly IMapper _mapper;
         
-        public AppUserService(IOptions<MongoDbSettings> mongoDbSettings,IMapper mapper)
+        public AppUserService(MongoDbContext context,IMapper mapper)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
-            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
-            _appUserCollection = mongoDatabase.GetCollection<AppUser>(mongoDbSettings.Value.AppUserCollectionName);
+           
+            _appUserCollection = context.AppUsers;
             _mapper = mapper;
         }
 

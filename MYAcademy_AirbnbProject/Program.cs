@@ -1,3 +1,4 @@
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Services.Abstract;
 using MYAcademy_AirbnbProject.Services.Concrete;
 using MYAcademy_AirbnbProject.Settings;
@@ -8,13 +9,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoDbSettings>(
     builder.Configuration.GetSection("MongoDbSettings"));
 
+builder.Services.AddSingleton<MongoDbContext>(); //uygulama boyuca tek bir instance oluþturmak için singleton kullanýyoruz. Bu sayede MongoDbContext sýnýfý uygulama boyunca tek bir instance olarak kullanýlacak ve performans artýþý saðlanacaktýr.
+
+
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 // Dependency Injection
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
-builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IDistrictService, DistrictService>();
 
 builder.Services.AddScoped<IReviewService, ReviewService>();
 

@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
@@ -17,13 +18,12 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             private readonly IMongoCollection<AppUser> _appUserCollection;
             private readonly IMapper _mapper;
 
-            public ReviewService(IOptions<MongoDbSettings> mongoDbSettings, IMapper mapper)
+            public ReviewService(MongoDbContext context, IMapper mapper)
             {
-                var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
-                var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
-                _reviewCollection = mongoDatabase.GetCollection<Review>(mongoDbSettings.Value.ReviewCollectionName);
-                _appUserCollection= mongoDatabase.GetCollection<AppUser>(mongoDbSettings.Value.AppUserCollectionName);
-                _mapper = mapper;
+                
+                 _reviewCollection = context.Reviews;
+                 _appUserCollection = context.AppUsers;
+                 _mapper = mapper;
             }
             public async Task CreateReviewAsync(CreateReviewDto createReviewDto)
              {
@@ -36,7 +36,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             await _reviewCollection.DeleteOneAsync(x => x.ReviewId == id);
         }
 
-        public async Task<List<ResultReviewDto>> GetAllCitiesAsync()
+        public async Task<List<ResultReviewDto>> GetAllDistrictsAsync()
         {
            var values= await _reviewCollection.Find(x => true).ToListAsync();
             return _mapper.Map<List<ResultReviewDto>>(values);

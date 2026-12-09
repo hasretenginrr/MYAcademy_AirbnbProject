@@ -1,14 +1,14 @@
-﻿@using MYAcademy_AirbnbProject.Dtos.CityDtos
-@model CreateCityDto
+﻿@using MYAcademy_AirbnbProject.Dtos.DistrictDtos
+@model GetByIdDistrictDto
 @{
-    ViewData["Title"] = "Yeni Şehir";
+    ViewData["Title"] = "Şehri Düzenle";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
 <style>
     /* =====================================================================
-               [CSS] CreateCity — sadece bu sayfaya ait stiller
-               (Genel .card, .btn, .badge vb. layout CSS'inden gelir)
+               [CSS] UpdateDistrict — sadece bu sayfaya ait stiller
+               (CreateDistrict ile aynı tasarım dili; genel .card, .btn, .badge layout'tan gelir)
                ===================================================================== */
     .cc-grid {
         display: grid;
@@ -56,7 +56,7 @@
         font: inherit;
         font-size: 14px;
         color: var(--text);
-        transition: border-color .15s, box-shadow .15s
+        transition: border-color .15s, box-shadow .15s, background .15s
     }
 
     textarea.cc-input {
@@ -71,6 +71,12 @@
         outline: none;
         border-color: var(--accent-dark);
         box-shadow: 0 0 0 3px var(--accent-soft)
+    }
+
+    /* Değiştirilen alanı hafifçe işaretle */
+    .cc-input.is-changed {
+        background: #FFFBEB;
+        border-color: #F2D98B
     }
 
     .cc-input-icon {
@@ -177,23 +183,53 @@
 
     .cc-foot {
         display: flex;
-        justify-content: flex-end;
+        align-items: center;
         gap: 10px;
         padding: 14px 20px;
         border-top: 1px solid var(--line)
     }
 
+    .cc-dirty {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #92600A;
+        margin-right: auto
+    }
+
+        .cc-dirty::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E5A50A
+        }
+
+    form.is-dirty .cc-dirty {
+        display: inline-flex
+    }
+
+    .cc-foot-actions {
+        display: flex;
+        gap: 10px;
+        margin-left: auto
+    }
+
     .cc-cancel {
         display: inline-flex;
         align-items: center;
+        gap: 6px;
         height: 40px;
         padding: 0 16px;
         border-radius: var(--radius-s);
         border: 1px solid var(--line);
         background: #fff;
+        font: inherit;
         font-weight: 600;
         font-size: 14px;
-        color: var(--text)
+        color: var(--text);
+        cursor: pointer
     }
 
         .cc-cancel:hover {
@@ -201,10 +237,29 @@
             background: #FAFBFC
         }
 
+        .cc-cancel[disabled] {
+            opacity: .45;
+            cursor: default;
+            pointer-events: none
+        }
+
+        .cc-cancel svg {
+            width: 16px;
+            height: 16px
+        }
+
+    .btn[disabled] {
+        opacity: .5;
+        cursor: default;
+        pointer-events: none
+    }
+
     /* Önizleme kartı */
     .cc-preview {
         position: sticky;
-        top: 20px
+        top: 20px;
+        display: grid;
+        gap: 16px
     }
 
     .cc-pv-label {
@@ -306,6 +361,54 @@
         color: #A0A7B2 !important
     }
 
+    /* Tehlikeli işlem kutusu */
+    .cc-danger {
+        padding: 16px;
+        border: 1px solid #F2C4C2;
+        border-radius: var(--radius-s);
+        background: #fff
+    }
+
+        .cc-danger b {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--danger-tx)
+        }
+
+        .cc-danger p {
+            margin: 4px 0 12px;
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+    .cc-del {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 36px;
+        border-radius: var(--radius-s);
+        border: 1px solid #F2C4C2;
+        background: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--danger-tx);
+        transition: background .15s,border-color .15s
+    }
+
+        .cc-del:hover {
+            background: var(--danger-bg);
+            border-color: var(--danger)
+        }
+
+        .cc-del svg {
+            width: 16px;
+            height: 16px
+        }
+
     @@media (max-width:980px) {
         .cc-grid {
             grid-template-columns: 1fr
@@ -326,10 +429,15 @@
         }
 
         .cc-foot {
+            flex-wrap: wrap;
             padding: 12px 14px
         }
 
-            .cc-foot > * {
+        .cc-foot-actions {
+            width: 100%
+        }
+
+            .cc-foot-actions > * {
                 flex: 1;
                 justify-content: center
             }
@@ -339,18 +447,20 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Şehir</h1>
-        <p>Konaklamaların listeleneceği yeni bir şehir ekleyin.</p>
+        <h1>Şehri Düzenle</h1>
+        <p><b>@Model.DistrictName</b> şehrinin bilgilerini güncelleyin.</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="CityList">← Şehir Listesi</a>
+        <a class="cc-cancel" asp-action="DistrictList">← Şehir Listesi</a>
     </div>
 </section>
 
 <div class="cc-grid">
 
     <!-- ▼▼▼ Form ▼▼▼ -->
-    <form class="card" asp-action="CreateCity" method="post" aria-labelledby="cityFormTitle">
+    <form class="card" id="cityForm" asp-action="UpdateDistrict" method="post" aria-labelledby="cityFormTitle">
+        <input type="hidden" asp-for="DistrictId" />
+
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
             <h2 id="cityFormTitle">Şehir Bilgileri</h2>
             <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
@@ -361,9 +471,9 @@
 
             <div class="cc-row">
                 <div class="cc-field">
-                    <label asp-for="CityName">Şehir Adı<span class="req">*</span></label>
-                    <input asp-for="CityName" class="cc-input" placeholder="Örn. Antalya" maxlength="60" required autocomplete="off" />
-                    <span asp-validation-for="CityName" class="cc-err"></span>
+                    <label asp-for="DistrictName">Şehir Adı<span class="req">*</span></label>
+                    <input asp-for="DistrictName" class="cc-input" placeholder="Örn. Antalya" maxlength="60" required autocomplete="off" />
+                    <span asp-validation-for="DistrictName" class="cc-err"></span>
                 </div>
 
                 <div class="cc-field">
@@ -405,7 +515,7 @@
                     <input asp-for="ImageUrl" type="url" class="cc-input" placeholder="https://…/antalya.jpg" autocomplete="off" />
                 </div>
                 <div class="cc-hint">
-                    <span id="imgHint">Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür.</span>
+                    <span>Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür.</span>
                 </div>
                 <span asp-validation-for="ImageUrl" class="cc-err"></span>
             </div>
@@ -420,34 +530,51 @@
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="CityList">Vazgeç</a>
-            <button type="submit" class="btn btn-accent">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Şehri Kaydet
-            </button>
+            <span class="cc-dirty">Kaydedilmemiş değişiklikler var</span>
+            <div class="cc-foot-actions">
+                <button type="button" class="cc-cancel" id="resetBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 102.4-5.7M4 4v4.5h4.5" /></svg>
+                    Geri Al
+                </button>
+                <button type="submit" class="btn btn-accent" id="saveBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    Değişiklikleri Kaydet
+                </button>
+            </div>
         </div>
     </form>
 
-    <!-- ▼▼▼ Canlı önizleme ▼▼▼ -->
+    <!-- ▼▼▼ Sağ sütun: önizleme + silme ▼▼▼ -->
     <aside class="cc-preview" aria-label="Önizleme">
-        <div class="cc-pv-label">Önizleme</div>
-        <div class="card cc-pv-card">
-            <div class="cc-pv-img" id="pvImgWrap">
-                <img id="pvImg" alt="" />
-                <div class="cc-pv-empty">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
-                    <span id="pvImgText">Görsel URL'si girildiğinde burada görünür</span>
+        <div>
+            <div class="cc-pv-label">Önizleme</div>
+            <div class="card cc-pv-card">
+                <div class="cc-pv-img" id="pvImgWrap">
+                    <img id="pvImg" alt="" />
+                    <div class="cc-pv-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
+                        <span id="pvImgText">Görsel URL'si girildiğinde burada görünür</span>
+                    </div>
+                    <span class="cc-pv-status" id="pvStatus"></span>
                 </div>
-                <span class="cc-pv-status" id="pvStatus"></span>
-            </div>
-            <div class="cc-pv-body">
-                <h3 id="pvName">Şehir adı</h3>
-                <div class="cc-pv-country">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
-                    <span id="pvCountry">Ülke</span>
+                <div class="cc-pv-body">
+                    <h3 id="pvName">Şehir adı</h3>
+                    <div class="cc-pv-country">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+                        <span id="pvCountry">Ülke</span>
+                    </div>
+                    <p class="cc-pv-desc" id="pvDesc">Açıklama burada görünecek.</p>
                 </div>
-                <p class="cc-pv-desc" id="pvDesc">Açıklama burada görünecek.</p>
             </div>
+        </div>
+
+        <div class="cc-danger">
+            <b>Şehri sil</b>
+            <p>Şehir kalıcı olarak silinir. Sadece listeden gizlemek istiyorsanız "Yayında" anahtarını kapatın.</p>
+            <a class="cc-del" asp-action="DeleteDistrict" asp-route-id="@Model.DistrictId" data-confirm="@Model.DistrictName">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                Şehri Sil
+            </a>
         </div>
     </aside>
 </div>
@@ -455,30 +582,25 @@
 <script>
     (function () {
         var $ = function (id) { return document.getElementById(id); };
-        var nameIn = $("CityName"), countryIn = $("CountryName"), descIn = $("Description"),
+        var form = $("cityForm");
+        var nameIn = $("DistrictName"), countryIn = $("CountryName"), descIn = $("Description"),
             imgIn = $("ImageUrl"), activeIn = $("IsActive");
         var pvImg = $("pvImg"), pvWrap = $("pvImgWrap"), pvImgText = $("pvImgText");
+        var saveBtn = $("saveBtn"), resetBtn = $("resetBtn");
+        var textInputs = [nameIn, countryIn, descIn, imgIn];
 
-        // Boşsa gri yer tutucu metni göster
-        function bindText(input, target, fallback) {
-            function sync() {
-                var v = input.value.trim();
-                target.textContent = v || fallback;
-                target.classList.toggle("is-placeholder", !v);
-            }
-            input.addEventListener("input", sync);
-            sync();
+        // Sayfa açıldığındaki (veritabanındaki) değerler
+        var original = {};
+        textInputs.forEach(function (el) { original[el.id] = el.value; });
+        original.IsActive = activeIn.checked;
+
+        // --- Önizleme ---
+        function setText(input, target, fallback) {
+            var v = input.value.trim();
+            target.textContent = v || fallback;
+            target.classList.toggle("is-placeholder", !v);
         }
-        bindText(nameIn, $("pvName"), "Şehir adı");
-        bindText(countryIn, $("pvCountry"), "Ülke");
-        bindText(descIn, $("pvDesc"), "Açıklama burada görünecek.");
 
-        // Açıklama karakter sayacı
-        function countDesc() { $("descCount").textContent = descIn.value.length; }
-        descIn.addEventListener("input", countDesc);
-        countDesc();
-
-        // Görsel önizleme (yazmayı bitirince yükle)
         var imgTimer;
         function syncImg() {
             var url = imgIn.value.trim();
@@ -496,17 +618,64 @@
             pvWrap.classList.remove("has-img");
             pvImgText.textContent = "Görsel yüklenemedi, adresi kontrol edin";
         });
-        imgIn.addEventListener("input", function () { clearTimeout(imgTimer); imgTimer = setTimeout(syncImg, 400); });
-        syncImg();
 
-        // Aktif/Pasif rozeti
-        function syncStatus() {
+        function syncPreview() {
+            setText(nameIn, $("pvName"), "Şehir adı");
+            setText(countryIn, $("pvCountry"), "Ülke");
+            setText(descIn, $("pvDesc"), "Açıklama burada görünecek.");
+            $("descCount").textContent = descIn.value.length;
             $("pvStatus").innerHTML = activeIn.checked
                 ? '<span class="badge b-ok">Aktif</span>'
                 : '<span class="badge b-done">Pasif</span>';
         }
-        activeIn.addEventListener("change", syncStatus);
-        syncStatus();
+
+        // --- Değişiklik takibi ---
+        var dirty = false;
+        function checkDirty() {
+            dirty = false;
+            textInputs.forEach(function (el) {
+                var changed = el.value !== original[el.id];
+                el.classList.toggle("is-changed", changed);
+                if (changed) dirty = true;
+            });
+            if (activeIn.checked !== original.IsActive) dirty = true;
+            form.classList.toggle("is-dirty", dirty);
+            saveBtn.disabled = !dirty;
+            resetBtn.disabled = !dirty;
+        }
+
+        function onChange() { syncPreview(); checkDirty(); }
+        textInputs.forEach(function (el) { el.addEventListener("input", onChange); });
+        activeIn.addEventListener("change", onChange);
+        imgIn.addEventListener("input", function () { clearTimeout(imgTimer); imgTimer = setTimeout(syncImg, 400); });
+
+        // Geri Al: alanları ilk hâline döndür
+        resetBtn.addEventListener("click", function () {
+            textInputs.forEach(function (el) { el.value = original[el.id]; });
+            activeIn.checked = original.IsActive;
+            syncImg();
+            onChange();
+        });
+
+        // Kaydedilmemiş değişiklik varken sayfadan çıkılırsa uyar
+        var submitting = false;
+        form.addEventListener("submit", function () { submitting = true; });
+        window.addEventListener("beforeunload", function (e) {
+            if (dirty && !submitting) { e.preventDefault(); e.returnValue = ""; }
+        });
+
+        // Sil: onay iste
+        document.querySelectorAll("[data-confirm]").forEach(function (a) {
+            a.addEventListener("click", function (e) {
+                var name = a.getAttribute("data-confirm");
+                if (!confirm('"' + name + '" şehri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) { e.preventDefault(); return; }
+                submitting = true; // silmeye gidilirken "kaydedilmemiş" uyarısı çıkmasın
+            });
+        });
+
+        syncImg();
+        syncPreview();
+        checkDirty();
     })();
 </script>
 

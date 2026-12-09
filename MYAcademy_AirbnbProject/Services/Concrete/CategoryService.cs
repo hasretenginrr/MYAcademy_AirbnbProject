@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
@@ -13,11 +14,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<Category> _categoryCollection;
         private readonly IMapper _mapper;
 
-        public CategoryService(IOptions<MongoDbSettings> mongoDbSettings, IMapper mapper)
+        public CategoryService(MongoDbContext context, IMapper mapper)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString); //veritabanının bağlantısı için! 
-            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName); //veritabanının adı için!
-            _categoryCollection = mongoDatabase.GetCollection<Category>(mongoDbSettings.Value.CategoryCollectionName); //veritabanındaki collection adı için!
+
+            _categoryCollection = context.Categories;
             _mapper = mapper;
         }
         public async Task CreateCategoryAsync(CreateCategoryDto createCategoryDto)
