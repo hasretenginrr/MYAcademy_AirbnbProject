@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoDbSettings>(
     builder.Configuration.GetSection("MongoDbSettings"));
 
-builder.Services.AddSingleton<MongoDbContext>(); //uygulama boyuca tek bir instance oluþturmak için singleton kullanýyoruz. Bu sayede MongoDbContext sýnýfý uygulama boyunca tek bir instance olarak kullanýlacak ve performans artýþý saðlanacaktýr.
+builder.Services.AddSingleton<MongoDbContext>(); 
 
 
 // AutoMapper
