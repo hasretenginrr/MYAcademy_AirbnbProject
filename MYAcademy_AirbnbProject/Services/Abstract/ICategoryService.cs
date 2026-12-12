@@ -1,4 +1,4 @@
-﻿using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
+using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 
 namespace MYAcademy_AirbnbProject.Services.Abstract
 {
@@ -6,10 +6,13 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
     {
         Task<List<ResultCategoryDto>> GetAllCategoriesAsync();
 
-        Task<GetByIdCategoryDto> GetByIdCategoryAsync(string categoryId);
+        // Düzenleme formu için kaydı getirir; kayıt yoksa veya Id geçersizse null döner
+        Task<UpdateCategoryDto?> GetByIdCategoryAsync(string id);
 
         Task CreateCategoryAsync(CreateCategoryDto createCategoryDto);
-        Task DeleteCategoryAsync(string id);
+
         Task UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto);
+
+        Task DeleteCategoryAsync(string id);
     }
 }

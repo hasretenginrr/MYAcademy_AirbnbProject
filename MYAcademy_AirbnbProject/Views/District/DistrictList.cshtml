@@ -1,0 +1,139 @@
+@using MYAcademy_AirbnbProject.Dtos.DistrictDtos
+@model List<ResultDistrictDto>
+@{
+    ViewData["Title"] = "Bölgeler";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    // Model null gelirse sayfa patlamasın
+    var districts = Model ?? new List<ResultDistrictDto>();
+    var activeCount = districts.Count(x => x.IsActive);
+    var passiveCount = districts.Count - activeCount;
+    var rowNo = 0;
+}
+
+<link rel="stylesheet" href="~/css/admin-pages.css" asp-append-version="true" />
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>Bölgeler</h1>
+        <p>Konaklamaların listelendiği bölgeleri görüntüleyin ve yönetin.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-accent" asp-action="CreateDistrict">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            Yeni Bölge
+        </a>
+    </div>
+</section>
+
+<!-- ▼▼▼ Bölge tablosu ▼▼▼ -->
+<section class="card" aria-labelledby="districtTableTitle">
+    <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+        <h2 id="districtTableTitle">Tüm Bölgeler <span class="count-chip">@districts.Count</span></h2>
+        <span class="meta">Kayıt sırasına göre</span>
+    </div>
+
+    @if (districts.Any())
+    {
+        <div class="ct-tools">
+            <label class="ct-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
+                <input type="search" data-table-search placeholder="Bölge ara…" aria-label="Bölge ara" autocomplete="off" />
+            </label>
+            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</span>
+        </div>
+    }
+
+    <div class="table-wrap">
+        <table class="table ct-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Bölge</th>
+                    <th scope="col">Açıklama</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="t-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!districts.Any())
+                {
+                    <tr>
+                        <td class="ct-empty" colspan="5">
+                            Henüz bölge eklenmemiş. <a asp-action="CreateDistrict">İlk bölgeyi ekleyin</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in districts)
+                    {
+                        rowNo++;
+                        <tr data-search="@($"{item.DistrictName} {item.DistrictNameEn}")">
+                            <td class="c-no">@rowNo</td>
+                            <td class="c-district" data-label="Bölge">
+                                <div class="ct-district">
+                                    <span class="ct-thumb">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
+                                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                        {
+                                            <img src="@item.ImageUrl" alt="@item.DistrictName" loading="lazy" onerror="this.remove()" />
+                                        }
+                                    </span>
+                                    <div>
+                                        <b>@item.DistrictName</b>
+                                        @if (!string.IsNullOrWhiteSpace(item.DistrictNameEn))
+                                        {
+                                            <small style="color:var(--muted)">@item.DistrictNameEn</small>
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="c-desc" data-label="Açıklama">
+                                <div class="ct-desc" title="@item.Description">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</div>
+                            </td>
+                            <td class="c-status" data-label="Durum">
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge b-ok">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge b-done">Pasif</span>
+                                }
+                                @if (item.IsFeatured)
+                                {
+                                    <span class="badge b-wait">Öne çıkan</span>
+                                }
+                            </td>
+                            <td class="c-act">
+                                <div class="ct-actions">
+                                    <a class="ct-btn" asp-action="UpdateDistrict" asp-route-id="@item.DistrictId">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                                        Düzenle
+                                    </a>
+                                    <form asp-action="DeleteDistrict" method="post" style="margin:0"
+                                          data-confirm="@($"\"{item.DistrictName}\" bölgesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                                        <input type="hidden" name="id" value="@item.DistrictId" />
+                                        <button type="submit" class="ct-btn is-danger">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr id="noMatchRow" hidden>
+                        <td class="ct-empty" colspan="5">Aramanızla eşleşen bölge bulunamadı.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ct-foot">Toplam <b>@districts.Count</b> bölge</div>
+</section>
+
+<script src="~/js/admin-list.js" asp-append-version="true"></script>

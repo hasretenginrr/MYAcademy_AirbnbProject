@@ -1,10 +1,10 @@
-﻿using AutoMapper;
-using Microsoft.Extensions.Options;
+using AutoMapper;
+using MongoDB.Bson;
 using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
-using MYAcademy_AirbnbProject.Settings;
 
 namespace MYAcademy_AirbnbProject.Services.Concrete
 {
@@ -13,40 +13,45 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<Category> _categoryCollection;
         private readonly IMapper _mapper;
 
-        public CategoryService(IOptions<MongoDbSettings> mongoDbSettings, IMapper mapper)
+        public CategoryService(MongoDbContext context, IMapper mapper)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString); //veritabanının bağlantısı için! 
-            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName); //veritabanının adı için!
-            _categoryCollection = mongoDatabase.GetCollection<Category>(mongoDbSettings.Value.CategoryCollectionName); //veritabanındaki collection adı için!
+            _categoryCollection = context.Categories;
             _mapper = mapper;
-        }
-        public async Task CreateCategoryAsync(CreateCategoryDto createCategoryDto)
-        {
-            var category = _mapper.Map<Category>(createCategoryDto);//Dto'dan entity'e dönüştürme işlemi
-            await _categoryCollection.InsertOneAsync(category); //veritabanına ekleme işlemi
-        }
-
-        public async Task DeleteCategoryAsync(string id)
-        {
-            await _categoryCollection.DeleteOneAsync(x => x.CategoryId == id); //veritabanından silme işlemi
         }
 
         public async Task<List<ResultCategoryDto>> GetAllCategoriesAsync()
         {
-            var values=await _categoryCollection.Find(x => true).ToListAsync(); //veritabanındaki tüm kategorileri getirir
-            return _mapper.Map<List<ResultCategoryDto>>(values); //entity'den dto'ya dönüştürme işlemi
+            var values = await _categoryCollection.Find(x => true).ToListAsync();
+            return _mapper.Map<List<ResultCategoryDto>>(values);
         }
 
-        public async Task<GetByIdCategoryDto> GetByIdCategoryAsync(string id)
+        public async Task<UpdateCategoryDto?> GetByIdCategoryAsync(string id)
         {
-            var value= await _categoryCollection.Find(x=>x.CategoryId==id).FirstOrDefaultAsync(); //veritabanından id'ye göre kategori getirir.
-            return _mapper.Map<GetByIdCategoryDto>(value); //entity'den dto'ya dönüştürme işlemi
+            if (!ObjectId.TryParse(id, out _))
+                return null;
+
+            var value = await _categoryCollection.Find(x => x.CategoryId == id).FirstOrDefaultAsync();
+            return value is null ? null : _mapper.Map<UpdateCategoryDto>(value);
+        }
+
+        public async Task CreateCategoryAsync(CreateCategoryDto createCategoryDto)
+        {
+            var value = _mapper.Map<Category>(createCategoryDto);
+            await _categoryCollection.InsertOneAsync(value);
         }
 
         public async Task UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto)
         {
-            var value = _mapper.Map<Category>(updateCategoryDto); //Dto'dan entity'e dönüştürme işlemi
-            await _categoryCollection.ReplaceOneAsync(x => x.CategoryId == value.CategoryId, value); //veritabanında güncelleme işlemi
+            var value = _mapper.Map<Category>(updateCategoryDto);
+            await _categoryCollection.ReplaceOneAsync(x => x.CategoryId == updateCategoryDto.CategoryId, value);
+        }
+
+        public async Task DeleteCategoryAsync(string id)
+        {
+            if (!ObjectId.TryParse(id, out _))
+                return;
+
+            await _categoryCollection.DeleteOneAsync(x => x.CategoryId == id);
         }
     }
 }

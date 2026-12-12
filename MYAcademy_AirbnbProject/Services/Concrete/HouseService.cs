@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
@@ -13,11 +14,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<House> _houseCollection;
         private readonly IMapper _mapper;
 
-        public HouseService(IOptions<MongoDbSettings> mongoDbSettings,IMapper mapper)
+        public HouseService(MongoDbContext context,IMapper mapper)
         {
-            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
-            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
-            _houseCollection=mongoDatabase.GetCollection<House>(mongoDbSettings.Value.HouseCollectionName);
+            
+            _houseCollection= context.Houses;
             _mapper = mapper;
         }
         public async Task CreateHouseAsync(CreateHouseDto createHouseDto)

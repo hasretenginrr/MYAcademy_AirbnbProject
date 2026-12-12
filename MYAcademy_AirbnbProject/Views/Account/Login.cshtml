@@ -1,0 +1,105 @@
+@using MYAcademy_AirbnbProject.Dtos.AdminDtos
+@model LoginAdminDto
+@{
+    ViewData["Title"] = "Yönetici Girişi";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Stayora</title>
+    <style>
+        :root {
+            --bg: #F4F6F8; --card: #fff; --text: #1F2933; --muted: #6B7280; --line: #E5E7EB;
+            --accent: #C68A2D; --accent-dark: #A87322; --accent-soft: #FBF3E6;
+            --danger: #D9534F; --danger-bg: #FCECEB; --danger-tx: #B33A36; --navy: #2F4254;
+        }
+
+        * { box-sizing: border-box }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--bg);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--text)
+        }
+
+        .lg-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 30px rgba(31,41,51,.06)
+        }
+
+        .lg-brand { font-size: 22px; font-weight: 700; color: var(--navy); margin: 0 }
+        .lg-sub { margin: 4px 0 24px; font-size: 14px; color: var(--muted) }
+
+        .lg-field { display: grid; gap: 6px; margin-bottom: 16px }
+        .lg-field label { font-size: 13.5px; font-weight: 600 }
+
+        .lg-input {
+            width: 100%; height: 44px; padding: 0 12px;
+            border: 1px solid var(--line); border-radius: 8px;
+            font: inherit; font-size: 14px; color: var(--text); background: #fff
+        }
+
+        .lg-input:focus {
+            outline: none; border-color: var(--accent-dark);
+            box-shadow: 0 0 0 3px var(--accent-soft)
+        }
+
+        .lg-err { font-size: 12.5px; color: var(--danger-tx) }
+        .lg-err:empty { display: none }
+
+        .lg-alert {
+            margin-bottom: 16px; padding: 10px 12px; border-radius: 8px;
+            background: var(--danger-bg); color: var(--danger-tx); font-size: 13.5px
+        }
+
+        .lg-alert:empty { display: none }
+
+        .lg-btn {
+            width: 100%; height: 44px; border: 0; border-radius: 8px;
+            background: var(--accent); color: #fff; font: inherit;
+            font-weight: 600; font-size: 14.5px; cursor: pointer
+        }
+
+        .lg-btn:hover { background: var(--accent-dark) }
+    </style>
+</head>
+<body>
+    <main class="lg-card">
+        <h1 class="lg-brand">Stayora</h1>
+        <p class="lg-sub">Yönetim paneline giriş yapın</p>
+
+        <form asp-action="Login" method="post">
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+            <div asp-validation-summary="ModelOnly" class="lg-alert"></div>
+
+            <div class="lg-field">
+                <label asp-for="UserName">Kullanıcı adı</label>
+                <input asp-for="UserName" class="lg-input" autocomplete="username" autofocus />
+                <span asp-validation-for="UserName" class="lg-err"></span>
+            </div>
+
+            <div class="lg-field">
+                <label asp-for="Password">Şifre</label>
+                <input asp-for="Password" type="password" class="lg-input" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="lg-err"></span>
+            </div>
+
+            <button type="submit" class="lg-btn">Giriş Yap</button>
+        </form>
+    </main>
+</body>
+</html>

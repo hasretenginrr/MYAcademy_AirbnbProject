@@ -1,0 +1,174 @@
+@using MYAcademy_AirbnbProject.Dtos.CategoryDtos
+@model UpdateCategoryDto
+@{
+    ViewData["Title"] = "Kategoriyi Düzenle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+@await Component.InvokeAsync("_CategoryFormStyleComponentPartial")
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>Kategoriyi Düzenle</h1>
+        <p><b>@Model.CategoryName</b> kategorisinin bilgilerini güncelleyin. Önizleme sağ tarafta anlık güncellenir.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-ghost" asp-action="CategoryList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+            Kategori Listesi
+        </a>
+    </div>
+</section>
+
+<div class="cc-grid">
+
+    <!-- ▼▼▼ Form ▼▼▼ -->
+    <form class="card" asp-action="UpdateCategory" method="post" id="categoryForm" novalidate>
+        <input type="hidden" asp-for="CategoryId" />
+        <div asp-validation-summary="ModelOnly" style="margin:20px 22px 0"></div>
+
+        <!-- Temel bilgiler -->
+        <div class="cc-section">
+            <div class="cc-section-head">
+                <h2>Temel bilgiler</h2>
+                <p>Kategori adı misafirlerin gördüğü kategori çubuğunda kullanılır.</p>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="CategoryName">Kategori adı (Türkçe)<span class="req">*</span></label>
+                <input asp-for="CategoryName" class="input" placeholder="Örn. Sahil Kenarı" maxlength="50" required autocomplete="off" />
+                <div class="cc-hint-row">
+                    <span asp-validation-for="CategoryName"></span>
+                    <span class="cc-counter" data-counter-for="CategoryName" data-max="50">0/50</span>
+                </div>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="CategoryNameEn">Kategori adı (İngilizce)</label>
+                <input asp-for="CategoryNameEn" class="input" placeholder="Ex. Seaside" maxlength="50" autocomplete="off" />
+                <div class="cc-hint-row">
+                    <span asp-validation-for="CategoryNameEn"></span>
+                    <span class="cc-counter" data-counter-for="CategoryNameEn" data-max="50">0/50</span>
+                </div>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="Description">Açıklama (Türkçe)</label>
+                <textarea asp-for="Description" placeholder="Örn. Denize yürüme mesafesinde, manzaralı konaklamalar." maxlength="250"></textarea>
+                <div class="cc-hint-row">
+                    <span asp-validation-for="Description"></span>
+                    <span class="cc-counter" data-counter-for="Description" data-max="250">0/250</span>
+                </div>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="DescriptionEn">Açıklama (İngilizce)</label>
+                <textarea asp-for="DescriptionEn" placeholder="Ex. Stays within walking distance of the sea." maxlength="250"></textarea>
+                <div class="cc-hint-row">
+                    <span asp-validation-for="DescriptionEn"></span>
+                    <span class="cc-counter" data-counter-for="DescriptionEn" data-max="250">0/250</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- İkon -->
+        <div class="cc-section">
+            <div class="cc-section-head">
+                <h2>İkon<span style="color:var(--danger);margin-left:2px">*</span></h2>
+                <p>Kategoriyi temsil eden ikonu seçin.</p>
+            </div>
+            <partial name="_CategoryIconPicker" model="Model.Icon" />
+            <span asp-validation-for="Icon" style="display:block;margin-top:8px"></span>
+        </div>
+
+        <!-- Durum -->
+        <div class="cc-section">
+            <div class="cc-section-head">
+                <h2>Yayın durumu</h2>
+            </div>
+            <label class="cc-switch" for="IsActive">
+                <span>
+                    <b id="activeTitle">@(Model.IsActive ? "Aktif" : "Pasif")</b>
+                    <small id="activeHint">@(Model.IsActive ? "Kategori misafirlere gösterilir." : "Kategori kaydedilir ancak misafirlere gösterilmez.")</small>
+                </span>
+                <span class="cc-toggle">
+                    <input type="checkbox" id="IsActive" name="IsActive" value="true" checked="@Model.IsActive" />
+                    <span aria-hidden="true"></span>
+                </span>
+            </label>
+
+            <label class="cc-switch" for="IsFeatured" style="margin-top:12px">
+                <span>
+                    <b>Öne Çıkan</b>
+                    <small>Açıksa kategori ana sayfada öne çıkarılır.</small>
+                </span>
+                <span class="cc-toggle">
+                    <input type="checkbox" id="IsFeatured" name="IsFeatured" value="true" checked="@Model.IsFeatured" />
+                    <span aria-hidden="true"></span>
+                </span>
+            </label>
+            <!-- Checkbox işaretli değilse "false" gönderilir -->
+            <input type="hidden" name="IsActive" value="false" />
+            <input type="hidden" name="IsFeatured" value="false" />
+        </div>
+
+        <div class="cc-actions">
+            <a class="btn btn-ghost" asp-action="CategoryList">Vazgeç</a>
+            <button type="submit" class="btn btn-accent" id="saveBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                Değişiklikleri Kaydet
+            </button>
+        </div>
+    </form>
+
+    <!-- ▼▼▼ Sağ sütun: önizleme + silme ▼▼▼ -->
+    <aside class="cc-side" aria-label="Önizleme">
+        <section class="card">
+            <div class="card-head"><h2>Önizleme</h2><span class="meta">Misafir görünümü</span></div>
+            <div class="cc-preview">
+                <!-- Kategori çubuğu görünümü -->
+                <div class="cc-chips" aria-hidden="true">
+                    <span class="cc-chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5" /></svg>
+                        Tümü
+                    </span>
+                    <span class="cc-chip is-active">
+                        <span class="pv-icon-slot"></span>
+                        <b class="pv-name"></b>
+                    </span>
+                    <span class="cc-chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5L9 8l4 7 2.5-4 6 8.5z" /></svg>
+                        Dağ
+                    </span>
+                </div>
+
+                <!-- Kart görünümü -->
+                <div class="cc-pv-card">
+                    <span class="cc-pv-icon pv-icon-slot"></span>
+                    <div class="cc-pv-body">
+                        <h3 class="pv-name"></h3>
+                        <p id="pvDesc"></p>
+                        <span class="badge" id="pvStatus"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card cc-danger-zone">
+            <h2>Kategoriyi sil</h2>
+            <p>Kategori kalıcı olarak silinir. Sadece gizlemek istiyorsanız "Aktif" anahtarını kapatın.</p>
+            <form asp-action="DeleteCategory" method="post" style="margin:0"
+                  data-confirm="@($"\"{Model.CategoryName}\" kategorisi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                <input type="hidden" name="id" value="@Model.CategoryId" />
+                <button type="submit" class="cc-del-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                    Kategoriyi Sil
+                </button>
+            </form>
+        </section>
+    </aside>
+</div>
+
+<script src="~/js/admin-list.js" asp-append-version="true"></script>
+<script src="~/js/category-form.js" asp-append-version="true"></script>

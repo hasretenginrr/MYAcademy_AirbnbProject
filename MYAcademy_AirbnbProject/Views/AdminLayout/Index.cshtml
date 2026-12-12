@@ -1,5 +1,5 @@
-﻿﻿@{
-Layout = null;
+@{
+    Layout = null;
 }
 
 <!DOCTYPE html>
@@ -9,24 +9,21 @@ Layout = null;
 
 <body>
     <div class="app">
-            
+
         @await Component.InvokeAsync("_AdminLayoutSidebarComponentPartial")
-       
+
         <div class="backdrop" id="sbBackdrop"></div>
         <div class="main">
-            
-        @await Component.InvokeAsync("_AdminLayoutNavbarComponentPartial")
 
-			<main class="content" itemid="content">
+            @await Component.InvokeAsync("_AdminLayoutNavbarComponentPartial")
 
-            @RenderBody()
-
-        </main><
+            <main class="content" id="content">
+                @RenderBody()
+            </main>
         </div>
     </div>
-  
+
     @await Component.InvokeAsync("_AdminLayoutScriptComponentPartial")
 
-    
 </body>
 </html>
