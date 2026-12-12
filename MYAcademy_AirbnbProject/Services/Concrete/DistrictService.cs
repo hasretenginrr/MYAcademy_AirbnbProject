@@ -1,11 +1,9 @@
 ﻿using AutoMapper;
-using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.DistrictDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
-using MYAcademy_AirbnbProject.Settings;
 
 namespace MYAcademy_AirbnbProject.Services.Concrete
 {
@@ -19,7 +17,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         public DistrictService(IMapper mapper,MongoDbContext context)
         {
             
-            _districtCollection = context.Cities;
+            _districtCollection = context.Districts;
             _mapper = mapper;
         }
 
@@ -36,14 +34,14 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
         public async Task<List<ResultDistrictDto>> GetAllDistrictsAsync()
         {
-           var values = await _districtCollection.Find(district => true).ToListAsync(); //veritabanındaki tüm şehirleri getirir
+           var values = await _districtCollection.Find(district => true).ToListAsync(); //veritabanındaki tüm bölgeleri getirir
             return _mapper.Map<List<ResultDistrictDto>>(values); //entity'den dto'ya dönüştürme işlemi
         }
 
-        public async Task<GetByIdDistrictDto> GetyByIdDistrictAsync(string id)
+        public async Task<GetByIdDistrictDto> GetByIdDistrictAsync(string id)
         {
             var values =await _districtCollection.Find(x => x.DistrictId == id).FirstOrDefaultAsync(); 
-            //veritabanından id'ye göre şehir getirir
+            //veritabanından id'ye göre bölge getirir
             return _mapper.Map<GetByIdDistrictDto>(values); //entity'den dto'ya dönüştürme işlemi
         }
 

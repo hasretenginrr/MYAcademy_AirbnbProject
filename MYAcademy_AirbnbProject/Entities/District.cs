@@ -9,6 +9,9 @@ namespace MYAcademy_AirbnbProject.Entities
         [BsonRepresentation(BsonType.ObjectId)]
 
         public string DistrictId { get; set; }
+        public string DistrictNameEn { get; set; }
+        public string DescriptionEn { get; set; }
+        
 
         public string DistrictName { get; set; }
 
@@ -17,6 +20,7 @@ namespace MYAcademy_AirbnbProject.Entities
         public string ImageUrl { get; set; }
 
         public bool IsActive { get; set; } = true;
+        public bool IsFeatured { get; set; } 
 
     }
 }

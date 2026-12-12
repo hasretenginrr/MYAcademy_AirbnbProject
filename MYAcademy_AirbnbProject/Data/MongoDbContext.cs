@@ -14,6 +14,9 @@ namespace MYAcademy_AirbnbProject.Data
         public IMongoCollection<Reservation> Reservations { get; }
         public IMongoCollection<Review> Reviews { get; }
 
+        public IMongoCollection<Amenity> Amenities { get; }
+        public IMongoCollection<Admin> Admins { get; }
+
         public MongoDbContext(IOptions<MongoDbSettings> options)
         {
             var settings = options.Value;
@@ -27,6 +30,8 @@ namespace MYAcademy_AirbnbProject.Data
             AppUsers = database.GetCollection<AppUser>(settings.AppUserCollectionName);
             Reservations = database.GetCollection<Reservation>(settings.ReservationCollectionName);
             Reviews = database.GetCollection<Review>(settings.ReviewCollectionName);
+            Amenities = database.GetCollection<Amenity>(settings.AmenityCollectionName);
+            Admins = database.GetCollection<Admin>(settings.AdminCollectionName);
         }
     }
 }

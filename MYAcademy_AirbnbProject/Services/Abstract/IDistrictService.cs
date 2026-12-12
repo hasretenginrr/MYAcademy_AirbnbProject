@@ -12,6 +12,6 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
 
         Task DeleteDistrictAsync(string id);
 
-        Task<GetByIdDistrictDto> GetyByIdDistrictAsync(string id);
+        Task<GetByIdDistrictDto> GetByIdDistrictAsync(string id);
     }
 }

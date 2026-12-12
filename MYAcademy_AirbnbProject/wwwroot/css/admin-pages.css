@@ -1,0 +1,708 @@
+/* =====================================================================
+   Yönetim paneli ortak sayfa stilleri
+   - cc-*  : Oluştur / Düzenle formları (kart, alanlar, anahtar, önizleme)
+   - ct-*  : Liste tabloları (arama kutusu, tablo, butonlar)
+   Genel .card, .btn, .badge, .table vb. layout stillerinden (AdminLayout) gelir.
+   ===================================================================== */
+
+/* ---------- Form stilleri ---------- */
+    /* =====================================================================
+       [CSS] UpdateDistrict — sadece bu sayfaya ait stiller
+       (CreateDistrict ile aynı tasarım dili; genel .card, .btn, .badge layout'tan gelir)
+       ===================================================================== */
+    .cc-grid {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) 340px;
+        gap: 20px;
+        align-items: start
+    }
+
+    .cc-body {
+        padding: 20px;
+        display: grid;
+        gap: 18px
+    }
+
+    .cc-field {
+        display: grid;
+        gap: 6px;
+        min-width: 0
+    }
+
+        .cc-field label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+            .cc-field label .req {
+                color: var(--danger);
+                margin-left: 2px
+            }
+
+    .cc-input {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        color: var(--text);
+        transition: border-color .15s, box-shadow .15s, background .15s
+    }
+
+    textarea.cc-input {
+        height: auto;
+        min-height: 110px;
+        padding: 10px 12px;
+        resize: vertical;
+        line-height: 1.5
+    }
+
+    .cc-input:focus {
+        outline: none;
+        border-color: var(--accent-dark);
+        box-shadow: 0 0 0 3px var(--accent-soft)
+    }
+
+    /* Değiştirilen alanı hafifçe işaretle */
+    .cc-input.is-changed {
+        background: #FFFBEB;
+        border-color: #F2D98B
+    }
+
+    .cc-input-icon {
+        position: relative
+    }
+
+        .cc-input-icon svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            pointer-events: none
+        }
+
+        .cc-input-icon .cc-input {
+            padding-left: 38px
+        }
+
+    .cc-hint {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--muted)
+    }
+
+    .cc-err {
+        font-size: 12.5px;
+        color: var(--danger-tx)
+    }
+
+        .cc-err:empty {
+            display: none
+        }
+
+    /* Aktif/Pasif anahtarı */
+    .cc-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        background: #FAFBFC;
+        cursor: pointer
+    }
+
+        .cc-switch b {
+            display: block;
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        .cc-switch small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .cc-switch input {
+            appearance: none;
+            -webkit-appearance: none;
+            flex: none;
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            background: #D5D9E0;
+            position: relative;
+            cursor: pointer;
+            transition: background .2s;
+            margin: 0
+        }
+
+            .cc-switch input::after {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 1px 3px rgba(0,0,0,.2);
+                transition: transform .2s
+            }
+
+            .cc-switch input:checked {
+                background: var(--accent-dark)
+            }
+
+                .cc-switch input:checked::after {
+                    transform: translateX(20px)
+                }
+
+            .cc-switch input:focus-visible {
+                outline: 2px solid var(--accent-dark);
+                outline-offset: 2px
+            }
+
+    .cc-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border-top: 1px solid var(--line)
+    }
+
+    .cc-dirty {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #92600A;
+        margin-right: auto
+    }
+
+        .cc-dirty::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E5A50A
+        }
+
+    form.is-dirty .cc-dirty {
+        display: inline-flex
+    }
+
+    .cc-foot-actions {
+        display: flex;
+        gap: 10px;
+        margin-left: auto
+    }
+
+    .cc-cancel {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: var(--radius-s);
+        border: 1px solid var(--line);
+        background: #fff;
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text);
+        cursor: pointer
+    }
+
+        .cc-cancel:hover {
+            border-color: #C9CED6;
+            background: #FAFBFC
+        }
+
+        .cc-cancel[disabled] {
+            opacity: .45;
+            cursor: default;
+            pointer-events: none
+        }
+
+        .cc-cancel svg {
+            width: 16px;
+            height: 16px
+        }
+
+    .btn[disabled] {
+        opacity: .5;
+        cursor: default;
+        pointer-events: none
+    }
+
+    /* Önizleme kartı */
+    .cc-preview {
+        position: sticky;
+        top: 20px;
+        display: grid;
+        gap: 16px
+    }
+
+    .cc-pv-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px
+    }
+
+    .cc-pv-card {
+        overflow: hidden;
+        padding: 0
+    }
+
+    .cc-pv-img {
+        position: relative;
+        aspect-ratio: 4/3;
+        background: #F1F3F6;
+        display: grid;
+        place-items: center;
+        color: #A0A7B2
+    }
+
+        .cc-pv-img img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none
+        }
+
+        .cc-pv-img.has-img img {
+            display: block
+        }
+
+        .cc-pv-img.has-img .cc-pv-empty {
+            display: none
+        }
+
+    .cc-pv-empty {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        text-align: center;
+        padding: 0 20px
+    }
+
+        .cc-pv-empty svg {
+            width: 32px;
+            height: 32px
+        }
+
+    .cc-pv-status {
+        position: absolute;
+        top: 12px;
+        left: 12px
+    }
+
+    .cc-pv-body {
+        padding: 14px 16px 16px
+    }
+
+        .cc-pv-body h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600
+        }
+
+    .cc-pv-desc {
+        margin: 10px 0 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #4B5563;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+    }
+
+    .is-placeholder {
+        color: #A0A7B2 !important
+    }
+
+    /* Tehlikeli işlem kutusu */
+    .cc-danger {
+        padding: 16px;
+        border: 1px solid #F2C4C2;
+        border-radius: var(--radius-s);
+        background: #fff
+    }
+
+        .cc-danger b {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--danger-tx)
+        }
+
+        .cc-danger p {
+            margin: 4px 0 12px;
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+    .cc-del {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        height: 36px;
+        border-radius: var(--radius-s);
+        border: 1px solid #F2C4C2;
+        background: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--danger-tx);
+        transition: background .15s,border-color .15s
+    }
+
+        .cc-del:hover {
+            background: var(--danger-bg);
+            border-color: var(--danger)
+        }
+
+        .cc-del svg {
+            width: 16px;
+            height: 16px
+        }
+
+    @media (max-width:980px) {
+        .cc-grid {
+            grid-template-columns: 1fr
+        }
+
+        .cc-preview {
+            position: static
+        }
+    }
+
+    @media (max-width:640px) {
+        .cc-body {
+            padding: 16px 14px
+        }
+
+        .cc-foot {
+            flex-wrap: wrap;
+            padding: 12px 14px
+        }
+
+        .cc-foot-actions {
+            width: 100%
+        }
+
+            .cc-foot-actions > * {
+                flex: 1;
+                justify-content: center
+            }
+    }
+
+/* ---------- Liste stilleri ---------- */
+    /* =====================================================================
+       [CSS] DistrictList — sadece bu sayfaya ait stiller
+       (Genel .card, .btn, .table, .badge vb. layout CSS'inden gelir)
+       ===================================================================== */
+    .ct-table {
+        min-width: 780px
+    }
+
+        .ct-table .c-no {
+            width: 64px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums
+        }
+
+        .ct-table .c-act {
+            width: 1%;
+            white-space: nowrap
+        }
+
+    .ct-district {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0
+    }
+
+    /* Bölge görseli küçük resmi */
+    .ct-thumb {
+        position: relative;
+        width: 56px;
+        height: 42px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex: none;
+        background: #F1F3F6;
+        color: #A0A7B2;
+        display: grid;
+        place-items: center
+    }
+
+        .ct-thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ct-thumb svg {
+            width: 20px;
+            height: 20px
+        }
+
+    .ct-district b {
+        display: block;
+        font-weight: 600
+    }
+
+    .ct-desc {
+        color: #4B5563;
+        max-width: 420px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+    }
+
+    .ct-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px
+    }
+
+    .ct-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: var(--radius-s);
+        border: 1px solid var(--line);
+        background: #fff;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        transition: background .15s,border-color .15s,color .15s
+    }
+
+        .ct-btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .ct-btn:hover {
+            border-color: #C9CED6;
+            background: #FAFBFC
+        }
+
+        .ct-btn.is-danger {
+            color: var(--danger-tx);
+            border-color: #F2C4C2
+        }
+
+            .ct-btn.is-danger:hover {
+                background: var(--danger-bg);
+                border-color: var(--danger)
+            }
+
+    /* Arama kutusu */
+    .ct-tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .ct-search {
+        position: relative;
+        flex: 1;
+        max-width: 320px
+    }
+
+        .ct-search svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: var(--muted);
+            pointer-events: none
+        }
+
+        .ct-search input {
+            width: 100%;
+            height: 38px;
+            padding: 0 12px 0 36px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-s);
+            background: #fff;
+            font: inherit;
+            font-size: 14px;
+            color: var(--text)
+        }
+
+            .ct-search input:focus {
+                outline: none;
+                border-color: var(--accent-dark);
+                box-shadow: 0 0 0 3px var(--accent-soft)
+            }
+
+    .ct-stats {
+        margin-left: auto;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap
+    }
+
+        .ct-stats b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+    .ct-empty {
+        padding: 40px 20px !important;
+        text-align: center;
+        color: var(--muted)
+    }
+
+        .ct-empty a {
+            color: var(--accent-dark);
+            font-weight: 600
+        }
+
+    .ct-foot {
+        padding: 14px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted)
+    }
+
+        .ct-foot b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+    @media (max-width:760px) {
+        .ct-table {
+            min-width: 0
+        }
+
+            .ct-table tbody tr {
+                grid-template-columns: 1fr auto
+            }
+
+            .ct-table td.c-no {
+                display: none
+            }
+
+            .ct-table td.c-district {
+                grid-column: 1
+            }
+
+            .ct-table td.c-status {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: center
+            }
+
+            .ct-table td.c-desc, .ct-table td.c-act, .ct-table td.ct-empty {
+                grid-column: 1/-1;
+                grid-row: auto
+            }
+
+        .ct-tools {
+            flex-wrap: wrap;
+            padding: 12px 14px
+        }
+
+        .ct-search {
+            max-width: none;
+            flex-basis: 100%
+        }
+
+        .ct-stats {
+            margin-left: 0
+        }
+
+        .ct-actions {
+            justify-content: stretch
+        }
+
+        .ct-btn {
+            flex: 1;
+            justify-content: center
+        }
+
+        .ct-foot {
+            padding: 12px 14px
+        }
+    }
+
+/* =====================================================================
+   [CSS] Olanak (Amenity) sayfalarına özel parçalar
+   ===================================================================== */
+.am-icon {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #F1F3F6;
+    font-size: 22px;
+    line-height: 1
+}
+
+.am-icon.is-empty {
+    color: #A0A7B2;
+    font-size: 13px
+}
+
+.am-pv-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px
+}
+
+.am-pv-row h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600
+}
+
+.am-pv-row small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px
+}
+
+.am-pv-row .am-pv-badge {
+    margin-left: auto
+}

@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.AppUserDtos;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
 namespace MYAcademy_AirbnbProject.Controllers
 {
+    [Authorize]
     public class AppUserController : Controller
     {
         private readonly IAppUserService _appUserService;

@@ -1,4 +1,4 @@
-﻿namespace MYAcademy_AirbnbProject.Dtos.AppUserDtos
+namespace MYAcademy_AirbnbProject.Dtos.AppUserDtos
 {
     public class ResultAppUserDto
     {
@@ -10,14 +10,12 @@
 
         public string Email { get; set; }
 
-        public string PasswordHash { get; set; }
-
         public string PhoneNumber { get; set; }
 
-        public string ProfileImageUrl { get; set; }
+        public string Country { get; set; }
 
-        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedDate { get; set; }
 
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { get; set; }
     }
 }

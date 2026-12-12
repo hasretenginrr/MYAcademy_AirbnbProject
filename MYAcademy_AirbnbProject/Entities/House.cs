@@ -12,6 +12,9 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public string Title { get; set; }
 
+        public string TitleEn { get; set; }
+        public string DescriptionEn { get; set; }
+
         public string Description { get; set; }
 
         public string DistrictId { get; set; }
@@ -19,8 +22,6 @@ namespace MYAcademy_AirbnbProject.Entities
         public string CategoryId { get; set; }
 
         public string Address { get; set; }
-
-        public string District { get; set; }
 
         public decimal PricePerNight { get; set; }
 
@@ -38,9 +39,12 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public List<string> Images { get; set; } = new();
 
-        public List<string> Amenities { get; set; } = new();
+        public List<string> AmenityIds { get; set; } = new();
 
         public bool IsActive { get; set; } = true;
+        public bool IsPublished { get; set; } = true;
+        public bool IsFeatured { get; set; } = true;
+
 
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
 

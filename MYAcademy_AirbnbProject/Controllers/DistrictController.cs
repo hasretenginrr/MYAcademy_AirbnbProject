@@ -1,16 +1,18 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.DistrictDtos;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
 namespace MYAcademy_AirbnbProject.Controllers
 {
+    [Authorize]
     public class DistrictController : Controller
     {
         private readonly IDistrictService _districtService;
 
-        public DistrictController(IDistrictService cityService)
+        public DistrictController(IDistrictService districtService)
         {
-            _districtService = cityService;
+            _districtService = districtService;
         }
 
         public IActionResult CreateDistrict()
@@ -41,7 +43,7 @@ namespace MYAcademy_AirbnbProject.Controllers
         [HttpGet]
         public async Task<IActionResult> UpdateDistrict(string id)
         {
-            var values = await _districtService.GetyByIdDistrictAsync(id);
+            var values = await _districtService.GetByIdDistrictAsync(id);
             return View(values);
         }
 

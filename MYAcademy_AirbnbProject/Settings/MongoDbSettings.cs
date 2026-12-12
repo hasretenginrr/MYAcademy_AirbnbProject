@@ -18,5 +18,9 @@
 
         public string ReviewCollectionName { get; set; }
 
+        public string AmenityCollectionName { get; set; }
+
+        public string AdminCollectionName { get; set; }
+
     }
 }

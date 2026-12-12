@@ -1,5 +1,6 @@
 ﻿@using System.Globalization
 @using MYAcademy_AirbnbProject.Dtos.ReviewDtos
+@using MYAcademy_AirbnbProject.Enums
 @model List<ResultReviewDto>
 @{
     ViewData["Title"] = "Değerlendirmeler";
@@ -18,27 +19,31 @@
 }
 
 @functions {
-    // Status metnini sekme anahtarına çevirir: published / pending / hidden
-    static string TabOf(ResultReviewDto r)
+    // Status değerini sekme anahtarına çevirir: published / pending / hidden
+    static string TabOf(ResultReviewDto r) => r.Status switch
     {
-        var s = (r.Status ?? "").Trim().ToLowerInvariant();
-        if (!r.IsActive || s is "reddedildi" or "gizlendi" or "rejected") return "hidden";
-        if (s is "beklemede" or "onay bekliyor" or "pending") return "pending";
-        return "published";
-    }
+        ReviewStatus.Hidden => "hidden",
+        ReviewStatus.Pending => "pending",
+        _ => "published"
+    };
 
-    // Status metnine göre rozet rengi
-    static string BadgeOf(string status)
+    // Status değerine göre rozet rengi
+    static string BadgeOf(ReviewStatus status) => status switch
     {
-        var s = (status ?? "").Trim().ToLowerInvariant();
-        return s switch
-        {
-            "onaylandı" or "onaylandi" or "yayında" or "approved" => "b-ok",
-            "beklemede" or "onay bekliyor" or "pending" => "b-wait",
-            "reddedildi" or "rejected" => "b-cancel",
-            _ => "b-done"
-        };
-    }
+        ReviewStatus.Approved => "b-ok",
+        ReviewStatus.Pending => "b-wait",
+        ReviewStatus.Hidden => "b-done",
+        _ => "b-done"
+    };
+
+    // Ekranda görünen metin (localization adımında .resx'e taşınacak)
+    static string StatusLabel(ReviewStatus status) => status switch
+    {
+        ReviewStatus.Approved => "Onaylandı",
+        ReviewStatus.Pending => "Beklemede",
+        ReviewStatus.Hidden => "Gizli",
+        _ => status.ToString()
+    };
 
     // Uzun Id'leri kısaltır: 665f1c2a9b3e4d0012ab34cd → …ab34cd
     static string ShortId(string id) =>
@@ -228,15 +233,7 @@
                             </div>
                             <div class="rl-side">
                                 <span class="rl-time" title="@item.CreatedDate.ToString("dd.MM.yyyy HH:mm", tr)">@item.CreatedDate.ToString("d MMM yyyy", tr)</span>
-                                <span class="badge @BadgeOf(item.Status)">@(string.IsNullOrWhiteSpace(item.Status) ? "—" : item.Status)</span>
-                                @if (item.IsActive)
-                                {
-                                    <span class="rl-chip is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>Yayında</span>
-                                }
-                                else
-                                {
-                                    <span class="rl-chip is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" /></svg>Gizli</span>
-                                }
+                                <span class="badge @BadgeOf(item.Status)">@StatusLabel(item.Status)</span>
                             </div>
                         </div>
 

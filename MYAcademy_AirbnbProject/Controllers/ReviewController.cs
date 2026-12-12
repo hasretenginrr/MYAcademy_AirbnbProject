@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MYAcademy_AirbnbProject.Services.Abstract;
 using System.Threading.Tasks;
 
 namespace MYAcademy_AirbnbProject.Controllers
 {
+    [Authorize]
     public class ReviewController : Controller
     {
         private readonly IReviewService _reviewService;
@@ -28,7 +30,7 @@ namespace MYAcademy_AirbnbProject.Controllers
 
         public async Task<IActionResult> ReviewList()
         {
-           var values= await _reviewService.GetAllDistrictsAsync();
+           var values= await _reviewService.GetAllReviewsAsync();
             return View(values);
         }
 

@@ -4,7 +4,11 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
 {
     public interface IReviewService
     {
-        Task<List<ResultReviewDto>> GetAllDistrictsAsync();
+        Task<List<ResultReviewDto>> GetAllReviewsAsync();
+
+        Task<List<ResultReviewWithAppUserDto>> GetAllReviewsWithAppUsersAsync();
+
+        Task<GetByIdReviewDto> GetByIdReviewAsync(string id);
 
         Task CreateReviewAsync(CreateReviewDto createReviewDto);
 
@@ -12,14 +16,9 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
 
         Task DeleteReviewAsync(string id);
 
-        Task<GetByIdReviewDto> GetyByIdReviewAsync(string id);
-
         Task<double> GetAverageRatingAsync();
         Task<long> GetPublishedReviewCountAsync();
         Task<long> GetTotalReviewCountAsync();
         Task<long> GetLast30DaysReviewCountAsync();
-
-        Task<List<ResultReviewWithAppUserDto>> GetAllReviewsWithAppUsersAsync();
-
     }
 }

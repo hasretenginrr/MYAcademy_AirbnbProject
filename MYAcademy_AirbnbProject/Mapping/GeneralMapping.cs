@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using MYAcademy_AirbnbProject.Dtos.AdminDtos;
+using MYAcademy_AirbnbProject.Dtos.AmenityDtos;
 using MYAcademy_AirbnbProject.Dtos.AppUserDtos;
 using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MYAcademy_AirbnbProject.Dtos.DistrictDtos;
@@ -17,8 +19,8 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<Category, ResultCategoryDto>().ReverseMap();
             CreateMap<Category, GetByIdCategoryDto>().ReverseMap();
 
-            CreateMap<House, CreateHouseDto>();
-            CreateMap<House, UpdateHouseDto>();
+            CreateMap<House, CreateHouseDto>().ReverseMap();
+            CreateMap<House, UpdateHouseDto>().ReverseMap();
             CreateMap<House, ResultHouseDto>().ReverseMap();
             CreateMap<House, GetByIdHouseDto>().ReverseMap();
 
@@ -33,9 +35,17 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<Review, ResultReviewDto>().ReverseMap();
 
             CreateMap<AppUser, CreateAppUserDto>().ReverseMap();
+            CreateMap<AppUser, UpdateAppUserDto>().ReverseMap();
+            CreateMap<AppUser, GetByIdAppUserDto>().ReverseMap();
+            CreateMap<AppUser, ResultAppUserDto>().ReverseMap();
 
             CreateMap<Review, ResultReviewWithAppUserDto>().ForMember(x=>x.FirstName, opt => opt.Ignore()).ForMember(x => x.LastName, opt => opt.Ignore());
 
+            CreateMap<Amenity, CreateAmenityDto>().ReverseMap();
+            CreateMap<Amenity, UpdateAmenityDto>().ReverseMap();
+            CreateMap<Amenity, ResultAmenityDto>().ReverseMap();
+
+            CreateMap<Admin, ResultAdminDto>().ReverseMap();
 
         }
     }
