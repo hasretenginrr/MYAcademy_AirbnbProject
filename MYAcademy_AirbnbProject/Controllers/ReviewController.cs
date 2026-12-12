@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MYAcademy_AirbnbProject.Services.Abstract;
-using System.Threading.Tasks;
 
 namespace MYAcademy_AirbnbProject.Controllers
 {

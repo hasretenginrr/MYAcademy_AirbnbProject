@@ -711,3 +711,47 @@
 .am-pv-row .am-pv-badge {
     margin-left: auto
 }
+
+/* ============================================================
+   Müşteriler (AppUser): baş harf avatarı, iki sütunlu form satırı
+   ============================================================ */
+.au-avatar {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #EEF2FF;
+    color: #4F46E5;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px
+}
+
+.au-avatar.is-lg {
+    width: 48px;
+    height: 48px;
+    font-size: 16px
+}
+
+.au-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.au-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+}
+
+@media (max-width:640px) {
+    .au-row {
+        grid-template-columns: 1fr
+    }
+}

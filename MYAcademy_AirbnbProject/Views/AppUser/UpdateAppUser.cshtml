@@ -1,0 +1,128 @@
+@using MYAcademy_AirbnbProject.Dtos.AppUserDtos
+@model UpdateAppUserDto
+@{
+    ViewData["Title"] = "Müşteriyi Düzenle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var fullName = $"{Model.FirstName} {Model.LastName}".Trim();
+}
+
+<link rel="stylesheet" href="~/css/admin-pages.css" asp-append-version="true" />
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>Müşteriyi Düzenle</h1>
+        <p><b>@fullName</b> adlı müşterinin bilgilerini güncelleyin.</p>
+    </div>
+    <div class="page-actions">
+        <a class="cc-cancel" asp-action="AppUserList">← Müşteri Listesi</a>
+    </div>
+</section>
+
+<div class="cc-grid">
+
+    <!-- ▼▼▼ Form ▼▼▼ -->
+    <form class="card" id="appUserForm" data-track-changes asp-action="UpdateAppUser" method="post" aria-labelledby="userFormTitle">
+        <input type="hidden" asp-for="AppUserId" />
+
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="userFormTitle">Müşteri Bilgileri</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+        </div>
+
+        <div class="cc-body">
+            <div asp-validation-summary="ModelOnly" class="cc-err"></div>
+
+            <div class="au-row">
+                <div class="cc-field">
+                    <label asp-for="FirstName">Ad<span class="req">*</span></label>
+                    <input asp-for="FirstName" class="cc-input" placeholder="Örn. Ayşe" maxlength="35" required autocomplete="off" />
+                    <span asp-validation-for="FirstName" class="cc-err"></span>
+                </div>
+
+                <div class="cc-field">
+                    <label asp-for="LastName">Soyad<span class="req">*</span></label>
+                    <input asp-for="LastName" class="cc-input" placeholder="Örn. Yılmaz" maxlength="35" required autocomplete="off" />
+                    <span asp-validation-for="LastName" class="cc-err"></span>
+                </div>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="Email">E-posta<span class="req">*</span></label>
+                <input asp-for="Email" type="email" class="cc-input" placeholder="ornek@mail.com" maxlength="100" required autocomplete="off" />
+                <span asp-validation-for="Email" class="cc-err"></span>
+            </div>
+
+            <div class="au-row">
+                <div class="cc-field">
+                    <label asp-for="PhoneNumber">Telefon</label>
+                    <input asp-for="PhoneNumber" type="tel" class="cc-input" placeholder="+90 5xx xxx xx xx" maxlength="20" autocomplete="off" />
+                    <span asp-validation-for="PhoneNumber" class="cc-err"></span>
+                </div>
+
+                <div class="cc-field">
+                    <label asp-for="Country">Ülke<span class="req">*</span></label>
+                    <input asp-for="Country" class="cc-input" placeholder="Örn. Türkiye" maxlength="50" required autocomplete="off" />
+                    <span asp-validation-for="Country" class="cc-err"></span>
+                </div>
+            </div>
+
+            <label class="cc-switch" for="IsActive">
+                <span>
+                    <b>Aktif</b>
+                    <small>Pasif müşteriler için yeni rezervasyon oluşturulmaz, geçmiş kayıtları korunur.</small>
+                </span>
+                <input asp-for="IsActive" type="checkbox" role="switch" />
+            </label>
+        </div>
+
+        <div class="cc-foot">
+            <span class="cc-dirty">Kaydedilmemiş değişiklikler var</span>
+            <div class="cc-foot-actions">
+                <button type="button" class="cc-cancel" id="resetBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 102.4-5.7M4 4v4.5h4.5" /></svg>
+                    Geri Al
+                </button>
+                <button type="submit" class="btn btn-accent" id="saveBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    Değişiklikleri Kaydet
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- ▼▼▼ Sağ sütun: önizleme + silme ▼▼▼ -->
+    <aside class="cc-preview" aria-label="Önizleme">
+        <div>
+            <div class="cc-pv-label">Önizleme</div>
+            <div class="card cc-pv-card">
+                <div class="am-pv-row">
+                    <span class="au-avatar is-lg" id="pvInitials">?</span>
+                    <div style="min-width:0">
+                        <h3 id="pvName">Ad Soyad</h3>
+                        <small id="pvEmail">E-posta</small>
+                        <small id="pvCountry">Ülke</small>
+                    </div>
+                    <span class="am-pv-badge" id="pvStatus"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cc-danger">
+            <b>Müşteriyi sil</b>
+            <p>Müşteri kalıcı olarak silinir. Rezervasyon ve yorum geçmişi olan müşterileri silmek yerine "Aktif" anahtarını kapatın.</p>
+            <form asp-action="DeleteAppUser" method="post" style="margin:0"
+                  data-confirm="@($"\"{fullName}\" adlı müşteri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                <input type="hidden" name="id" value="@Model.AppUserId" />
+                <button type="submit" class="cc-del">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                    Müşteriyi Sil
+                </button>
+            </form>
+        </div>
+    </aside>
+</div>
+
+<script src="~/js/admin-list.js" asp-append-version="true"></script>
+<script src="~/js/appuser-form.js" asp-append-version="true"></script>
