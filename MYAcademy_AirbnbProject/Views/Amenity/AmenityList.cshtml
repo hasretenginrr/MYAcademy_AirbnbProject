@@ -69,16 +69,17 @@
                     foreach (var item in amenities)
                     {
                         rowNo++;
-                        <tr data-search="@($"{item.AmenityName} {item.AmenityNameEn}")">
+                        <tr data-search="@($"{item.AmenityName} {item.AmenityNameEn} {item.AmenityNameDe}")">
                             <td class="c-no">@rowNo</td>
                             <td data-label="Olanak">
                                 <div class="ct-district">
                                     <span class="am-icon @(string.IsNullOrWhiteSpace(item.Icon) ? "is-empty" : "")">@(string.IsNullOrWhiteSpace(item.Icon) ? "—" : item.Icon)</span>
                                     <div>
-                                        <b>@item.AmenityName</b>
-                                        @if (!string.IsNullOrWhiteSpace(item.AmenityNameEn))
+                                        <b>@item.DisplayName</b>
+                                        @{ var otherNames = LocalizedText.Others(item.AmenityName, item.AmenityNameEn, item.AmenityNameDe); }
+                                        @if (otherNames.Length > 0)
                                         {
-                                            <small style="color:var(--muted)">@item.AmenityNameEn</small>
+                                            <small style="color:var(--muted)">@otherNames</small>
                                         }
                                     </div>
                                 </div>

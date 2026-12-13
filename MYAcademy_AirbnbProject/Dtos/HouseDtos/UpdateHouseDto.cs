@@ -8,9 +8,13 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public string TitleEn { get; set; }
 
+        public string? TitleDe { get; set; }
+
         public string Description { get; set; }
 
         public string DescriptionEn { get; set; }
+
+        public string? DescriptionDe { get; set; }
 
         public string DistrictId { get; set; }
 

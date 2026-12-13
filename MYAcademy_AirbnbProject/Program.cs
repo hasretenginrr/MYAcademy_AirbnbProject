@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
 using MYAcademy_AirbnbProject.Services.Concrete;
 using MYAcademy_AirbnbProject.Settings;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +35,24 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DatabaseSeeder>();
 
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
+
+var supportedCultures = AppCultures.All
+    .Select(x => new CultureInfo(x.Code))
+    .ToArray();
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(AppCultures.Default);
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
+
+
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -43,8 +63,7 @@ builder.Services
         options.SlidingExpiration = true;
         options.Cookie.Name = "Stayora.Auth";
     });
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
@@ -59,7 +78,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
+app.UseRequestLocalization();
 app.UseHttpsRedirection();
 app.UseRouting();
 

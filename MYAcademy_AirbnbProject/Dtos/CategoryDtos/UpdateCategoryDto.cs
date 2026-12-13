@@ -16,11 +16,17 @@ namespace MYAcademy_AirbnbProject.Dtos.CategoryDtos
         [StringLength(50, ErrorMessage = "İngilizce ad en fazla 50 karakter olabilir.")]
         public string? CategoryNameEn { get; set; }
 
+        [StringLength(50, ErrorMessage = "Almanca ad en fazla 50 karakter olabilir.")]
+        public string? CategoryNameDe { get; set; }
+
         [StringLength(250, ErrorMessage = "Açıklama en fazla 250 karakter olabilir.")]
         public string? Description { get; set; }
 
         [StringLength(250, ErrorMessage = "İngilizce açıklama en fazla 250 karakter olabilir.")]
         public string? DescriptionEn { get; set; }
+
+        [StringLength(250, ErrorMessage = "Almanca açıklama en fazla 250 karakter olabilir.")]
+        public string? DescriptionDe { get; set; }
 
         [Required(ErrorMessage = "Lütfen bir ikon seçin.")]
         [CategoryIcon]

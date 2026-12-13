@@ -1,0 +1,24 @@
+@using System.Globalization
+@using MYAcademy_AirbnbProject.Settings
+@{
+    // Seçili dil: middleware'in bu istek için belirlediği kültür
+    var current = CultureInfo.CurrentUICulture.Name;
+
+    // Dil değişince kullanıcı aynı sayfaya (query string dahil) geri dönsün
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<form class="lang-switch" asp-controller="Language" asp-action="SetLanguage" method="post"
+      role="group" aria-label="@Localizer["Language"]">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    @foreach (var lang in AppCultures.All)
+    {
+        var isActive = string.Equals(lang.Code, current, StringComparison.OrdinalIgnoreCase);
+        <button type="submit" name="culture" value="@lang.Code"
+                class="lang-btn@(isActive ? " is-active" : "")"
+                title="@lang.NativeName" lang="@lang.Code"
+                aria-pressed="@(isActive ? "true" : "false")">
+            @lang.ShortName
+        </button>
+    }
+</form>

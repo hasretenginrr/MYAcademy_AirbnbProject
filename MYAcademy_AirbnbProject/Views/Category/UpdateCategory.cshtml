@@ -54,6 +54,15 @@
             </div>
 
             <div class="cc-field">
+                <label asp-for="CategoryNameDe">Kategori adı (Almanca)</label>
+                <input asp-for="CategoryNameDe" class="input" placeholder="z. B. Am Meer" maxlength="50" autocomplete="off" />
+                <div class="cc-hint-row">
+                    <span asp-validation-for="CategoryNameDe"></span>
+                    <span class="cc-counter" data-counter-for="CategoryNameDe" data-max="50">0/50</span>
+                </div>
+            </div>
+
+            <div class="cc-field">
                 <label asp-for="Description">Açıklama (Türkçe)</label>
                 <textarea asp-for="Description" placeholder="Örn. Denize yürüme mesafesinde, manzaralı konaklamalar." maxlength="250"></textarea>
                 <div class="cc-hint-row">
@@ -68,6 +77,15 @@
                 <div class="cc-hint-row">
                     <span asp-validation-for="DescriptionEn"></span>
                     <span class="cc-counter" data-counter-for="DescriptionEn" data-max="250">0/250</span>
+                </div>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="DescriptionDe">Açıklama (Almanca)</label>
+                <textarea asp-for="DescriptionDe" placeholder="z. B. Unterkünfte in Gehweite zum Meer." maxlength="250"></textarea>
+                <div class="cc-hint-row">
+                    <span asp-validation-for="DescriptionDe"></span>
+                    <span class="cc-counter" data-counter-for="DescriptionDe" data-max="250">0/250</span>
                 </div>
             </div>
         </div>

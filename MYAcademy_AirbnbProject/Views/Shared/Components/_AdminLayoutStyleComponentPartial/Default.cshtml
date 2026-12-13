@@ -663,6 +663,47 @@
                 height: 34px
             }
 
+        /* Dil değiştirici (Views/Shared/_LanguageSwitcher.cshtml) */
+        .lang-switch {
+            display: flex;
+            gap: 2px;
+            padding: 3px;
+            margin: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-s);
+            background: #F7F8FA
+        }
+
+            .lang-switch .lang-btn {
+                min-width: 36px;
+                height: 30px;
+                padding: 0 8px;
+                border: 0;
+                border-radius: 6px;
+                background: transparent;
+                color: var(--muted);
+                font: inherit;
+                font-size: 12.5px;
+                font-weight: 600;
+                letter-spacing: .4px;
+                cursor: pointer
+            }
+
+                .lang-switch .lang-btn:hover {
+                    color: var(--text)
+                }
+
+                .lang-switch .lang-btn.is-active {
+                    background: #fff;
+                    color: var(--text);
+                    box-shadow: 0 1px 2px rgba(16,24,40,.08)
+                }
+
+                .lang-switch .lang-btn:focus-visible {
+                    outline: 2px solid var(--accent, #4F46E5);
+                    outline-offset: 1px
+                }
+
         /* =====================================================================
                                    [CSS] _PageHeader
                                    ===================================================================== */

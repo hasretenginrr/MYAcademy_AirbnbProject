@@ -1,3 +1,5 @@
+using MYAcademy_AirbnbProject.Localization;
+
 namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 {
     public class GetByIdHouseDto
@@ -8,9 +10,13 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public string TitleEn { get; set; }
 
+        public string? TitleDe { get; set; }
+
         public string Description { get; set; }
 
         public string DescriptionEn { get; set; }
+
+        public string? DescriptionDe { get; set; }
 
         public string DistrictId { get; set; }
 
@@ -43,5 +49,9 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
         public bool IsActive { get; set; }
 
         public DateTime CreatedDate { get; set; }
+
+        // Seçili dile göre gösterilecek değer (fallback: Türkçe). Karar LocalizedText.Pick içinde.
+        public string DisplayTitle => LocalizedText.Pick(Title, TitleEn, TitleDe);
+        public string DisplayDescription => LocalizedText.Pick(Description, DescriptionEn, DescriptionDe);
     }
 }

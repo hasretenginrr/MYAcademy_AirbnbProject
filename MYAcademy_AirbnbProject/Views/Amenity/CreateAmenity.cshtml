@@ -44,6 +44,13 @@
             </div>
 
             <div class="cc-field">
+                <label asp-for="AmenityNameDe">Olanak Adı (Almanca)</label>
+                <input asp-for="AmenityNameDe" class="cc-input" placeholder="z. B. Kostenloses WLAN" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir.</span></div>
+                <span asp-validation-for="AmenityNameDe" class="cc-err"></span>
+            </div>
+
+            <div class="cc-field">
                 <label asp-for="Icon">Simge</label>
                 <input asp-for="Icon" class="cc-input" placeholder="Örn. 📶" maxlength="10" autocomplete="off" />
                 <div class="cc-hint"><span>Bir emoji yazın. Listelerde ve konaklama kartlarında gösterilir.</span></div>

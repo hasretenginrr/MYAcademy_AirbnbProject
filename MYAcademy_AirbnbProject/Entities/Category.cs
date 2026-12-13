@@ -10,7 +10,9 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public string CategoryId { get; set; }
         public string CategoryNameEn { get; set; }
+        public string CategoryNameDe { get; set; }
         public string DescriptionEn { get; set; }
+        public string DescriptionDe { get; set; }
         public string CategoryName { get; set; }
         public string Description { get; set; }
         public string Icon { get; set; }

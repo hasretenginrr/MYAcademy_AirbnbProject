@@ -10,7 +10,9 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public string DistrictId { get; set; }
         public string DistrictNameEn { get; set; }
+        public string DistrictNameDe { get; set; }
         public string DescriptionEn { get; set; }
+        public string DescriptionDe { get; set; }
         
 
         public string DistrictName { get; set; }

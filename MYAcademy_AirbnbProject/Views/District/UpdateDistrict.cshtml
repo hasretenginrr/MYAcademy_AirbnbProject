@@ -46,6 +46,13 @@
             </div>
 
             <div class="cc-field">
+                <label asp-for="DistrictNameDe">Bölge Adı (Almanca)</label>
+                <input asp-for="DistrictNameDe" class="cc-input" placeholder="z. B. Keşan" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir.</span></div>
+                <span asp-validation-for="DistrictNameDe" class="cc-err"></span>
+            </div>
+
+            <div class="cc-field">
                 <label asp-for="Description">Açıklama (Türkçe)</label>
                 <textarea asp-for="Description" class="cc-input" rows="4" maxlength="500" placeholder="Bölgeyi misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…"></textarea>
                 <div class="cc-hint">
@@ -59,6 +66,12 @@
                 <label asp-for="DescriptionEn">Açıklama (İngilizce)</label>
                 <textarea asp-for="DescriptionEn" class="cc-input" rows="4" maxlength="500" placeholder="Short introduction for English-speaking guests…"></textarea>
                 <span asp-validation-for="DescriptionEn" class="cc-err"></span>
+            </div>
+
+            <div class="cc-field">
+                <label asp-for="DescriptionDe">Açıklama (Almanca)</label>
+                <textarea asp-for="DescriptionDe" class="cc-input" rows="4" maxlength="500" placeholder="Kurze Vorstellung für deutschsprachige Gäste…"></textarea>
+                <span asp-validation-for="DescriptionDe" class="cc-err"></span>
             </div>
 
             <div class="cc-field">

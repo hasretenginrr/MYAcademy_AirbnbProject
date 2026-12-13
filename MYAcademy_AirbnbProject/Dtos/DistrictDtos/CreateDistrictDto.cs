@@ -11,11 +11,17 @@ namespace MYAcademy_AirbnbProject.Dtos.DistrictDtos
         [StringLength(60, ErrorMessage = "İngilizce ad en fazla 60 karakter olabilir.")]
         public string? DistrictNameEn { get; set; }
 
+        [StringLength(60, ErrorMessage = "Almanca ad en fazla 60 karakter olabilir.")]
+        public string? DistrictNameDe { get; set; }
+
         [StringLength(500, ErrorMessage = "Açıklama en fazla 500 karakter olabilir.")]
         public string? Description { get; set; }
 
         [StringLength(500, ErrorMessage = "İngilizce açıklama en fazla 500 karakter olabilir.")]
         public string? DescriptionEn { get; set; }
+
+        [StringLength(500, ErrorMessage = "Almanca açıklama en fazla 500 karakter olabilir.")]
+        public string? DescriptionDe { get; set; }
 
         [Url(ErrorMessage = "Geçerli bir görsel adresi girin (http/https).")]
         [StringLength(500, ErrorMessage = "Görsel adresi en fazla 500 karakter olabilir.")]

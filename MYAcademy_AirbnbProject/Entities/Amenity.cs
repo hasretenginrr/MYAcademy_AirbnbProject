@@ -11,6 +11,7 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public string AmenityName { get; set; }
         public string AmenityNameEn { get; set; }
+        public string AmenityNameDe { get; set; }
         public string Icon { get; set; }
         public bool IsActive { get; set; } = true;
     }

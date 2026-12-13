@@ -15,6 +15,9 @@ namespace MYAcademy_AirbnbProject.Dtos.AmenityDtos
         [StringLength(60, ErrorMessage = "İngilizce ad en fazla 60 karakter olabilir.")]
         public string? AmenityNameEn { get; set; }
 
+        [StringLength(60, ErrorMessage = "Almanca ad en fazla 60 karakter olabilir.")]
+        public string? AmenityNameDe { get; set; }
+
         [StringLength(10, ErrorMessage = "Simge en fazla 10 karakter olabilir.")]
         public string? Icon { get; set; }
 

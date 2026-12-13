@@ -72,7 +72,7 @@
                     {
                         rowNo++;
                         var icon = CategoryIcons.Find(item.Icon);
-                        <tr data-search="@($"{item.CategoryName} {item.CategoryNameEn}")">
+                        <tr data-search="@($"{item.CategoryName} {item.CategoryNameEn} {item.CategoryNameDe}")">
                             <td class="c-no">@rowNo</td>
                             <td data-label="Kategori">
                                 <div class="ct-district">
@@ -87,16 +87,17 @@
                                         }
                                     </span>
                                     <div>
-                                        <b>@item.CategoryName</b>
-                                        @if (!string.IsNullOrWhiteSpace(item.CategoryNameEn))
+                                        <b>@item.DisplayName</b>
+                                        @{ var otherNames = LocalizedText.Others(item.CategoryName, item.CategoryNameEn, item.CategoryNameDe); }
+                                        @if (otherNames.Length > 0)
                                         {
-                                            <small style="color:var(--muted)">@item.CategoryNameEn</small>
+                                            <small style="color:var(--muted)">@otherNames</small>
                                         }
                                     </div>
                                 </div>
                             </td>
                             <td class="c-desc" data-label="Açıklama">
-                                <div class="ct-desc" title="@item.Description">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</div>
+                                <div class="ct-desc" title="@item.DisplayDescription">@(string.IsNullOrWhiteSpace(item.DisplayDescription) ? "—" : item.DisplayDescription)</div>
                             </td>
                             <td class="c-status" data-label="Durum">
                                 @if (item.IsActive)
