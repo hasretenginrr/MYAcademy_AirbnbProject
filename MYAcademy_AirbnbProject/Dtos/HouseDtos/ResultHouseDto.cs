@@ -8,21 +8,21 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public string Title { get; set; }
 
-        public string TitleEn { get; set; }
+        public string? TitleEn { get; set; }
 
         public string? TitleDe { get; set; }
 
         public string Description { get; set; }
 
-        public string DescriptionEn { get; set; }
+        public string? DescriptionEn { get; set; }
 
         public string? DescriptionDe { get; set; }
 
-        public string DistrictId { get; set; }
+        public string? DistrictId { get; set; }
 
-        public string CategoryId { get; set; }
+        public string? CategoryId { get; set; }
 
-        public string Address { get; set; }
+        public string? Address { get; set; }
 
         public decimal PricePerNight { get; set; }
 
@@ -36,7 +36,7 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public int SquareMeters { get; set; }
 
-        public string ImageUrl { get; set; }
+        public string? ImageUrl { get; set; }
 
         public List<string> Images { get; set; } = new();
 
@@ -46,9 +46,13 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public bool IsFeatured { get; set; }
 
-        public bool IsActive { get; set; }
-
         public DateTime CreatedDate { get; set; }
+
+        // İlişkili kayıtların seçili dildeki adları (serviste doldurulur).
+        // Referans silinmiş/geçersizse null kalır; view "bulunamadı" gösterir, hata oluşmaz.
+        public string? CategoryDisplayName { get; set; }
+
+        public string? DistrictDisplayName { get; set; }
 
         // Seçili dile göre gösterilecek değer (fallback: Türkçe). Karar LocalizedText.Pick içinde.
         public string DisplayTitle => LocalizedText.Pick(Title, TitleEn, TitleDe);

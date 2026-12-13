@@ -45,7 +45,7 @@ namespace MYAcademy_AirbnbProject.Entities
 
         public bool IsActive { get; set; } = true;
         public bool IsPublished { get; set; } = true;
-        public bool IsFeatured { get; set; } = true;
+        public bool IsFeatured { get; set; } 
 
 
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;

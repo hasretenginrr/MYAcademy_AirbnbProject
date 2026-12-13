@@ -755,3 +755,142 @@
         grid-template-columns: 1fr
     }
 }
+
+/* ============================================================
+   Konaklamalar (House): form bölümleri, çeviri alanı, olanak ızgarası, görsel satırları
+   ============================================================ */
+.hs-sec {
+    margin: 10px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 600
+}
+
+.cc-body > .hs-sec:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0
+}
+
+.hs-sec small {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 13px
+}
+
+.hs-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+}
+
+.hs-cols-3 {
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.hs-tr {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-s, 8px);
+    padding: 12px 14px;
+    display: grid;
+    gap: 14px
+}
+
+.hs-tr summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px
+}
+
+.hs-tr summary small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px
+}
+
+.hs-amenities {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px
+}
+
+.hs-amenity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px
+}
+
+.hs-amenity:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft)
+}
+
+.hs-amenity.is-passive {
+    opacity: .6
+}
+
+.hs-amenity-icon {
+    width: 22px;
+    text-align: center
+}
+
+.hs-images {
+    display: grid;
+    gap: 8px
+}
+
+.hs-img-row {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.hs-img-row .cc-input {
+    flex: 1
+}
+
+/* İlk satır kapak görseli */
+.hs-img-row:first-child::before {
+    content: "Kapak";
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 3px 6px
+}
+
+.hs-pv-price {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted)
+}
+
+.hs-pv-price b {
+    color: var(--text)
+}
+
+/* Silinmiş/geçersiz ilişkili kayıt */
+.hs-missing {
+    color: var(--danger);
+    font-style: italic
+}
+
+@media (max-width:760px) {
+    .hs-cols, .hs-cols-3 {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media (max-width:480px) {
+    .hs-cols, .hs-cols-3 {
+        grid-template-columns: 1fr
+    }
+}

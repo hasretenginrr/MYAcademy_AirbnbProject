@@ -32,6 +32,8 @@ builder.Services.AddScoped<IAppUserService, AppUserService>();
 
 builder.Services.AddScoped<IAdminService, AdminService>();
 
+builder.Services.AddScoped<IHouseService, HouseService>();
+
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DatabaseSeeder>();
 
