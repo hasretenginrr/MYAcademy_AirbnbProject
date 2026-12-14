@@ -8,6 +8,7 @@
     var districts = Model ?? new List<ResultDistrictDto>();
     var activeCount = districts.Count(x => x.IsActive);
     var passiveCount = districts.Count - activeCount;
+    var totalRevenue = districts.Sum(x => x.Revenue);
     var rowNo = 0;
 }
 
@@ -41,7 +42,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
                 <input type="search" data-table-search placeholder="Bölge ara…" aria-label="Bölge ara" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</span>
+            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif · toplam gelir <b>@PriceFormat.Tl(totalRevenue)</b></span>
         </div>
     }
 
@@ -52,6 +53,8 @@
                     <th scope="col">#</th>
                     <th scope="col">Bölge</th>
                     <th scope="col">Açıklama</th>
+                    <th scope="col">Konaklama · Ort. Fiyat</th>
+                    <th scope="col">Rezervasyon · Gelir</th>
                     <th scope="col">Durum</th>
                     <th scope="col" class="t-right">İşlemler</th>
                 </tr>
@@ -60,7 +63,7 @@
                 @if (!districts.Any())
                 {
                     <tr>
-                        <td class="ct-empty" colspan="5">
+                        <td class="ct-empty" colspan="7">
                             Henüz bölge eklenmemiş. <a asp-action="CreateDistrict">İlk bölgeyi ekleyin</a>.
                         </td>
                     </tr>
@@ -93,6 +96,14 @@
                             </td>
                             <td class="c-desc" data-label="Açıklama">
                                 <div class="ct-desc" title="@item.DisplayDescription">@(string.IsNullOrWhiteSpace(item.DisplayDescription) ? "—" : item.DisplayDescription)</div>
+                            </td>
+                            <td class="c-desc" data-label="Konaklama · Ort. Fiyat">
+                                <b>@item.HouseCount</b> konaklama
+                                <small class="au-sub">@(item.HouseCount == 0 ? "—" : PriceFormat.Tl(item.AveragePrice) + " / gece")</small>
+                            </td>
+                            <td class="c-desc" data-label="Rezervasyon · Gelir">
+                                <b>@PriceFormat.Tl(item.Revenue)</b>
+                                <small class="au-sub">@item.ReservationCount rezervasyon</small>
                             </td>
                             <td class="c-status" data-label="Durum">
                                 @if (item.IsActive)
@@ -127,7 +138,7 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="5">Aramanızla eşleşen bölge bulunamadı.</td>
+                        <td class="ct-empty" colspan="7">Aramanızla eşleşen bölge bulunamadı.</td>
                     </tr>
                 }
             </tbody>

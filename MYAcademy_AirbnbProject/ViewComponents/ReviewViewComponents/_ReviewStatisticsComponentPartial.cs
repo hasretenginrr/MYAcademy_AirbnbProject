@@ -1,22 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MYAcademy_AirbnbProject.Services.Abstract;
+using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 
 namespace MYAcademy_AirbnbProject.ViewComponents.ReviewViewComponents
 {
     public class _ReviewStatisticsComponentPartial : ViewComponent
     {
-        private readonly IReviewService _reviewService;
-
-        public _ReviewStatisticsComponentPartial(IReviewService reviewService)
+        public IViewComponentResult Invoke(ReviewStatisticsDto statistics)
         {
-            _reviewService = reviewService;
-        }
-        public async Task<IViewComponentResult> InvokeAsync()
-        {
-            ViewBag.TotalReviewCount= await _reviewService.GetTotalReviewCountAsync();
-            ViewBag.AverageRating= await _reviewService.GetAverageRatingAsync();
-            ViewBag.Last30DaysReview= await _reviewService.GetLast30DaysReviewCountAsync();
-            return View();
+            return View(statistics);
         }
     }
 }

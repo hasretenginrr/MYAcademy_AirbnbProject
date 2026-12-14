@@ -24,6 +24,14 @@ namespace MYAcademy_AirbnbProject.Dtos.DistrictDtos
 
         public bool IsActive { get; set; }
 
+        public int HouseCount { get; set; }
+
+        public decimal AveragePrice { get; set; }
+
+        public int ReservationCount { get; set; }
+
+        public decimal Revenue { get; set; }
+
         // Seçili dile göre gösterilecek değer (fallback: Türkçe). Karar LocalizedText.Pick içinde.
         public string DisplayName => LocalizedText.Pick(DistrictName, DistrictNameEn, DistrictNameDe);
         public string DisplayDescription => LocalizedText.Pick(Description, DescriptionEn, DescriptionDe);

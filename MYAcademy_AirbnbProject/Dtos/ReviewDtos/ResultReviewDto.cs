@@ -17,5 +17,9 @@ namespace MYAcademy_AirbnbProject.Dtos.ReviewDtos
         public DateTime CreatedDate { get; set; }
 
         public ReviewStatus Status { get; set; }
+
+        public string? HouseDisplayTitle { get; set; }
+
+        public string? CustomerFullName { get; set; }
     }
 }

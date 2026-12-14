@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
+using MYAcademy_AirbnbProject.Enums;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
 namespace MYAcademy_AirbnbProject.Controllers
@@ -8,6 +9,8 @@ namespace MYAcademy_AirbnbProject.Controllers
     [Authorize]
     public class ReviewController : Controller
     {
+        public const string ErrorMessageKey = "ReviewError";
+
         private readonly IReviewService _reviewService;
 
         public ReviewController(IReviewService reviewService)
@@ -15,29 +18,44 @@ namespace MYAcademy_AirbnbProject.Controllers
             _reviewService = reviewService;
         }
 
+        public async Task<IActionResult> ReviewList()
+        {
+            var value = new ReviewListDto
+            {
+                Reviews = await _reviewService.GetAllReviewsAsync(),
+                Statistics = await _reviewService.GetStatisticsAsync()
+            };
+            return View(value);
+        }
+
+        [HttpGet]
         public IActionResult CreateReview()
         {
             return View();
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateReview(CreateReviewDto createReviewDto)
         {
-           await _reviewService.CreateReviewAsync(createReviewDto);
-            return RedirectToAction("ReviewList");
+            await _reviewService.CreateReviewAsync(createReviewDto);
+            return RedirectToAction(nameof(ReviewList));
         }
 
-        public async Task<IActionResult> ReviewList()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangeStatus(string id, ReviewStatus status)
         {
-           var values= await _reviewService.GetAllReviewsAsync();
-            return View(values);
+            TempData[ErrorMessageKey] = await _reviewService.ChangeStatusAsync(id, status);
+            return RedirectToAction(nameof(ReviewList));
         }
 
-        public async Task<IActionResult> ReviewList2()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteReview(string id)
         {
-            var values =await _reviewService.GetAllReviewsWithAppUsersAsync();
-            return View(values);
+            await _reviewService.DeleteReviewAsync(id);
+            return RedirectToAction(nameof(ReviewList));
         }
-
     }
 }

@@ -36,6 +36,8 @@ builder.Services.AddScoped<IHouseService, HouseService>();
 
 builder.Services.AddScoped<IReservationService, ReservationService>();
 
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DatabaseSeeder>();
 

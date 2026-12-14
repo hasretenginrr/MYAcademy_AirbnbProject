@@ -1,25 +1,25 @@
-﻿@using System.Globalization
+@using System.Globalization
+@using MYAcademy_AirbnbProject.Controllers
 @using MYAcademy_AirbnbProject.Dtos.ReviewDtos
 @using MYAcademy_AirbnbProject.Enums
-@model List<ResultReviewDto>
+@model ReviewListDto
 @{
     ViewData["Title"] = "Değerlendirmeler";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
-    // Model null gelirse sayfa patlamasın
-    var reviews = (Model ?? new List<ResultReviewDto>())
-                  .OrderByDescending(x => x.CreatedDate)
-                  .ToList();
+    var reviews = Model?.Reviews ?? new List<ResultReviewDto>();
+    var stats = Model?.Statistics ?? new ReviewStatisticsDto();
     var tr = new CultureInfo("tr-TR");
+    var errorMessage = TempData[ReviewController.ErrorMessageKey] as string;
 
-    // Sekme sayaçları (gerçek veriden)
-    var publishedCount = reviews.Count(x => TabOf(x) == "published");
-    var pendingCount = reviews.Count(x => TabOf(x) == "pending");
-    var hiddenCount = reviews.Count(x => TabOf(x) == "hidden");
+    var publishedCount = stats.ApprovedCount;
+    var pendingCount = stats.PendingCount;
+    var hiddenCount = stats.HiddenCount;
+    var distMax = Math.Max(1, stats.RatingDistribution.Select(x => x.Count).DefaultIfEmpty(0).Max());
+    var fullStars = (int)Math.Round(stats.AverageRating);
 }
 
 @functions {
-    // Status değerini sekme anahtarına çevirir: published / pending / hidden
     static string TabOf(ResultReviewDto r) => r.Status switch
     {
         ReviewStatus.Hidden => "hidden",
@@ -27,27 +27,8 @@
         _ => "published"
     };
 
-    // Status değerine göre rozet rengi
-    static string BadgeOf(ReviewStatus status) => status switch
-    {
-        ReviewStatus.Approved => "b-ok",
-        ReviewStatus.Pending => "b-wait",
-        ReviewStatus.Hidden => "b-done",
-        _ => "b-done"
-    };
-
-    // Ekranda görünen metin (localization adımında .resx'e taşınacak)
-    static string StatusLabel(ReviewStatus status) => status switch
-    {
-        ReviewStatus.Approved => "Onaylandı",
-        ReviewStatus.Pending => "Beklemede",
-        ReviewStatus.Hidden => "Gizli",
-        _ => status.ToString()
-    };
-
-    // Uzun Id'leri kısaltır: 665f1c2a9b3e4d0012ab34cd → …ab34cd
-    static string ShortId(string id) =>
-        string.IsNullOrWhiteSpace(id) ? "—" : id.Length > 10 ? "…" + id[^6..] : id;
+    static string Percent(int part, int total) =>
+        (total == 0 ? 0 : part * 100.0 / total).ToString("0", CultureInfo.InvariantCulture);
 }
 
 @await Component.InvokeAsync("_ReviewStyleComponentPartial")
@@ -73,86 +54,73 @@
     </div>
 </section>
 
-@await Component.InvokeAsync("_ReviewStatisticsComponentPartial")
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="card cc-err" role="alert" style="padding:14px 18px;margin-bottom:16px">@errorMessage</div>
+}
 
-<!-- ▼▼▼ Analiz panelleri — ŞİMDİLİK STATİK ▼▼▼ -->
+@await Component.InvokeAsync("_ReviewStatisticsComponentPartial", new { statistics = stats })
+
 <section class="rl-insights" aria-label="Puan analizi">
 
-    <!-- Puan dağılımı -->
     <article class="rl-panel">
-        <div class="rl-panel-head"><h2>Puan Dağılımı</h2><span class="rl-static-note">Örnek veri</span></div>
+        <div class="rl-panel-head"><h2>Puan Dağılımı</h2><span>Tüm yorumlar</span></div>
         <div class="rl-score">
-            <span class="rl-score-big">4,6</span>
+            <span class="rl-score-big">@stats.AverageRating.ToString("0.0", tr)</span>
             <div>
-                <span class="rl-stars is-lg" aria-label="5 üzerinden 4,6">
+                <span class="rl-stars is-lg" aria-label="5 üzerinden @stats.AverageRating.ToString("0.0", tr)">
                     @for (var i = 1; i <= 5; i++)
                     {
-                        <svg class="@(i <= 4 ? "on" : "off")" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
+                        <svg class="@(i <= fullStars ? "on" : "off")" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
                     }
                 </span>
-                <small>128 yayındaki değerlendirme</small>
+                <small>@stats.TotalCount değerlendirme</small>
             </div>
         </div>
         <div class="rl-dist">
-            @{
-                // Statik dağılım: puan → yorum sayısı
-                var dist = new[] { (5, 84), (4, 30), (3, 9), (2, 3), (1, 2) };
-                var distMax = dist.Max(d => d.Item2);
-            }
-            @foreach (var (stars, count) in dist)
+            @foreach (var item in stats.RatingDistribution)
             {
                 <div class="rl-dist-row">
-                    <b>@stars <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg></b>
-                    <span class="rl-bar"><i style="width:@((count * 100 / distMax).ToString(CultureInfo.InvariantCulture))%"></i></span>
-                    <span class="n">@count</span>
+                    <b>@item.Rating <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg></b>
+                    <span class="rl-bar"><i style="width:@Percent(item.Count, distMax)%"></i></span>
+                    <span class="n">@item.Count</span>
                 </div>
             }
         </div>
     </article>
 
-    <!-- Kategori puanları -->
     <article class="rl-panel">
-        <div class="rl-panel-head"><h2>Kategori Puanları</h2><span>5 üzerinden</span></div>
+        <div class="rl-panel-head"><h2>Moderasyon</h2><span>Durum dağılımı</span></div>
         <div class="rl-cats">
-            @{
-                var cats = new[] { ("Temizlik", 4.7), ("Konum", 4.9), ("İletişim", 4.6), ("Giriş", 4.4), ("Fiyat/Performans", 4.1) };
-            }
-            @foreach (var (name, score) in cats)
+            @foreach (var (name, count) in new[] { ("Yayında", publishedCount), ("Onay bekleyen", pendingCount), ("Gizli", hiddenCount) })
             {
-                <div class="rl-cat @(score < 4.2 ? "is-low" : "")">
+                <div class="rl-cat">
                     <span>@name</span>
-                    <b>@score.ToString("0.0", tr)</b>
-                    <span class="rl-bar"><i style="width:@((score / 5 * 100).ToString("0", CultureInfo.InvariantCulture))%"></i></span>
+                    <b>@count</b>
+                    <span class="rl-bar"><i style="width:@Percent(count, stats.TotalCount)%"></i></span>
                 </div>
             }
         </div>
-        <p class="rl-cat-foot">Gelişime en açık alan: <b>Fiyat/Performans</b> (4,1)</p>
+        <p class="rl-cat-foot">Olumlu oran: <b>%@stats.PositivePercent</b> (@ReviewStatisticsDto.PositiveMinRating ve üzeri puan)</p>
     </article>
 
-    <!-- En beğenilen konaklamalar -->
     <article class="rl-panel">
-        <div class="rl-panel-head"><h2>En Beğenilen Konaklamalar</h2><span>Ortalama puan</span></div>
+        <div class="rl-panel-head"><h2>En Beğenilen Konaklamalar</h2><span>Yayındaki yorumlar</span></div>
+        @if (!stats.TopHouses.Any())
+        {
+            <p class="rl-cat-foot">En az @ReviewStatisticsDto.TopHouseMinReviews yayındaki yorumu olan konaklama yok.</p>
+        }
         <ol class="rl-tops">
-            @{
-                var tops = new[]
-                {
-                    ("Djurgården Waterside Suite", "Stockholm", 5.0, 14),
-                    ("Hammarby Waterfront Residence", "Stockholm", 4.9, 11),
-                    ("Gamla Stan Heritage Flat", "Stockholm", 4.8, 19),
-                    ("Göteborg Harbour Loft", "Göteborg", 4.7, 8),
-                    ("Malmö Ribersborg Villa", "Malmö", 4.6, 6)
-                };
-                var rank = 0;
-            }
-            @foreach (var (house, city, avg, count) in tops)
+            @{ var rank = 0; }
+            @foreach (var house in stats.TopHouses)
             {
                 rank++;
                 <li class="rl-top">
                     <span class="rl-rank">@rank</span>
-                    <div class="rl-top-name"><b title="@house">@house</b><small>@city</small></div>
+                    <div class="rl-top-name"><b title="@house.Title">@(house.Title ?? "Silinmiş konaklama")</b><small>@(house.District ?? "—")</small></div>
                     <div class="rl-top-score">
-                        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>@avg.ToString("0.0", tr)</b>
-                        <small>@count yorum</small>
+                        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>@house.AverageRating.ToString("0.0", tr)</b>
+                        <small>@house.ReviewCount yorum</small>
                     </div>
                 </li>
             }
@@ -179,7 +147,7 @@
         <div class="rl-tools">
             <label class="rl-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" id="reviewSearch" placeholder="Yorum, konaklama Id veya kullanıcı Id ara…" aria-label="Yorumlarda ara" autocomplete="off" />
+                <input type="search" id="reviewSearch" placeholder="Yorum, konaklama veya müşteri ara…" aria-label="Yorumlarda ara" autocomplete="off" />
             </label>
             <select class="rl-select" id="ratingFilter" aria-label="Puana göre filtrele">
                 <option value="">Tüm puanlar</option>
@@ -219,7 +187,7 @@
                     data-tab="@tab"
                     data-rating="@rating"
                     data-date="@item.CreatedDate.ToString("yyyy-MM-ddTHH:mm:ss")"
-                    data-search="@($"{item.Comment} {item.HouseId} {item.AppUserId} {item.ReviewId}")">
+                    data-search="@($"{item.Comment} {item.HouseDisplayTitle} {item.CustomerFullName}")">
 
                     <span class="rl-avatar" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4" /></svg>
@@ -228,12 +196,12 @@
                     <div>
                         <div class="rl-head">
                             <div class="rl-who">
-                                <b>Kullanıcı <code class="rl-id" title="@item.AppUserId">@ShortId(item.AppUserId)</code></b>
-                                <small>Konaklama <code class="rl-id" title="@item.HouseId">@ShortId(item.HouseId)</code></small>
+                                <b class="@(item.CustomerFullName is null ? "hs-missing" : "")">@(item.CustomerFullName ?? "Silinmiş müşteri")</b>
+                                <small class="@(item.HouseDisplayTitle is null ? "hs-missing" : "")">@(item.HouseDisplayTitle ?? "Silinmiş konaklama")</small>
                             </div>
                             <div class="rl-side">
                                 <span class="rl-time" title="@item.CreatedDate.ToString("dd.MM.yyyy HH:mm", tr)">@item.CreatedDate.ToString("d MMM yyyy", tr)</span>
-                                <span class="badge @BadgeOf(item.Status)">@StatusLabel(item.Status)</span>
+                                <span class="badge @ReviewLabels.StatusBadge(item.Status)">@ReviewLabels.Status(item.Status)</span>
                             </div>
                         </div>
 
@@ -255,14 +223,21 @@
                         </div>
 
                         <div class="rl-actions">
-                            <a class="rl-btn" asp-action="UpdateReview" asp-route-id="@item.ReviewId">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
-                                Düzenle
-                            </a>
-                            <a class="rl-btn is-danger" asp-action="DeleteReview" asp-route-id="@item.ReviewId" data-confirm>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
-                                Sil
-                            </a>
+                            @foreach (var next in ReviewStatusRules.NextStatuses(item.Status))
+                            {
+                                <form asp-action="ChangeStatus" method="post" style="margin:0">
+                                    <input type="hidden" name="id" value="@item.ReviewId" />
+                                    <input type="hidden" name="status" value="@next" />
+                                    <button type="submit" class="rl-btn">@ReviewLabels.StatusAction(next)</button>
+                                </form>
+                            }
+                            <form asp-action="DeleteReview" method="post" style="margin:0">
+                                <input type="hidden" name="id" value="@item.ReviewId" />
+                                <button type="submit" class="rl-btn is-danger" data-confirm>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
+                                    Sil
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </li>

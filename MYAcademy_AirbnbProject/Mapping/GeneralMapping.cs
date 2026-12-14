@@ -36,7 +36,6 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<AppUser, UpdateAppUserDto>().ReverseMap();
             CreateMap<AppUser, ResultAppUserDto>().ReverseMap();
 
-            CreateMap<Review, ResultReviewWithAppUserDto>().ForMember(x=>x.FirstName, opt => opt.Ignore()).ForMember(x => x.LastName, opt => opt.Ignore());
 
             CreateMap<Reservation, UpdateReservationDto>();
             CreateMap<Reservation, ResultReservationDto>()

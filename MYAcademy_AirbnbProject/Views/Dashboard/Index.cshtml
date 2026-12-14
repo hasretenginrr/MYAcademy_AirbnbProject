@@ -1,11 +1,163 @@
-﻿@{
+﻿@using MYAcademy_AirbnbProject.Dtos.DashboardDtos
+@using MYAcademy_AirbnbProject.Enums
+@model DashboardDto
+@{
     ViewData["Title"] = "Dashboard";
     Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var change = Model.RevenueChangePercent;
+    var changeClass = change is null ? "" : change >= 0 ? "is-up" : "is-down";
+    var changeText = change is null ? "Geçen ay gelir yok" : $"{(change >= 0 ? "+" : "−")}%{Math.Abs(change.Value)} geçen aya göre";
+    var revenueChart = Model.MonthlyRevenue.Select(x => new { label = x.Label, value = x.Value, current = x.IsCurrent });
+    var occupancyChart = Model.DailyOccupancy.Select(x => new { label = x.Label, value = x.Value, current = x.IsCurrent });
 }
+
+<link rel="stylesheet" href="~/css/admin-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 
 <section class="page-head">
     <div>
         <h1>Dashboard</h1>
-        <p>Genel istatistikler ve grafikler burada olacak.</p>
+        <p>Gelir, doluluk, müşteri ve değerlendirme özetleri.</p>
+    </div>
+    <div class="page-actions">
+        <a class="cc-cancel" asp-controller="Reservation" asp-action="Calendar">Takvim →</a>
     </div>
 </section>
+
+<section class="db-top">
+    <article class="card db-hero">
+        <span class="db-label">Toplam tahsil edilen gelir</span>
+        <span class="db-hero-value">@PriceFormat.Tl(Model.TotalRevenue)</span>
+        <span class="db-sub">Ödenmiş rezervasyonlar · ortalama @PriceFormat.Tl(Model.AverageReservationAmount) / rezervasyon</span>
+    </article>
+
+    <div class="db-tiles">
+        <article class="card db-tile">
+            <span class="db-label">Bu ayın geliri</span>
+            <span class="db-value">@PriceFormat.Tl(Model.ThisMonthRevenue)</span>
+            <span class="db-delta @changeClass">@changeText</span>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Bugünkü doluluk</span>
+            <span class="db-value">%@Model.TodayOccupancyPercent</span>
+            <span class="db-sub">@Model.PublishedHouseCount yayındaki konaklama</span>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Aktif rezervasyon</span>
+            <span class="db-value">@Model.ActiveReservationCount</span>
+            <span class="db-sub">Beklemede veya onaylı, çıkışı gelmemiş</span>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Onay bekleyen rezervasyon</span>
+            <span class="db-value">@Model.PendingReservationCount</span>
+            <a class="db-sub" asp-controller="Reservation" asp-action="ReservationList">Rezervasyonlara git →</a>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Müşteri</span>
+            <span class="db-value">@Model.CustomerCount</span>
+            <span class="db-sub">@Model.VipCustomerCount VIP müşteri</span>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Ortalama puan</span>
+            <span class="db-value">@Model.AverageRating.ToString("0.0") <small>/ 5</small></span>
+            <span class="db-sub">Tüm değerlendirmeler</span>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Onay bekleyen yorum</span>
+            <span class="db-value">@Model.PendingReviewCount</span>
+            <a class="db-sub" asp-controller="Review" asp-action="ReviewList">Yorumlara git →</a>
+        </article>
+        <article class="card db-tile">
+            <span class="db-label">Yayındaki konaklama</span>
+            <span class="db-value">@Model.PublishedHouseCount</span>
+            <a class="db-sub" asp-controller="House" asp-action="HouseList">Konaklamalara git →</a>
+        </article>
+    </div>
+</section>
+
+<section class="db-charts">
+    <figure class="card db-chart">
+        <figcaption class="card-head">
+            <h2>Aylık gelir</h2>
+            <span class="meta">Son @DashboardDto.RevenueMonths ay · giriş tarihine göre, ödenmiş</span>
+        </figcaption>
+        <div class="db-canvas"><canvas id="revenueChart" role="img" aria-label="Son @DashboardDto.RevenueMonths ayın aylık geliri, sütun grafik"></canvas></div>
+        <details class="db-table">
+            <summary>Tablo görünümü</summary>
+            <table>
+                <thead><tr><th scope="col">Ay</th><th scope="col" class="t-right">Gelir</th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model.MonthlyRevenue)
+                    {
+                        <tr><td>@p.Label</td><td class="t-right">@PriceFormat.Tl(p.Value)</td></tr>
+                    }
+                </tbody>
+            </table>
+        </details>
+    </figure>
+
+    <figure class="card db-chart">
+        <figcaption class="card-head">
+            <h2>Günlük doluluk</h2>
+            <span class="meta">Bugünden @DashboardDto.OccupancyDaysBefore gün önce – @DashboardDto.OccupancyDaysAfter gün sonra · iptaller hariç</span>
+        </figcaption>
+        <div class="db-canvas"><canvas id="occupancyChart" role="img" aria-label="Günlük doluluk oranı, çizgi grafik"></canvas></div>
+        <details class="db-table">
+            <summary>Tablo görünümü</summary>
+            <table>
+                <thead><tr><th scope="col">Gün</th><th scope="col" class="t-right">Doluluk</th></tr></thead>
+                <tbody>
+                    @foreach (var p in Model.DailyOccupancy)
+                    {
+                        <tr class="@(p.IsCurrent ? "is-today" : "")"><td>@p.Label@(p.IsCurrent ? " (bugün)" : "")</td><td class="t-right">%@p.Value.ToString("0")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </details>
+    </figure>
+</section>
+
+<section class="card" aria-labelledby="upcomingTitle">
+    <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+        <h2 id="upcomingTitle">Yaklaşan girişler <span class="count-chip">@Model.UpcomingCheckIns.Count</span></h2>
+        <span class="meta">Önümüzdeki @DashboardDto.UpcomingDays gün</span>
+    </div>
+    <div class="table-wrap">
+        <table class="table ct-table">
+            <thead>
+                <tr>
+                    <th scope="col">Giriş · Çıkış</th>
+                    <th scope="col">Konaklama</th>
+                    <th scope="col">Müşteri</th>
+                    <th scope="col">Misafir</th>
+                    <th scope="col">Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.UpcomingCheckIns.Any())
+                {
+                    <tr><td class="ct-empty" colspan="5">Önümüzdeki @DashboardDto.UpcomingDays günde giriş yok.</td></tr>
+                }
+                @foreach (var item in Model.UpcomingCheckIns)
+                {
+                    <tr>
+                        <td class="c-desc" data-label="Giriş · Çıkış">
+                            <b>@ReservationLabels.Date(item.CheckInDate)</b>
+                            <small class="au-sub">@ReservationLabels.Date(item.CheckOutDate)</small>
+                        </td>
+                        <td class="c-desc" data-label="Konaklama"><span class="@(item.HouseTitle is null ? "hs-missing" : "")">@(item.HouseTitle ?? "Silinmiş konaklama")</span></td>
+                        <td class="c-desc" data-label="Müşteri"><span class="@(item.CustomerFullName is null ? "hs-missing" : "")">@(item.CustomerFullName ?? "Silinmiş müşteri")</span></td>
+                        <td class="c-desc" data-label="Misafir">@item.GuestCount</td>
+                        <td class="c-status" data-label="Durum"><span class="badge @ReservationLabels.StatusBadge(item.Status)">@ReservationLabels.Status(item.Status)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script type="application/json" id="revenueData">@Json.Serialize(revenueChart)</script>
+<script type="application/json" id="occupancyData">@Json.Serialize(occupancyChart)</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="~/js/dashboard-charts.js" asp-append-version="true"></script>
