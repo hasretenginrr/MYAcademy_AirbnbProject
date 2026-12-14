@@ -1,0 +1,137 @@
+@using MYAcademy_AirbnbProject.Dtos.ReservationDtos
+@using MYAcademy_AirbnbProject.Enums
+@model ReservationCalendarDto
+@{
+    ViewData["Title"] = "Takvim";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var today = DateTime.Today;
+    var endDate = Model.StartDate.AddDays(ReservationCalendarDto.DayCount - 1);
+    string IsoDate(DateTime d) => d.ToString("yyyy-MM-dd");
+}
+
+<link rel="stylesheet" href="~/css/admin-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/reservation-calendar.css" asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>Takvim</h1>
+        <p>@ReservationLabels.Date(Model.StartDate) – @ReservationLabels.Date(endDate) arası konaklama doluluğu.</p>
+    </div>
+    <div class="page-actions">
+        <a class="cc-cancel" asp-action="ReservationList">← Rezervasyon Listesi</a>
+        <a class="btn btn-accent" asp-action="CreateReservation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            Yeni Rezervasyon
+        </a>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="calendarTitle">
+    <div class="card-head rc-head">
+        <h2 id="calendarTitle">Haftalık Görünüm <span class="count-chip">@Model.Rows.Count</span></h2>
+        <nav class="rc-nav" aria-label="Hafta seçimi">
+            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.PreviousStart)" aria-label="Önceki hafta">‹ Önceki</a>
+            <a class="ct-btn" asp-action="Calendar">Bugün</a>
+            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.NextStart)" aria-label="Sonraki hafta">Sonraki ›</a>
+            <form asp-action="Calendar" method="get" class="rc-jump">
+                <input type="date" name="start" value="@IsoDate(Model.StartDate)" class="cc-input" aria-label="Başlangıç tarihi" onchange="this.form.submit()" />
+            </form>
+        </nav>
+    </div>
+
+    <div class="rc-legend">
+        <span class="rc-key rc-pending">Beklemede</span>
+        <span class="rc-key rc-confirmed">Onaylandı</span>
+        <span class="rc-key rc-completed">Tamamlandı</span>
+        <span class="rc-note">İptal edilen rezervasyonlar gösterilmez. Çıkış günü boş sayılır.</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="rc-table">
+            <thead>
+                <tr>
+                    <th scope="col" class="rc-house">Konaklama</th>
+                    @foreach (var day in Model.Days)
+                    {
+                        <th scope="col" class="@(day.Date == today ? "is-today" : "")">
+                            <span class="rc-dow">@day.ToString("ddd")</span>
+                            <span class="rc-day">@day.ToString("dd.MM")</span>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Rows.Any())
+                {
+                    <tr>
+                        <td class="ct-empty" colspan="@(ReservationCalendarDto.DayCount + 1)">Takvimde gösterilecek konaklama yok.</td>
+                    </tr>
+                }
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <th scope="row" class="rc-house">
+                            @row.Title
+                            @if (!row.IsPublished)
+                            {
+                                <small class="au-sub">Taslak</small>
+                            }
+                        </th>
+                        @foreach (var segment in row.Segments)
+                        {
+                            if (segment.IsEmpty)
+                            {
+                                <td class="rc-free"></td>
+                                continue;
+                            }
+
+                            var status = segment.Status!.Value;
+                            var cssStatus = status switch
+                            {
+                                ReservationStatus.Pending => "rc-pending",
+                                ReservationStatus.Confirmed => "rc-confirmed",
+                                _ => "rc-completed"
+                            };
+                            var tooltip = $"{segment.CustomerFullName ?? "Silinmiş müşteri"} · {segment.GuestCount} misafir · {ReservationLabels.Date(segment.CheckInDate!.Value)} → {ReservationLabels.Date(segment.CheckOutDate!.Value)} · {ReservationLabels.Status(status)}";
+
+                            <td colspan="@segment.Span" class="rc-cell">
+                                @if (ReservationStatusRules.IsEditable(status))
+                                {
+                                    <a class="rc-bar @cssStatus @(segment.ContinuesBefore ? "cont-before" : "") @(segment.ContinuesAfter ? "cont-after" : "")"
+                                       asp-action="UpdateReservation" asp-route-id="@segment.ReservationId" title="@tooltip">
+                                        <b>@(segment.CustomerFullName ?? "Silinmiş müşteri")</b>
+                                        <small>@segment.GuestCount kişi</small>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="rc-bar @cssStatus @(segment.ContinuesBefore ? "cont-before" : "") @(segment.ContinuesAfter ? "cont-after" : "")" title="@tooltip">
+                                        <b>@(segment.CustomerFullName ?? "Silinmiş müşteri")</b>
+                                        <small>@segment.GuestCount kişi</small>
+                                    </span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+            @if (Model.Rows.Any())
+            {
+                <tfoot>
+                    <tr>
+                        <th scope="row" class="rc-house">Doluluk</th>
+                        @for (var i = 0; i < Model.Days.Count; i++)
+                        {
+                            var percent = Model.OccupancyPercents[i];
+                            <td class="rc-occ">
+                                <span class="rc-occ-bar" style="--p:@percent%"></span>
+                                %@percent
+                            </td>
+                        }
+                    </tr>
+                </tfoot>
+            }
+        </table>
+    </div>
+</section>

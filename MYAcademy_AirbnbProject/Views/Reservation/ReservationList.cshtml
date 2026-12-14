@@ -1,0 +1,143 @@
+@using MYAcademy_AirbnbProject.Controllers
+@using MYAcademy_AirbnbProject.Dtos.ReservationDtos
+@using MYAcademy_AirbnbProject.Enums
+@model List<ResultReservationDto>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var reservations = Model ?? new List<ResultReservationDto>();
+    var pendingCount = reservations.Count(x => x.Status == ReservationStatus.Pending);
+    var confirmedCount = reservations.Count(x => x.Status == ReservationStatus.Confirmed);
+    var cancelledCount = reservations.Count(x => x.Status == ReservationStatus.Cancelled);
+    var errorMessage = TempData[ReservationController.ErrorMessageKey] as string;
+    var rowNo = 0;
+}
+
+<link rel="stylesheet" href="~/css/admin-pages.css" asp-append-version="true" />
+
+<section class="page-head">
+    <div>
+        <h1>Rezervasyonlar</h1>
+        <p>Rezervasyonları oluşturun, onaylayın ve ödeme durumunu takip edin.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-accent" asp-action="CreateReservation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            Yeni Rezervasyon
+        </a>
+    </div>
+</section>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="card cc-err" role="alert" style="padding:14px 18px;margin-bottom:16px">@errorMessage</div>
+}
+
+<section class="card" aria-labelledby="reservationTableTitle">
+    <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+        <h2 id="reservationTableTitle">Tüm Rezervasyonlar <span class="count-chip">@reservations.Count</span></h2>
+        <span class="meta">Giriş tarihi en yeni üstte</span>
+    </div>
+
+    @if (reservations.Any())
+    {
+        <div class="ct-tools">
+            <label class="ct-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
+                <input type="search" data-table-search placeholder="Konaklama, müşteri veya durum ara…" aria-label="Rezervasyon ara" autocomplete="off" />
+            </label>
+            <span class="ct-stats"><b>@pendingCount</b> beklemede · <b>@confirmedCount</b> onaylı · <b>@cancelledCount</b> iptal</span>
+        </div>
+    }
+
+    <div class="table-wrap">
+        <table class="table ct-table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Konaklama · Müşteri</th>
+                    <th scope="col">Tarihler</th>
+                    <th scope="col">Tutar</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="t-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!reservations.Any())
+                {
+                    <tr>
+                        <td class="ct-empty" colspan="6">
+                            Henüz rezervasyon yok. <a asp-action="CreateReservation">İlk rezervasyonu oluşturun</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in reservations)
+                    {
+                        rowNo++;
+                        <tr data-search="@($"{item.HouseDisplayTitle} {item.CustomerFullName} {ReservationLabels.Status(item.Status)} {ReservationLabels.Payment(item.PaymentStatus)}")">
+                            <td class="c-no">@rowNo</td>
+                            <td class="c-desc" data-label="Konaklama · Müşteri">
+                                <b class="@(item.HouseDisplayTitle is null ? "hs-missing" : "")">@(item.HouseDisplayTitle ?? "Silinmiş konaklama")</b>
+                                <small class="au-sub @(item.CustomerFullName is null ? "hs-missing" : "")">@(item.CustomerFullName ?? "Silinmiş müşteri") · @item.GuestCount misafir</small>
+                            </td>
+                            <td class="c-desc" data-label="Tarihler">
+                                @ReservationLabels.Date(item.CheckInDate) → @ReservationLabels.Date(item.CheckOutDate)
+                                <small class="au-sub">@item.Nights gece</small>
+                            </td>
+                            <td class="c-desc" data-label="Tutar">
+                                <b>@PriceFormat.Tl(item.TotalPrice)</b>
+                                <small class="au-sub">@PriceFormat.Tl(item.NightlyPrice) / gece</small>
+                            </td>
+                            <td class="c-status" data-label="Durum">
+                                <span class="badge @ReservationLabels.StatusBadge(item.Status)">@ReservationLabels.Status(item.Status)</span>
+                                <span class="badge @(item.PaymentStatus == PaymentStatus.Paid ? "b-ok" : "b-done")">@ReservationLabels.Payment(item.PaymentStatus)</span>
+                            </td>
+                            <td class="c-act">
+                                <div class="ct-actions">
+                                    @foreach (var next in ReservationStatusRules.NextStatuses(item.Status))
+                                    {
+                                        var isCancel = next == ReservationStatus.Cancelled;
+                                        <form asp-action="ChangeStatus" method="post" style="margin:0"
+                                              data-confirm="@(isCancel ? "Rezervasyon iptal edilecek. Bu işlem geri alınamaz. Devam edilsin mi?" : null)">
+                                            <input type="hidden" name="id" value="@item.ReservationId" />
+                                            <input type="hidden" name="status" value="@next" />
+                                            <button type="submit" class="ct-btn @(isCancel ? "is-danger" : "")">@ReservationLabels.StatusAction(next)</button>
+                                        </form>
+                                    }
+                                    @foreach (var payment in new[] { PaymentStatus.Paid, PaymentStatus.Refunded })
+                                    {
+                                        if (ReservationStatusRules.CanChangePayment(item.Status, item.PaymentStatus, payment))
+                                        {
+                                            <form asp-action="ChangePaymentStatus" method="post" style="margin:0">
+                                                <input type="hidden" name="id" value="@item.ReservationId" />
+                                                <input type="hidden" name="paymentStatus" value="@payment" />
+                                                <button type="submit" class="ct-btn">@ReservationLabels.PaymentAction(payment)</button>
+                                            </form>
+                                        }
+                                    }
+                                    @if (ReservationStatusRules.IsEditable(item.Status))
+                                    {
+                                        <a class="ct-btn" asp-action="UpdateReservation" asp-route-id="@item.ReservationId">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
+                                            Düzenle
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr id="noMatchRow" hidden>
+                        <td class="ct-empty" colspan="6">Aramanızla eşleşen rezervasyon bulunamadı.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ct-foot">Toplam <b>@reservations.Count</b> rezervasyon</div>
+</section>
+
+<script src="~/js/admin-list.js" asp-append-version="true"></script>

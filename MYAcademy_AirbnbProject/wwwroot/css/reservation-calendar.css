@@ -1,0 +1,175 @@
+.rc-head {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rc-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.rc-jump {
+    margin: 0;
+}
+
+    .rc-jump .cc-input {
+        padding: 6px 10px;
+        width: auto;
+    }
+
+.rc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.rc-key::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: var(--rc-bg);
+    border-left: 3px solid var(--rc-tx);
+}
+
+.rc-note {
+    margin-left: auto;
+}
+
+.rc-table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+    .rc-table th,
+    .rc-table td {
+        border-bottom: 1px solid var(--line-soft);
+        border-right: 1px solid var(--line-soft);
+        padding: 6px;
+        vertical-align: middle;
+    }
+
+    .rc-table thead th {
+        text-align: center;
+        font-weight: 600;
+        padding: 10px 6px;
+        border-bottom: 1px solid var(--line);
+    }
+
+        .rc-table thead th.is-today {
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+        }
+
+.rc-dow {
+    display: block;
+    font-size: 12px;
+    text-transform: capitalize;
+    color: var(--muted);
+}
+
+.is-today .rc-dow {
+    color: inherit;
+}
+
+.rc-day {
+    display: block;
+    font-size: 14px;
+}
+
+.rc-house {
+    width: 220px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding-left: 20px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rc-free {
+    background: transparent;
+}
+
+.rc-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--rc-bg);
+    color: var(--rc-tx);
+    border-left: 4px solid var(--rc-tx);
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12.5px;
+}
+
+a.rc-bar:hover {
+    filter: brightness(0.96);
+}
+
+.rc-bar b,
+.rc-bar small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rc-bar.cont-before {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left-style: dashed;
+}
+
+.rc-bar.cont-after {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.rc-pending {
+    --rc-bg: var(--warning-bg);
+    --rc-tx: var(--warning-tx);
+}
+
+.rc-confirmed {
+    --rc-bg: var(--success-bg);
+    --rc-tx: var(--success-tx);
+}
+
+.rc-completed {
+    --rc-bg: var(--neutral-bg);
+    --rc-tx: var(--neutral-tx);
+}
+
+.rc-occ {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.rc-occ-bar {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    background: linear-gradient(to right, var(--accent) var(--p), var(--line-soft) var(--p));
+}

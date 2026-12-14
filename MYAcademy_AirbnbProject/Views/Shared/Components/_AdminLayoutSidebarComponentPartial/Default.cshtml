@@ -3,6 +3,10 @@
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
     string? Active(string controller) =>
         string.Equals(current, controller, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    string? ActiveWhen(string controller, bool isCalendar) =>
+        Active(controller) is not null
+        && string.Equals(currentAction, "Calendar", StringComparison.OrdinalIgnoreCase) == isCalendar ? "page" : null;
 
     // Giriş yapan adminin bilgileri (cookie'deki claim'lerden)
     var fullName = User.FindFirst("FullName")?.Value ?? User.Identity?.Name ?? "Admin";
@@ -41,13 +45,13 @@
             <span class="sb-label">Rezervasyon Yönetimi</span>
             <ul class="sb-list">
                 <li>
-                    <a href="#" class="sb-link" data-soon title="Rezervasyon Listesi">
+                    <a asp-controller="Reservation" asp-action="ReservationList" class="sb-link" aria-current="@ActiveWhen("Reservation", isCalendar: false)" title="Rezervasyon Listesi">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
                         <span>Rezervasyon Listesi</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="sb-link" data-soon title="Takvim Görünümü">
+                    <a asp-controller="Reservation" asp-action="Calendar" class="sb-link" aria-current="@ActiveWhen("Reservation", isCalendar: true)" title="Takvim Görünümü">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
                         <span>Takvim Görünümü</span>
                     </a>

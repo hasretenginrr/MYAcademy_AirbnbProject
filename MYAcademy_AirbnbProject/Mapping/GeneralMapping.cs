@@ -5,6 +5,7 @@ using MYAcademy_AirbnbProject.Dtos.AppUserDtos;
 using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MYAcademy_AirbnbProject.Dtos.DistrictDtos;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
+using MYAcademy_AirbnbProject.Dtos.ReservationDtos;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MYAcademy_AirbnbProject.Entities;
 
@@ -36,6 +37,11 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<AppUser, ResultAppUserDto>().ReverseMap();
 
             CreateMap<Review, ResultReviewWithAppUserDto>().ForMember(x=>x.FirstName, opt => opt.Ignore()).ForMember(x => x.LastName, opt => opt.Ignore());
+
+            CreateMap<Reservation, UpdateReservationDto>();
+            CreateMap<Reservation, ResultReservationDto>()
+                .ForMember(x => x.HouseDisplayTitle, opt => opt.Ignore())
+                .ForMember(x => x.CustomerFullName, opt => opt.Ignore());
 
             CreateMap<Amenity, CreateAmenityDto>().ReverseMap();
             CreateMap<Amenity, UpdateAmenityDto>().ReverseMap();
