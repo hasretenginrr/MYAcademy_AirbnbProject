@@ -1,0 +1,108 @@
+using MYAcademy_AirbnbProject.Dtos.HouseDtos;
+using MYAcademy_AirbnbProject.Dtos.StaysDtos;
+using MYAcademy_AirbnbProject.Enums;
+using MYAcademy_AirbnbProject.Services.Abstract;
+
+namespace MYAcademy_AirbnbProject.Services.Concrete
+{
+    // Liste sayfası arama kuralını kendisi yazmaz (HouseService.SearchAsync); sadece ziyaretçi girdisini temizler.
+    // Konaklama asistanı da filtreyi buraya verecek: AI'ın uydurduğu Id'ler de aynı temizlikten geçer.
+    public class StaysService : IStaysService
+    {
+        private readonly IHouseService _houseService;
+
+        public StaysService(IHouseService houseService)
+        {
+            _houseService = houseService;
+        }
+
+        public async Task<StaysPageDto> GetStaysPageAsync(HouseSearchFilterDto filter)
+        {
+            var options = await _houseService.GetFormOptionsAsync();
+
+            // Ziyaretçi sadece aktif seçenekleri görür
+            var districts = options.Districts.Where(x => x.IsActive).ToList();
+            var categories = options.Categories.Where(x => x.IsActive).ToList();
+            var amenities = options.Amenities.Where(x => x.IsActive).ToList();
+
+            var notices = new List<StaysNotice>();
+            var clean = Normalize(filter, districts, categories, amenities, notices);
+
+            return new StaysPageDto
+            {
+                Filter = clean,
+                Houses = await _houseService.SearchAsync(clean),
+                Districts = districts,
+                Categories = categories,
+                Amenities = amenities,
+                Notices = notices
+            };
+        }
+
+        private static HouseSearchFilterDto Normalize(HouseSearchFilterDto filter,
+            List<HouseFormOption> districts, List<HouseFormOption> categories, List<HouseFormOption> amenities,
+            List<StaysNotice> notices)
+        {
+            // Listede olmayan (silinmiş, pasif ya da elle yazılmış) Id'ler sessizce atılır
+            var districtId = districts.Any(x => x.Id == filter.DistrictId) ? filter.DistrictId : null;
+            var categoryId = categories.Any(x => x.Id == filter.CategoryId) ? filter.CategoryId : null;
+            var amenityIds = (filter.AmenityIds ?? new())
+                .Where(id => amenities.Any(x => x.Id == id))
+                .Distinct()
+                .ToList();
+
+            int? guestCount = filter.GuestCount is > 0 ? Math.Min(filter.GuestCount.Value, StaysPageDto.MaxGuests) : null;
+
+            decimal? minPrice = filter.MinPrice is > 0 ? filter.MinPrice : null;
+            decimal? maxPrice = filter.MaxPrice is > 0 ? filter.MaxPrice : null;
+            if (minPrice > maxPrice)
+                (minPrice, maxPrice) = (maxPrice, minPrice);
+
+            var (checkIn, checkOut) = NormalizeDates(filter.CheckIn, filter.CheckOut, notices);
+
+            return new HouseSearchFilterDto
+            {
+                DistrictId = districtId,
+                CategoryId = categoryId,
+                GuestCount = guestCount,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                AmenityIds = amenityIds,
+                CheckIn = checkIn,
+                CheckOut = checkOut,
+                Sort = Enum.IsDefined(filter.Sort) ? filter.Sort : HouseSortOption.Recommended
+            };
+        }
+
+        // Tarih filtresi ya iki tarihle birlikte geçerli uygulanır ya da hiç uygulanmaz (uyarıyla)
+        private static (DateTime? CheckIn, DateTime? CheckOut) NormalizeDates(DateTime? checkIn, DateTime? checkOut,
+            List<StaysNotice> notices)
+        {
+            if (!checkIn.HasValue && !checkOut.HasValue)
+                return (null, null);
+
+            if (!checkIn.HasValue || !checkOut.HasValue)
+            {
+                notices.Add(StaysNotice.OneDate);
+                return (null, null);
+            }
+
+            var start = checkIn.Value.Date;
+            var end = checkOut.Value.Date;
+
+            if (start < DateTime.Today)
+            {
+                notices.Add(StaysNotice.PastDate);
+                return (null, null);
+            }
+
+            if (end <= start)
+            {
+                notices.Add(StaysNotice.InvalidDates);
+                return (null, null);
+            }
+
+            return (start, end);
+        }
+    }
+}

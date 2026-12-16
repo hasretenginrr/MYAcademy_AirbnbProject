@@ -1,49 +1,83 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Globalization
+@{
+    // Ziyaretçi arayüzü layout'u. Admin paneli kendi layout'unu (AdminLayout/Index) kullanır.
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+<!DOCTYPE html>
+<html lang="@lang">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - MYAcademy_AirbnbProject</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@(ViewData["Title"] is string title ? $"{title} · Stayora" : "Stayora")</title>
+    <meta name="description" content="@Localizer["Footer_About"].Value" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/MYAcademy_AirbnbProject.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MYAcademy_AirbnbProject</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    <a class="skip-link" href="#main">@Localizer["SkipToContent"]</a>
+
+    <header class="site-header">
+        <div class="site-container site-header__inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Stayora">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 3.5L3.5 13v15.5h9.5v-8.5a3 3 0 016 0v8.5h9.5V13z" />
+                </svg>
+                <span class="brand__name">Stayora</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden">@Localizer["Nav_Menu"]</span>
+            </button>
+
+            <div class="site-nav" id="site-nav">
+                <nav aria-label="@Localizer["Nav_Menu"]">
+                    <ul class="site-nav__list">
+                        <li>
+                            <a class="site-nav__link" asp-controller="Home" asp-action="Index"
+                               aria-current="@(controller == "Home" ? "page" : null)">@Localizer["Nav_Home"]</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        <li>
+                            <a class="site-nav__link" asp-controller="Stays" asp-action="Index"
+                               aria-current="@(controller == "Stays" ? "page" : null)">@Localizer["Nav_Stays"]</a>
                         </li>
                     </ul>
-                </div>
+                </nav>
+                <partial name="_LanguageSwitcher" />
             </div>
-        </nav>
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - MYAcademy_AirbnbProject - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main id="main" class="site-main" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-container site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="brand brand--light" asp-controller="Home" asp-action="Index" aria-label="Stayora">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M16 3.5L3.5 13v15.5h9.5v-8.5a3 3 0 016 0v8.5h9.5V13z" />
+                    </svg>
+                    <span class="brand__name">Stayora</span>
+                </a>
+                <p>@Localizer["Footer_About"]</p>
+            </div>
+            <nav class="site-footer__links" aria-label="@Localizer["Footer_Explore"]">
+                <h2 class="site-footer__title">@Localizer["Footer_Explore"]</h2>
+                <a asp-controller="Home" asp-action="Index">@Localizer["Nav_Home"]</a>
+                <a asp-controller="Stays" asp-action="Index">@Localizer["Nav_Stays"]</a>
+            </nav>
+        </div>
+        <div class="site-container site-footer__bottom">
+            <span>&copy; @DateTime.Now.Year Stayora · Edirne. @Localizer["Footer_Rights"]</span>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

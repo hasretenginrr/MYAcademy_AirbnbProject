@@ -34,6 +34,10 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 
 builder.Services.AddScoped<IHouseService, HouseService>();
 
+builder.Services.AddScoped<IHomeService, HomeService>();
+
+builder.Services.AddScoped<IStaysService, StaysService>();
+
 builder.Services.AddScoped<IReservationService, ReservationService>();
 
 builder.Services.AddScoped<IDashboardService, DashboardService>();

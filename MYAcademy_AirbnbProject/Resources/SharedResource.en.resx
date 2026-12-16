@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -17,5 +17,197 @@
   </data>
   <data name="Language" xml:space="preserve">
     <value>Language</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_Stays" xml:space="preserve">
+    <value>Stays</value>
+  </data>
+  <data name="Nav_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="Hero_Eyebrow" xml:space="preserve">
+    <value>Stays in Edirne</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>Experience Edirne like a local</value>
+  </data>
+  <data name="Hero_Lead" xml:space="preserve">
+    <value>From historic mansions in the shadow of Selimiye to summer houses on the Enez coast: tell us what you need and we'll find the right home.</value>
+  </data>
+  <data name="Assistant_Label" xml:space="preserve">
+    <value>What kind of stay are you looking for?</value>
+  </data>
+  <data name="Assistant_Placeholder" xml:space="preserve">
+    <value>e.g. 4 guests, near the sea in Enez, under ₺3,000 a night</value>
+  </data>
+  <data name="Assistant_Submit" xml:space="preserve">
+    <value>Ask the assistant</value>
+  </data>
+  <data name="Assistant_Hint" xml:space="preserve">
+    <value>AI turns your request into filters; you can adjust the results afterwards.</value>
+  </data>
+  <data name="Assistant_Examples" xml:space="preserve">
+    <value>Try</value>
+  </data>
+  <data name="Assistant_Example1" xml:space="preserve">
+    <value>A historic mansion near Selimiye</value>
+  </data>
+  <data name="Assistant_Example2" xml:space="preserve">
+    <value>A vineyard house with a fireplace for two</value>
+  </data>
+  <data name="Assistant_Example3" xml:space="preserve">
+    <value>Family of 6, with a garden, pets allowed</value>
+  </data>
+  <data name="Search_Or" xml:space="preserve">
+    <value>or search yourself</value>
+  </data>
+  <data name="Search_District" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="Search_AnyDistrict" xml:space="preserve">
+    <value>All areas</value>
+  </data>
+  <data name="Search_CheckIn" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="Search_CheckOut" xml:space="preserve">
+    <value>Check-out</value>
+  </data>
+  <data name="Search_Guests" xml:space="preserve">
+    <value>Guests</value>
+  </data>
+  <data name="Search_Submit" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Stats_Stays" xml:space="preserve">
+    <value>stays</value>
+  </data>
+  <data name="Stats_Districts" xml:space="preserve">
+    <value>areas</value>
+  </data>
+  <data name="Stats_Rating" xml:space="preserve">
+    <value>average rating</value>
+  </data>
+  <data name="Home_FeaturedTitle" xml:space="preserve">
+    <value>Featured stays</value>
+  </data>
+  <data name="Home_FeaturedLead" xml:space="preserve">
+    <value>Homes our guests love most</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>See all</value>
+  </data>
+  <data name="Home_DistrictsTitle" xml:space="preserve">
+    <value>Explore the areas</value>
+  </data>
+  <data name="Home_CategoriesTitle" xml:space="preserve">
+    <value>What kind of place?</value>
+  </data>
+  <data name="Home_ReviewsTitle" xml:space="preserve">
+    <value>What our guests say</value>
+  </data>
+  <data name="Home_Empty" xml:space="preserve">
+    <value>No stays are available right now. Check back soon.</value>
+  </data>
+  <data name="StayCount" xml:space="preserve">
+    <value>{0} stays</value>
+  </data>
+  <data name="House_Guests" xml:space="preserve">
+    <value>{0} guests</value>
+  </data>
+  <data name="House_Bedrooms" xml:space="preserve">
+    <value>{0} bedrooms</value>
+  </data>
+  <data name="House_PerNight" xml:space="preserve">
+    <value>/ night</value>
+  </data>
+  <data name="House_Featured" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Review_Guest" xml:space="preserve">
+    <value>Guest</value>
+  </data>
+  <data name="Review_Stars" xml:space="preserve">
+    <value>Rated {1} out of {0}</value>
+  </data>
+  <data name="Footer_About" xml:space="preserve">
+    <value>Handpicked stays in and around Edirne.</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="Footer_Rights" xml:space="preserve">
+    <value>All rights reserved.</value>
+  </data>
+  <data name="Stays_ResultCount" xml:space="preserve">
+    <value>{0} stays found</value>
+  </data>
+  <data name="Stays_Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Stays_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Stays_AnyCategory" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="Stays_Price" xml:space="preserve">
+    <value>Price per night (₺)</value>
+  </data>
+  <data name="Stays_MinPrice" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="Stays_MaxPrice" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Stays_Amenities" xml:space="preserve">
+    <value>Amenities</value>
+  </data>
+  <data name="Stays_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Stays_Clear" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="Stays_Sort" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="Sort_Recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="Sort_PriceAsc" xml:space="preserve">
+    <value>Price: low to high</value>
+  </data>
+  <data name="Sort_PriceDesc" xml:space="preserve">
+    <value>Price: high to low</value>
+  </data>
+  <data name="Sort_Newest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="Stays_Empty_Title" xml:space="preserve">
+    <value>No stays match these filters</value>
+  </data>
+  <data name="Stays_Empty_Text" xml:space="preserve">
+    <value>Try removing a filter or changing your dates.</value>
+  </data>
+  <data name="Stays_RemoveFilter" xml:space="preserve">
+    <value>Remove filter: {0}</value>
+  </data>
+  <data name="Stays_TotalForNights" xml:space="preserve">
+    <value>{1} total for {0} nights</value>
+  </data>
+  <data name="Notice_PastDate" xml:space="preserve">
+    <value>Past dates can't be searched; the date filter was not applied.</value>
+  </data>
+  <data name="Notice_InvalidDates" xml:space="preserve">
+    <value>Check-out must be after check-in; the date filter was not applied.</value>
+  </data>
+  <data name="Notice_OneDate" xml:space="preserve">
+    <value>Choose both check-in and check-out to check availability.</value>
   </data>
 </root>

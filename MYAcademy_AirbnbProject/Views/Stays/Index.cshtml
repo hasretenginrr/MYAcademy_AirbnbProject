@@ -1,0 +1,218 @@
+@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StaysPageDto
+@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.StaysDtos
+@using MYAcademy_AirbnbProject.Enums
+@{
+    ViewData["Title"] = Localizer["Nav_Stays"].Value;
+
+    var filter = Model.Filter;
+    var baseUrl = Url.Action("Index", "Stays");
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+    string DateValue(DateTime? value) => value?.ToString("yyyy-MM-dd") ?? "";
+    string ShortDate(DateTime value) => value.ToString("d MMM", CultureInfo.CurrentCulture);
+
+    // Aktif filtre etiketleri: (metin, kaldırınca gidilecek URL)
+    var chips = new List<(string Text, string Url)>();
+    if (filter.DistrictId is not null)
+        chips.Add((Model.Districts.FirstOrDefault(x => x.Id == filter.DistrictId)?.Name ?? "", baseUrl + Model.QueryString(StaysFilterField.District)));
+    if (filter.CategoryId is not null)
+        chips.Add((Model.Categories.FirstOrDefault(x => x.Id == filter.CategoryId)?.Name ?? "", baseUrl + Model.QueryString(StaysFilterField.Category)));
+    if (filter.CheckIn.HasValue && filter.CheckOut.HasValue)
+        chips.Add(($"{ShortDate(filter.CheckIn.Value)} → {ShortDate(filter.CheckOut.Value)}", baseUrl + Model.QueryString(StaysFilterField.Dates)));
+    if (filter.GuestCount.HasValue)
+        chips.Add((Localizer["House_Guests", filter.GuestCount.Value].Value, baseUrl + Model.QueryString(StaysFilterField.Guests)));
+    if (filter.MinPrice.HasValue || filter.MaxPrice.HasValue)
+    {
+        var priceText = (filter.MinPrice, filter.MaxPrice) switch
+        {
+            ({ } min, { } max) => $"{PriceFormat.Tl(min)} – {PriceFormat.Tl(max)}",
+            ({ } min, null) => $"≥ {PriceFormat.Tl(min)}",
+            (null, { } max) => $"≤ {PriceFormat.Tl(max)}",
+            _ => ""
+        };
+        chips.Add((priceText, baseUrl + Model.QueryString(StaysFilterField.Price)));
+    }
+    foreach (var amenityId in filter.AmenityIds)
+        chips.Add((Model.Amenities.FirstOrDefault(x => x.Id == amenityId)?.Name ?? "", baseUrl + Model.QueryString(exceptAmenityId: amenityId)));
+
+    var sortOptions = new[]
+    {
+        (HouseSortOption.Recommended, "Sort_Recommended"),
+        (HouseSortOption.PriceAsc, "Sort_PriceAsc"),
+        (HouseSortOption.PriceDesc, "Sort_PriceDesc"),
+        (HouseSortOption.Newest, "Sort_Newest")
+    };
+}
+
+<section class="page-head">
+    <div class="site-container">
+        <p class="eyebrow">@Localizer["Hero_Eyebrow"]</p>
+        <h1 class="page-head__title">@Localizer["Nav_Stays"]</h1>
+    </div>
+</section>
+
+<div class="site-container stays-layout">
+    @* ---------- Filtre formu ---------- *@
+    <aside class="filters-wrap">
+        <details class="filters" open data-filters>
+            <summary class="filters__summary">
+                @Localizer["Stays_Filters"]
+                @if (chips.Count > 0)
+                {
+                    <span class="filters__count">@chips.Count</span>
+                }
+            </summary>
+
+            <form id="filter-form" class="filters__form" asp-controller="Stays" asp-action="Index" method="get">
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_District"]</span>
+                    <select name="DistrictId" class="field__control">
+                        <option value="">@Localizer["Search_AnyDistrict"]</option>
+                        @foreach (var district in Model.Districts)
+                        {
+                            <option value="@district.Id" selected="@(district.Id == filter.DistrictId)">@district.Name</option>
+                        }
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label">@Localizer["Stays_Category"]</span>
+                    <select name="CategoryId" class="field__control">
+                        <option value="">@Localizer["Stays_AnyCategory"]</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id" selected="@(category.Id == filter.CategoryId)">@category.Name</option>
+                        }
+                    </select>
+                </label>
+
+                <div class="field-pair">
+                    <label class="field">
+                        <span class="field__label">@Localizer["Search_CheckIn"]</span>
+                        <input type="date" name="CheckIn" min="@today" value="@DateValue(filter.CheckIn)" class="field__control" data-checkin />
+                    </label>
+                    <label class="field">
+                        <span class="field__label">@Localizer["Search_CheckOut"]</span>
+                        <input type="date" name="CheckOut" min="@today" value="@DateValue(filter.CheckOut)" class="field__control" data-checkout />
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_Guests"]</span>
+                    <input type="number" name="GuestCount" min="1" max="@StaysPageDto.MaxGuests" value="@filter.GuestCount" class="field__control" />
+                </label>
+
+                <fieldset class="field-group">
+                    <legend class="field__label">@Localizer["Stays_Price"]</legend>
+                    <div class="field-pair">
+                        <label class="field">
+                            <span class="visually-hidden">@Localizer["Stays_MinPrice"]</span>
+                            <input type="number" name="MinPrice" min="0" step="100" inputmode="numeric"
+                                   value="@filter.MinPrice?.ToString("0")" placeholder="@Localizer["Stays_MinPrice"].Value" class="field__control" />
+                        </label>
+                        <label class="field">
+                            <span class="visually-hidden">@Localizer["Stays_MaxPrice"]</span>
+                            <input type="number" name="MaxPrice" min="0" step="100" inputmode="numeric"
+                                   value="@filter.MaxPrice?.ToString("0")" placeholder="@Localizer["Stays_MaxPrice"].Value" class="field__control" />
+                        </label>
+                    </div>
+                </fieldset>
+
+                @if (Model.Amenities.Count > 0)
+                {
+                    <fieldset class="field-group">
+                        <legend class="field__label">@Localizer["Stays_Amenities"]</legend>
+                        <div class="check-list">
+                            @foreach (var amenity in Model.Amenities)
+                            {
+                                <label class="check">
+                                    <input type="checkbox" name="AmenityIds" value="@amenity.Id" checked="@filter.AmenityIds.Contains(amenity.Id)" />
+                                    <span class="check__icon" aria-hidden="true">@amenity.Icon</span>
+                                    <span>@amenity.Name</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                }
+
+                @if (filter.Sort != HouseSortOption.Recommended)
+                {
+                    <input type="hidden" name="Sort" value="@filter.Sort" />
+                }
+
+                <div class="filters__actions">
+                    <button type="submit" class="btn btn--primary">@Localizer["Stays_Apply"]</button>
+                    @if (Model.HasActiveFilters)
+                    {
+                        <a class="btn btn--ghost" asp-controller="Stays" asp-action="Index">@Localizer["Stays_Clear"]</a>
+                    }
+                </div>
+            </form>
+        </details>
+    </aside>
+
+    @* ---------- Sonuçlar ---------- *@
+    <section class="results" aria-labelledby="result-count">
+        @foreach (var notice in Model.Notices)
+        {
+            <p class="notice" role="status">@Localizer[$"Notice_{notice}"]</p>
+        }
+
+        <div class="results__toolbar">
+            <h2 id="result-count" class="results__count">@Localizer["Stays_ResultCount", Model.Houses.Count]</h2>
+            <form class="sort" asp-controller="Stays" asp-action="Index" method="get" data-sort-form>
+                @* Sıralama değişince mevcut filtreler korunur *@
+                @foreach (var pair in Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(Model.QueryString()).Where(x => x.Key != "Sort"))
+                {
+                    foreach (var value in pair.Value)
+                    {
+                        <input type="hidden" name="@pair.Key" value="@value" />
+                    }
+                }
+                <label class="sort__label" for="sort">@Localizer["Stays_Sort"]</label>
+                <select id="sort" name="Sort" class="field__control sort__select" data-autosubmit>
+                    @foreach (var (value, key) in sortOptions)
+                    {
+                        <option value="@value" selected="@(filter.Sort == value)">@Localizer[key]</option>
+                    }
+                </select>
+                <noscript><button type="submit" class="btn btn--dark">@Localizer["Stays_Apply"]</button></noscript>
+            </form>
+        </div>
+
+        @if (chips.Count > 0)
+        {
+            <ul class="active-filters">
+                @foreach (var chip in chips)
+                {
+                    <li>
+                        <a class="active-filter" href="@chip.Url" aria-label="@Localizer["Stays_RemoveFilter", chip.Text].Value">
+                            @chip.Text <span aria-hidden="true">×</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (Model.Houses.Count == 0)
+        {
+            <div class="empty-state">
+                <p class="empty-state__title">@Localizer["Stays_Empty_Title"]</p>
+                <p>@Localizer["Stays_Empty_Text"]</p>
+                @if (Model.HasActiveFilters)
+                {
+                    <a class="btn btn--dark" asp-controller="Stays" asp-action="Index">@Localizer["Stays_Clear"]</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card-grid card-grid--results">
+                @foreach (var house in Model.Houses)
+                {
+                    <partial name="_StayCard" model="new StayCardDto(house, Model.Nights)" />
+                }
+            </div>
+        }
+    </section>
+</div>

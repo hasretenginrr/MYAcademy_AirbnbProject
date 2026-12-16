@@ -1,0 +1,42 @@
+@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StayCardDto
+@{
+    var house = Model.House;
+}
+@* Ortak konaklama kartı: ana sayfa ve liste sayfası *@
+<article class="stay-card">
+    <a class="stay-card__link" asp-controller="Stays" asp-action="Detail" asp-route-id="@house.HouseId">
+        <div class="stay-card__media">
+            @if (!string.IsNullOrWhiteSpace(house.ImageUrl))
+            {
+                <img src="@house.ImageUrl" alt="" loading="lazy" width="600" height="400" />
+            }
+            @if (house.IsFeatured)
+            {
+                <span class="badge">@Localizer["House_Featured"]</span>
+            }
+        </div>
+        <div class="stay-card__body">
+            <p class="stay-card__meta">
+                @house.DistrictDisplayName
+                @if (!string.IsNullOrEmpty(house.CategoryDisplayName))
+                {
+                    <span aria-hidden="true">·</span> @house.CategoryDisplayName
+                }
+            </p>
+            <h3 class="stay-card__title">@house.DisplayTitle</h3>
+            <p class="stay-card__facts">
+                @Localizer["House_Guests", house.GuestCapacity]
+                <span aria-hidden="true">·</span>
+                @Localizer["House_Bedrooms", house.BedroomCount]
+            </p>
+            <p class="stay-card__price">
+                <strong>@PriceFormat.Tl(house.PricePerNight)</strong>
+                <span>@Localizer["House_PerNight"]</span>
+            </p>
+            @if (Model.Nights > 0)
+            {
+                <p class="stay-card__total">@Localizer["Stays_TotalForNights", Model.Nights, PriceFormat.Tl(Model.TotalPrice)]</p>
+            }
+        </div>
+    </a>
+</article>

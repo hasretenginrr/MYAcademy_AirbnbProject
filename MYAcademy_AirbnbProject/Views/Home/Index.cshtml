@@ -1,8 +1,192 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model MYAcademy_AirbnbProject.Dtos.HomeDtos.HomePageDto
+@using MYAcademy_AirbnbProject.Dtos.StaysDtos
+@{
+    ViewData["Title"] = Localizer["Hero_Eyebrow"].Value;
+
+    const string heroImage = "https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1800&h=1000&fit=crop&q=80";
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+    var examples = new[] { "Assistant_Example1", "Assistant_Example2", "Assistant_Example3" };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@* ---------- Hero: asistan + hızlı arama ---------- *@
+<section class="hero" style="--hero-image: url('@heroImage')">
+    <div class="site-container hero__inner">
+        <p class="eyebrow eyebrow--light">@Localizer["Hero_Eyebrow"]</p>
+        <h1 class="hero__title">@Localizer["Hero_Title"]</h1>
+        <p class="hero__lead">@Localizer["Hero_Lead"]</p>
+
+        <div class="search-panel">
+            <form class="assistant" asp-controller="Stays" asp-action="Index" method="get" role="search">
+                <label class="assistant__label" for="assistant-q">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" /></svg>
+                    @Localizer["Assistant_Label"]
+                </label>
+                <div class="assistant__row">
+                    <input id="assistant-q" class="assistant__input" type="text" name="q" maxlength="300" required
+                           autocomplete="off" placeholder="@Localizer["Assistant_Placeholder"].Value" />
+                    <button class="btn btn--primary" type="submit">@Localizer["Assistant_Submit"]</button>
+                </div>
+                <div class="assistant__examples">
+                    <span class="assistant__examples-label">@Localizer["Assistant_Examples"]:</span>
+                    @foreach (var key in examples)
+                    {
+                        <button type="button" class="chip" data-example>@Localizer[key]</button>
+                    }
+                </div>
+                <p class="assistant__hint">@Localizer["Assistant_Hint"]</p>
+            </form>
+
+            <div class="search-panel__divider"><span>@Localizer["Search_Or"]</span></div>
+
+            <form class="quick-search" asp-controller="Stays" asp-action="Index" method="get">
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_District"]</span>
+                    <select name="DistrictId" class="field__control">
+                        <option value="">@Localizer["Search_AnyDistrict"]</option>
+                        @foreach (var district in Model.DistrictOptions)
+                        {
+                            <option value="@district.DistrictId">@district.Name</option>
+                        }
+                    </select>
+                </label>
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_CheckIn"]</span>
+                    <input type="date" name="CheckIn" min="@today" class="field__control" data-checkin />
+                </label>
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_CheckOut"]</span>
+                    <input type="date" name="CheckOut" min="@today" class="field__control" data-checkout />
+                </label>
+                <label class="field field--narrow">
+                    <span class="field__label">@Localizer["Search_Guests"]</span>
+                    <input type="number" name="GuestCount" min="1" max="20" value="2" class="field__control" />
+                </label>
+                <button class="btn btn--dark" type="submit">@Localizer["Search_Submit"]</button>
+            </form>
+        </div>
+
+        <dl class="hero__stats">
+            <div><dt>@Localizer["Stats_Stays"]</dt><dd>@Model.PublishedHouseCount</dd></div>
+            <div><dt>@Localizer["Stats_Districts"]</dt><dd>@Model.DistrictWithHouseCount</dd></div>
+            @if (Model.AverageRating is double rating)
+            {
+                <div><dt>@Localizer["Stats_Rating"]</dt><dd>★ @rating.ToString("0.0")</dd></div>
+            }
+        </dl>
+    </div>
+</section>
+
+@* ---------- Öne çıkan konaklamalar ---------- *@
+<section class="section">
+    <div class="site-container">
+        <div class="section__head">
+            <div>
+                <h2 class="section__title">@Localizer["Home_FeaturedTitle"]</h2>
+                <p class="section__lead">@Localizer["Home_FeaturedLead"]</p>
+            </div>
+            @if (Model.FeaturedHouses.Count > 0)
+            {
+                <a class="link-arrow" asp-controller="Stays" asp-action="Index">@Localizer["Home_SeeAll"] <span aria-hidden="true">→</span></a>
+            }
+        </div>
+
+        @if (Model.FeaturedHouses.Count == 0)
+        {
+            <p class="empty-state">@Localizer["Home_Empty"]</p>
+        }
+        else
+        {
+            <div class="card-grid">
+                @foreach (var house in Model.FeaturedHouses)
+                {
+                    <partial name="_StayCard" model="new StayCardDto(house)" />
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@* ---------- Bölgeler ---------- *@
+@if (Model.Districts.Count > 0)
+{
+    <section class="section section--tinted">
+        <div class="site-container">
+            <div class="section__head">
+                <h2 class="section__title">@Localizer["Home_DistrictsTitle"]</h2>
+            </div>
+            <div class="district-grid">
+                @foreach (var district in Model.Districts)
+                {
+                    <a class="district-tile" asp-controller="Stays" asp-action="Index" asp-route-DistrictId="@district.DistrictId">
+                        @if (!string.IsNullOrWhiteSpace(district.ImageUrl))
+                        {
+                            <img src="@district.ImageUrl" alt="" loading="lazy" width="600" height="450" />
+                        }
+                        <span class="district-tile__text">
+                            <span class="district-tile__name">@district.Name</span>
+                            <span class="district-tile__count">@Localizer["StayCount", district.HouseCount]</span>
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@* ---------- Kategoriler ---------- *@
+@if (Model.Categories.Count > 0)
+{
+    <section class="section">
+        <div class="site-container">
+            <div class="section__head">
+                <h2 class="section__title">@Localizer["Home_CategoriesTitle"]</h2>
+            </div>
+            <ul class="category-list">
+                @foreach (var category in Model.Categories)
+                {
+                    <li>
+                        <a class="category-pill" asp-controller="Stays" asp-action="Index" asp-route-CategoryId="@category.CategoryId">
+                            @if (category.IconSvg is not null)
+                            {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">@Html.Raw(category.IconSvg)</svg>
+                            }
+                            <span class="category-pill__name">@category.Name</span>
+                            <span class="category-pill__count">@category.HouseCount</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+
+@* ---------- Yorumlar ---------- *@
+@if (Model.Reviews.Count > 0)
+{
+    <section class="section section--tinted">
+        <div class="site-container">
+            <div class="section__head">
+                <h2 class="section__title">@Localizer["Home_ReviewsTitle"]</h2>
+            </div>
+            <div class="review-grid">
+                @foreach (var review in Model.Reviews)
+                {
+                    var stars = Math.Clamp(review.Rating, 0, 5);
+                    <figure class="review-card">
+                        <p class="stars" aria-label="@Localizer["Review_Stars", 5, stars].Value">
+                            <span aria-hidden="true">@(new string('★', stars))<span class="stars__off">@(new string('★', 5 - stars))</span></span>
+                        </p>
+                        <blockquote class="review-card__text">“@review.Comment”</blockquote>
+                        <figcaption class="review-card__author">
+                            <strong>@(review.AuthorName ?? Localizer["Review_Guest"].Value)</strong>
+                            @if (!string.IsNullOrEmpty(review.HouseTitle) && review.HouseId is not null)
+                            {
+                                <a asp-controller="Stays" asp-action="Detail" asp-route-id="@review.HouseId">@review.HouseTitle</a>
+                            }
+                        </figcaption>
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+}

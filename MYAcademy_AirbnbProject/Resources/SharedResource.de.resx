@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -17,5 +17,197 @@
   </data>
   <data name="Language" xml:space="preserve">
     <value>Sprache</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="Nav_Stays" xml:space="preserve">
+    <value>Unterkünfte</value>
+  </data>
+  <data name="Nav_Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Zum Inhalt springen</value>
+  </data>
+  <data name="Hero_Eyebrow" xml:space="preserve">
+    <value>Unterkünfte in Edirne</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>Erleben Sie Edirne wie ein Einheimischer</value>
+  </data>
+  <data name="Hero_Lead" xml:space="preserve">
+    <value>Von historischen Herrenhäusern im Schatten der Selimiye bis zu Sommerhäusern an der Küste von Enez: Sagen Sie uns, was Sie suchen, und wir finden das passende Zuhause.</value>
+  </data>
+  <data name="Assistant_Label" xml:space="preserve">
+    <value>Was für eine Unterkunft suchen Sie?</value>
+  </data>
+  <data name="Assistant_Placeholder" xml:space="preserve">
+    <value>z. B. 4 Personen, am Meer in Enez, unter 3.000 ₺ pro Nacht</value>
+  </data>
+  <data name="Assistant_Submit" xml:space="preserve">
+    <value>Assistent fragen</value>
+  </data>
+  <data name="Assistant_Hint" xml:space="preserve">
+    <value>Die KI wandelt Ihre Anfrage in Filter um; Sie können die Ergebnisse danach anpassen.</value>
+  </data>
+  <data name="Assistant_Examples" xml:space="preserve">
+    <value>Beispiele</value>
+  </data>
+  <data name="Assistant_Example1" xml:space="preserve">
+    <value>Ein historisches Herrenhaus nahe der Selimiye</value>
+  </data>
+  <data name="Assistant_Example2" xml:space="preserve">
+    <value>Ein Weinberghaus mit Kamin für zwei</value>
+  </data>
+  <data name="Assistant_Example3" xml:space="preserve">
+    <value>Familie mit 6 Personen, mit Garten, Haustiere erlaubt</value>
+  </data>
+  <data name="Search_Or" xml:space="preserve">
+    <value>oder selbst suchen</value>
+  </data>
+  <data name="Search_District" xml:space="preserve">
+    <value>Gegend</value>
+  </data>
+  <data name="Search_AnyDistrict" xml:space="preserve">
+    <value>Alle Gegenden</value>
+  </data>
+  <data name="Search_CheckIn" xml:space="preserve">
+    <value>Anreise</value>
+  </data>
+  <data name="Search_CheckOut" xml:space="preserve">
+    <value>Abreise</value>
+  </data>
+  <data name="Search_Guests" xml:space="preserve">
+    <value>Gäste</value>
+  </data>
+  <data name="Search_Submit" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Stats_Stays" xml:space="preserve">
+    <value>Unterkünfte</value>
+  </data>
+  <data name="Stats_Districts" xml:space="preserve">
+    <value>Gegenden</value>
+  </data>
+  <data name="Stats_Rating" xml:space="preserve">
+    <value>Durchschnittsbewertung</value>
+  </data>
+  <data name="Home_FeaturedTitle" xml:space="preserve">
+    <value>Ausgewählte Unterkünfte</value>
+  </data>
+  <data name="Home_FeaturedLead" xml:space="preserve">
+    <value>Die beliebtesten Unterkünfte unserer Gäste</value>
+  </data>
+  <data name="Home_SeeAll" xml:space="preserve">
+    <value>Alle ansehen</value>
+  </data>
+  <data name="Home_DistrictsTitle" xml:space="preserve">
+    <value>Gegenden entdecken</value>
+  </data>
+  <data name="Home_CategoriesTitle" xml:space="preserve">
+    <value>Welche Art von Unterkunft?</value>
+  </data>
+  <data name="Home_ReviewsTitle" xml:space="preserve">
+    <value>Was unsere Gäste sagen</value>
+  </data>
+  <data name="Home_Empty" xml:space="preserve">
+    <value>Derzeit sind keine Unterkünfte verfügbar. Schauen Sie bald wieder vorbei.</value>
+  </data>
+  <data name="StayCount" xml:space="preserve">
+    <value>{0} Unterkünfte</value>
+  </data>
+  <data name="House_Guests" xml:space="preserve">
+    <value>{0} Gäste</value>
+  </data>
+  <data name="House_Bedrooms" xml:space="preserve">
+    <value>{0} Schlafzimmer</value>
+  </data>
+  <data name="House_PerNight" xml:space="preserve">
+    <value>/ Nacht</value>
+  </data>
+  <data name="House_Featured" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="Review_Guest" xml:space="preserve">
+    <value>Gast</value>
+  </data>
+  <data name="Review_Stars" xml:space="preserve">
+    <value>{1} von {0} Punkten</value>
+  </data>
+  <data name="Footer_About" xml:space="preserve">
+    <value>Ausgewählte Unterkünfte in und um Edirne.</value>
+  </data>
+  <data name="Footer_Explore" xml:space="preserve">
+    <value>Entdecken</value>
+  </data>
+  <data name="Footer_Rights" xml:space="preserve">
+    <value>Alle Rechte vorbehalten.</value>
+  </data>
+  <data name="Stays_ResultCount" xml:space="preserve">
+    <value>{0} Unterkünfte gefunden</value>
+  </data>
+  <data name="Stays_Filters" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Stays_Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Stays_AnyCategory" xml:space="preserve">
+    <value>Alle Kategorien</value>
+  </data>
+  <data name="Stays_Price" xml:space="preserve">
+    <value>Preis pro Nacht (₺)</value>
+  </data>
+  <data name="Stays_MinPrice" xml:space="preserve">
+    <value>Min.</value>
+  </data>
+  <data name="Stays_MaxPrice" xml:space="preserve">
+    <value>Max.</value>
+  </data>
+  <data name="Stays_Amenities" xml:space="preserve">
+    <value>Ausstattung</value>
+  </data>
+  <data name="Stays_Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Stays_Clear" xml:space="preserve">
+    <value>Alle löschen</value>
+  </data>
+  <data name="Stays_Sort" xml:space="preserve">
+    <value>Sortieren nach</value>
+  </data>
+  <data name="Sort_Recommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="Sort_PriceAsc" xml:space="preserve">
+    <value>Preis: aufsteigend</value>
+  </data>
+  <data name="Sort_PriceDesc" xml:space="preserve">
+    <value>Preis: absteigend</value>
+  </data>
+  <data name="Sort_Newest" xml:space="preserve">
+    <value>Neueste</value>
+  </data>
+  <data name="Stays_Empty_Title" xml:space="preserve">
+    <value>Keine Unterkünfte passen zu diesen Filtern</value>
+  </data>
+  <data name="Stays_Empty_Text" xml:space="preserve">
+    <value>Entfernen Sie einen Filter oder ändern Sie die Daten.</value>
+  </data>
+  <data name="Stays_RemoveFilter" xml:space="preserve">
+    <value>Filter entfernen: {0}</value>
+  </data>
+  <data name="Stays_TotalForNights" xml:space="preserve">
+    <value>{1} gesamt für {0} Nächte</value>
+  </data>
+  <data name="Notice_PastDate" xml:space="preserve">
+    <value>Vergangene Daten können nicht gesucht werden; der Datumsfilter wurde nicht angewendet.</value>
+  </data>
+  <data name="Notice_InvalidDates" xml:space="preserve">
+    <value>Die Abreise muss nach der Anreise liegen; der Datumsfilter wurde nicht angewendet.</value>
+  </data>
+  <data name="Notice_OneDate" xml:space="preserve">
+    <value>Wählen Sie An- und Abreise, um die Verfügbarkeit zu prüfen.</value>
   </data>
 </root>

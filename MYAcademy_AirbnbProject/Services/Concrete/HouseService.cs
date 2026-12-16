@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using MYAcademy_AirbnbProject.Data;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
 using MYAcademy_AirbnbProject.Entities;
+using MYAcademy_AirbnbProject.Enums;
 using MYAcademy_AirbnbProject.Localization;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
@@ -15,6 +16,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<Category> _categoryCollection;
         private readonly IMongoCollection<District> _districtCollection;
         private readonly IMongoCollection<Amenity> _amenityCollection;
+        private readonly IMongoCollection<Reservation> _reservationCollection;
         private readonly IMapper _mapper;
 
         public HouseService(MongoDbContext context, IMapper mapper)
@@ -23,6 +25,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             _categoryCollection = context.Categories;
             _districtCollection = context.Districts;
             _amenityCollection = context.Amenities;
+            _reservationCollection = context.Reservations;
             _mapper = mapper;
         }
 
@@ -32,8 +35,79 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 .SortByDescending(x => x.CreatedDate)
                 .ToListAsync();
 
-            // İlişkili sorgu: her ev için ayrı sorgu yerine, gereken kategori/bölgeler tek seferde ($in) çekilir.
-            // Geçersiz Id'ler sorguya girmez; silinmiş referansın adı null kalır, hata oluşmaz.
+            return await MapWithNamesAsync(houses);
+        }
+
+        public async Task<List<ResultHouseDto>> SearchAsync(HouseSearchFilterDto filter)
+        {
+            var builder = Builders<House>.Filter;
+
+            // Ziyaretçi sadece yayındaki evleri görür; diğer koşullar sadece doluysa eklenir
+            var filters = new List<FilterDefinition<House>> { builder.Eq(x => x.IsPublished, true) };
+
+            if (ObjectId.TryParse(filter.DistrictId, out _))
+                filters.Add(builder.Eq(x => x.DistrictId, filter.DistrictId));
+
+            if (ObjectId.TryParse(filter.CategoryId, out _))
+                filters.Add(builder.Eq(x => x.CategoryId, filter.CategoryId));
+
+            if (filter.GuestCount is > 0)
+                filters.Add(builder.Gte(x => x.GuestCapacity, filter.GuestCount.Value));
+
+            // Ters girilmiş fiyat aralığı hata yerine düzeltilir (ör. 5000–2000 → 2000–5000)
+            var (minPrice, maxPrice) = (filter.MinPrice, filter.MaxPrice);
+            if (minPrice > maxPrice)
+                (minPrice, maxPrice) = (maxPrice, minPrice);
+
+            if (minPrice is > 0)
+                filters.Add(builder.Gte(x => x.PricePerNight, minPrice.Value));
+
+            if (maxPrice is > 0)
+                filters.Add(builder.Lte(x => x.PricePerNight, maxPrice.Value));
+
+            // Seçilen olanakların hepsi evde olmalı
+            var amenityIds = ValidIds(filter.AmenityIds ?? new());
+            if (amenityIds.Count > 0)
+                filters.Add(builder.All(x => x.AmenityIds, amenityIds));
+
+            // Müsaitlik: iki tarih de geçerliyse, aralıkta iptal edilmemiş rezervasyonu olan evler çıkarılır.
+            // Çakışma koşulu ReservationService ile aynı; tarihler orada olduğu gibi UTC gece yarısı.
+            if (filter.CheckIn.HasValue && filter.CheckOut.HasValue)
+            {
+                var checkIn = AsDate(filter.CheckIn.Value);
+                var checkOut = AsDate(filter.CheckOut.Value);
+
+                if (checkOut > checkIn)
+                {
+                    var busyHouseIds = await _reservationCollection
+                        .Find(x => x.Status != ReservationStatus.Cancelled
+                                   && x.CheckInDate < checkOut
+                                   && checkIn < x.CheckOutDate)
+                        .Project(x => x.HouseId)
+                        .ToListAsync();
+
+                    if (busyHouseIds.Count > 0)
+                        filters.Add(builder.Nin(x => x.HouseId, busyHouseIds.Distinct()));
+                }
+            }
+
+            var query = _houseCollection.Find(builder.And(filters));
+
+            query = filter.Sort switch
+            {
+                HouseSortOption.PriceAsc => query.SortBy(x => x.PricePerNight),
+                HouseSortOption.PriceDesc => query.SortByDescending(x => x.PricePerNight),
+                HouseSortOption.Newest => query.SortByDescending(x => x.CreatedDate),
+                _ => query.SortByDescending(x => x.IsFeatured).ThenByDescending(x => x.CreatedDate)
+            };
+
+            return await MapWithNamesAsync(await query.ToListAsync());
+        }
+
+        // İlişkili sorgu: her ev için ayrı sorgu yerine, gereken kategori/bölgeler tek seferde ($in) çekilir.
+        // Geçersiz Id'ler sorguya girmez; silinmiş referansın adı null kalır, hata oluşmaz.
+        private async Task<List<ResultHouseDto>> MapWithNamesAsync(List<House> houses)
+        {
             var categoryIds = ValidIds(houses.Select(x => x.CategoryId));
             var districtIds = ValidIds(houses.Select(x => x.DistrictId));
 
@@ -208,6 +282,8 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
             dto.AmenityIds = requestedIds.Where(existingIds.Contains).ToList();
         }
+
+        private static DateTime AsDate(DateTime value) => DateTime.SpecifyKind(value.Date, DateTimeKind.Utc);
 
         private static List<string> ValidIds(IEnumerable<string?> ids) =>
             ids.Where(x => ObjectId.TryParse(x, out _)).Select(x => x!).Distinct().ToList();

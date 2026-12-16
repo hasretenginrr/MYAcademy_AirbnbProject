@@ -25,5 +25,7 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
         Task TogglePublishedAsync(string id);
 
         Task ToggleFeaturedAsync(string id);
+
+        Task<List<ResultHouseDto>> SearchAsync(HouseSearchFilterDto filter);
     }
 }
