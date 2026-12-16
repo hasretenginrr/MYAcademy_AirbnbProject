@@ -1,12 +1,13 @@
-@using System.Globalization
+﻿@using System.Globalization
 @using MYAcademy_AirbnbProject.Controllers
+@using MYAcademy_AirbnbProject.Dtos.AiDtos
 @using MYAcademy_AirbnbProject.Dtos.ReviewDtos
 @using MYAcademy_AirbnbProject.Enums
 @model ReviewListDto
 @{
     ViewData["Title"] = "Değerlendirmeler";
     Layout = "~/Views/AdminLayout/Index.cshtml";
-
+    
     var reviews = Model?.Reviews ?? new List<ResultReviewDto>();
     var stats = Model?.Statistics ?? new ReviewStatisticsDto();
     var tr = new CultureInfo("tr-TR");
@@ -32,6 +33,7 @@
 }
 
 @await Component.InvokeAsync("_ReviewStyleComponentPartial")
+<link rel="stylesheet" href="~/css/review-analysis.css" asp-append-version="true" />
 
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
@@ -126,6 +128,22 @@
             }
         </ol>
     </article>
+</section>
+
+<section class="card ai-panel" aria-labelledby="aiPanelTitle">
+    <div class="ai-head">
+        <div>
+            <h2 id="aiPanelTitle">AI Yorum Analizi</h2>
+            <p>Gizlenmemiş son @ReviewAnalysisDto.MaxReviews yorumun yalnızca metni ve puanı Gemini'ye gönderilir. Müşteri adı gönderilmez; metindeki e-posta ve telefonlar maskelenir.</p>
+        </div>
+        <form id="aiAnalyzeForm" asp-action="AnalyzeReviews" method="post">
+            <button type="submit" class="btn btn-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" /></svg>
+                <span data-ai-label>Yorumları analiz et</span>
+            </button>
+        </form>
+    </div>
+    <div id="aiAnalysisResult" aria-live="polite"></div>
 </section>
 
 <!-- ▼▼▼ Yorum listesi — Model'den gelir ▼▼▼ -->
@@ -254,4 +272,5 @@
 </section>
 
 @await Component.InvokeAsync("_ReviewScriptComponentPartial")
+<script src="~/js/review-analysis.js" asp-append-version="true"></script>
 

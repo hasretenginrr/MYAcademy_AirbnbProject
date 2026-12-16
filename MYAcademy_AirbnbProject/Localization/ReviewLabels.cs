@@ -25,5 +25,20 @@ namespace MYAcademy_AirbnbProject.Localization
             ReviewStatus.Pending => "b-wait",
             _ => "b-done"
         };
+
+        public static string Sentiment(ReviewSentiment sentiment) => sentiment switch
+        {
+            ReviewSentiment.Positive => "Genel olarak olumlu",
+            ReviewSentiment.Mixed => "Karışık",
+            ReviewSentiment.Negative => "Genel olarak olumsuz",
+            _ => sentiment.ToString()
+        };
+
+        public static string SentimentBadge(ReviewSentiment sentiment) => sentiment switch
+        {
+            ReviewSentiment.Positive => "b-ok",
+            ReviewSentiment.Mixed => "b-wait",
+            _ => "b-cancel"
+        };
     }
 }

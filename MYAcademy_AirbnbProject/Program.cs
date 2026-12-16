@@ -38,6 +38,10 @@ builder.Services.AddScoped<IReservationService, ReservationService>();
 
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 
+builder.Services.Configure<GeminiSettings>(builder.Configuration.GetSection(GeminiSettings.SectionName));
+builder.Services.AddHttpClient<IGeminiClient, GeminiClient>(client => client.BaseAddress = new Uri(GeminiClient.BaseUrl));
+builder.Services.AddScoped<IAiService, AiService>();
+
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DatabaseSeeder>();
 

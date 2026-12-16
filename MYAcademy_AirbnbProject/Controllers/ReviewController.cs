@@ -12,10 +12,12 @@ namespace MYAcademy_AirbnbProject.Controllers
         public const string ErrorMessageKey = "ReviewError";
 
         private readonly IReviewService _reviewService;
+        private readonly IAiService _aiService;
 
-        public ReviewController(IReviewService reviewService)
+        public ReviewController(IReviewService reviewService, IAiService aiService)
         {
             _reviewService = reviewService;
+            _aiService = aiService;
         }
 
         public async Task<IActionResult> ReviewList()
@@ -48,6 +50,14 @@ namespace MYAcademy_AirbnbProject.Controllers
         {
             TempData[ErrorMessageKey] = await _reviewService.ChangeStatusAsync(id, status);
             return RedirectToAction(nameof(ReviewList));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AnalyzeReviews(CancellationToken cancellationToken)
+        {
+            var result = await _aiService.AnalyzeReviewsAsync(cancellationToken);
+            return PartialView("_ReviewAnalysis", result);
         }
 
         [HttpPost]

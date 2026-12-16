@@ -42,7 +42,7 @@ namespace MYAcademy_AirbnbProject.Data.Seed
                 DistrictNameDe = x.NameDe,
                 Description = x.Description,
                 DescriptionEn = x.DescriptionEn,
-                ImageUrl = $"https://picsum.photos/seed/{x.ImageKey}/800/600",
+                ImageUrl = SeedImages.Url(SeedImages.Districts[x.ImageKey], 800, 600),
                 IsFeatured = x.Featured
             }).ToList();
 
@@ -96,11 +96,20 @@ namespace MYAcademy_AirbnbProject.Data.Seed
             var categoryIds = categories.ToDictionary(x => x.CategoryName, x => x.CategoryId);
             var amenityIds = amenities.ToDictionary(x => x.AmenityName, x => x.AmenityId);
 
+            // Aynı kategorideki evler sırayla farklı kapak alsın
+            var coverCounters = new Dictionary<string, int>();
+
             return SeedCatalog.Houses.Select((x, i) =>
             {
-                var images = Enumerable.Range(1, x.ImageCount)
-                    .Select(n => $"https://picsum.photos/seed/stayora-h{i + 1}-{n}/1200/800")
-                    .ToList();
+                var exteriors = SeedImages.Exteriors.GetValueOrDefault(x.Category) ?? SeedImages.FallbackExteriors;
+                var order = coverCounters.GetValueOrDefault(x.Category);
+                coverCounters[x.Category] = order + 1;
+
+                var photoIds = new List<string> { exteriors[order % exteriors.Length] };
+                photoIds.AddRange(Enumerable.Range(0, x.ImageCount - 1)
+                    .Select(n => SeedImages.Interiors[(i * 3 + n) % SeedImages.Interiors.Length]));
+
+                var images = photoIds.Select(id => SeedImages.Url(id, 1200, 800)).ToList();
 
                 return new House
                 {

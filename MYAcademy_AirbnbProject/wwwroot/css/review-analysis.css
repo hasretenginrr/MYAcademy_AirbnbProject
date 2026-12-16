@@ -1,0 +1,143 @@
+.ai-panel {
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+
+.ai-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+    .ai-head h2 {
+        margin: 0 0 4px;
+        font-size: 17px;
+    }
+
+    .ai-head p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+        max-width: 640px;
+    }
+
+    .ai-head form {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .ai-head button[disabled] {
+        opacity: .65;
+        cursor: progress;
+    }
+
+#aiAnalysisResult:empty {
+    display: none;
+}
+
+#aiAnalysisResult {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.ai-error {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #FDF0EF;
+    color: #9F2F2B;
+    font-size: 13.5px;
+}
+
+.ai-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+    .ai-summary p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text);
+    }
+
+.ai-meta,
+.ai-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.ai-themes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.ai-theme,
+.ai-suggestion {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+    .ai-theme h3,
+    .ai-suggestion h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .ai-theme.is-good h3 {
+        color: #13734B;
+    }
+
+    .ai-theme.is-bad h3 {
+        color: #B02A25;
+    }
+
+    .ai-theme ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+        line-height: 1.7;
+    }
+
+.ai-none {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.ai-suggestion {
+    margin-top: 14px;
+    background: var(--accent-soft);
+    border-color: transparent;
+}
+
+    .ai-suggestion h3 {
+        color: var(--accent-dark);
+    }
+
+    .ai-suggestion p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+.ai-note {
+    margin: 12px 0 0;
+}
+
+@media (max-width: 760px) {
+    .ai-head {
+        flex-direction: column;
+    }
+
+    .ai-themes {
+        grid-template-columns: 1fr;
+    }
+}

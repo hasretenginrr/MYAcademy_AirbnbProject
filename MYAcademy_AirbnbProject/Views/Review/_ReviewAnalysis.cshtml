@@ -1,0 +1,63 @@
+@using MYAcademy_AirbnbProject.Dtos.AiDtos
+@model AiResult<ReviewAnalysisDto>
+
+@if (!Model.Success || Model.Value is null)
+{
+    <div class="ai-error" role="alert">@Model.ErrorMessage</div>
+}
+else
+{
+    var a = Model.Value;
+    <div class="ai-result">
+        <div class="ai-summary">
+            <span class="badge @ReviewLabels.SentimentBadge(a.Sentiment)">@ReviewLabels.Sentiment(a.Sentiment)</span>
+            <p>@a.Summary</p>
+            <small class="ai-meta">@a.AnalyzedCount yorum · ortalama @a.AverageRating.ToString("0.0") puan · @a.AnalyzedAt.ToString("dd.MM.yyyy HH:mm")</small>
+        </div>
+
+        <div class="ai-themes">
+            <div class="ai-theme is-good">
+                <h3>Öne çıkan olumlu yönler</h3>
+                @if (a.Strengths.Any())
+                {
+                    <ul>
+                        @foreach (var item in a.Strengths)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="ai-none">Belirgin bir tema bulunamadı.</p>
+                }
+            </div>
+            <div class="ai-theme is-bad">
+                <h3>Tekrarlayan şikâyetler</h3>
+                @if (a.Weaknesses.Any())
+                {
+                    <ul>
+                        @foreach (var item in a.Weaknesses)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="ai-none">Tekrarlayan bir şikâyet yok.</p>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(a.Suggestion))
+        {
+            <div class="ai-suggestion">
+                <h3>Öneri</h3>
+                <p>@a.Suggestion</p>
+            </div>
+        }
+
+        <p class="ai-note">Bu analiz yapay zekâ tarafından üretildi; karar vermeden önce yorumların kendisini de inceleyin.</p>
+    </div>
+}
