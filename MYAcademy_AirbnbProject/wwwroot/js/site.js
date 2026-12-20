@@ -28,6 +28,45 @@
         });
     });
 
+    // Asistan cevabı birkaç saniye sürebilir: beklerken butonda gösterge, çift gönderim yok
+    document.querySelectorAll('[data-assistant]').forEach(function (form) {
+        var submit = form.querySelector('[type="submit"]');
+        form.addEventListener('submit', function (e) {
+            if (submit.classList.contains('is-loading')) { e.preventDefault(); return; }
+            submit.classList.add('is-loading');
+        });
+        // Tarayıcının geri tuşuyla dönülünce gösterge takılı kalmasın
+        window.addEventListener('pageshow', function () { submit.classList.remove('is-loading'); });
+    });
+
+    // Sağ alttaki asistan paneli
+    var dock = document.querySelector('[data-assistant-dock]');
+    if (dock) {
+        dock.addEventListener('toggle', function () {
+            if (dock.open) dock.querySelector('input[name="q"]').focus();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && dock.open) {
+                dock.open = false;
+                dock.querySelector('summary').focus();
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (dock.open && !dock.contains(e.target)) dock.open = false;
+        });
+
+        // Ana sayfada girişteki asistan görünürken ikinci bir asistan gösterme
+        var hero = document.querySelector('[data-assistant-hero]');
+        if (hero && 'IntersectionObserver' in window) {
+            dock.classList.add('is-hidden');
+            new IntersectionObserver(function (entries) {
+                var visible = entries[entries.length - 1].isIntersecting;
+                if (visible) dock.open = false;
+                dock.classList.toggle('is-hidden', visible);
+            }).observe(hero);
+        }
+    }
+
     // Çıkış tarihi girişten önce seçilemesin; giriş değişince en erken çıkış = ertesi gün
     document.querySelectorAll('[data-checkin]').forEach(function (checkIn) {
         var checkOut = checkIn.form && checkIn.form.querySelector('[data-checkout]');

@@ -54,7 +54,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             if (filter.GuestCount is > 0)
                 filters.Add(builder.Gte(x => x.GuestCapacity, filter.GuestCount.Value));
 
-            // Ters girilmiş fiyat aralığı hata yerine düzeltilir (ör. 5000–2000 → 2000–5000)
+            // Ters girilmiş fiyat aralığı hata yerine düzeltilir 
             var (minPrice, maxPrice) = (filter.MinPrice, filter.MaxPrice);
             if (minPrice > maxPrice)
                 (minPrice, maxPrice) = (maxPrice, minPrice);
@@ -139,6 +139,20 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
             var value = await _houseCollection.Find(x => x.HouseId == id).FirstOrDefaultAsync();
             return value is null ? null : _mapper.Map<UpdateHouseDto>(value);
+        }
+
+        public async Task<ResultHouseDto?> GetPublishedHouseAsync(string id)
+        {
+            if (!ObjectId.TryParse(id, out _))
+                return null;
+
+            var house = await _houseCollection.Find(x => x.HouseId == id && x.IsPublished).FirstOrDefaultAsync();
+
+            if (house is null)
+                return null;
+
+            // MapWithNamesAsync bir liste alır ve ilişkili adları doldurur; bu yüzden tek ev de listeye konur
+            return (await MapWithNamesAsync(new List<House> { house })).First();
         }
 
         public async Task<HouseFormOptionsDto> GetFormOptionsAsync()

@@ -38,7 +38,7 @@
                     @foreach (var h in options.Houses)
                     {
                         <option value="@h.Id" data-price="@h.PricePerNight.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-capacity="@h.GuestCapacity">
-                            @h.Title — @PriceFormat.Tl(h.PricePerNight) / gece · en fazla @h.GuestCapacity kişi
+                            @h.Title — @PriceFormat.Euro(h.PricePerNight) / gece · en fazla @h.GuestCapacity kişi
                         </option>
                     }
                 </select>

@@ -1,4 +1,6 @@
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
+using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
+using MYAcademy_AirbnbProject.Localization;
 
 namespace MYAcademy_AirbnbProject.Dtos.HomeDtos
 {
@@ -70,5 +72,18 @@ namespace MYAcademy_AirbnbProject.Dtos.HomeDtos
         public string? HouseTitle { get; set; }
 
         public DateTime CreatedDate { get; set; }
+
+        public static HomeReviewDto From(ResultReviewDto review) => new()
+        {
+            Comment = review.Comment,
+            Rating = review.Rating,
+            AuthorName = CustomerLabels.ShortName(review.CustomerFullName),
+            HouseId = review.HouseId,
+            HouseTitle = review.HouseDisplayTitle,
+            CreatedDate = review.CreatedDate
+        };
     }
+
+    // Ortak yorum kartı (_ReviewCard): ana sayfada ev linki, detay sayfasında yorum tarihi gösterilir
+    public record ReviewCardDto(HomeReviewDto Review, bool ShowHouse);
 }

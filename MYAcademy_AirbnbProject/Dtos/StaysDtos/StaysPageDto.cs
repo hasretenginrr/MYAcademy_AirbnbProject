@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Http.Extensions;
+﻿using Microsoft.AspNetCore.Http.Extensions;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
 using MYAcademy_AirbnbProject.Enums;
 
@@ -21,6 +21,11 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
 
         // Filtre düzeltilirken (ör. geçmiş tarih) kullanıcıya gösterilecek uyarılar
         public List<StaysNotice> Notices { get; set; } = new();
+
+        public string? AssistantQuery { get; set; } 
+        public string? AssistantExplanation { get; set; }
+        public string? AssistantError { get; set; }
+
 
         // Tarih filtresi geçerliyse gece sayısı (kartta toplam tutar için); değilse 0
         public int Nights =>
@@ -74,7 +79,6 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
         }
     }
 
-    // Ortak konaklama kartı (_StayCard): Nights > 0 ise gecelik fiyatın altında toplam tutar gösterilir
     public record StayCardDto(ResultHouseDto House, int Nights = 0)
     {
         public decimal TotalPrice => House.PricePerNight * Nights;
@@ -89,7 +93,7 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
         Dates
     }
 
-    // View'da "Notice_{ad}" çeviri anahtarına karşılık gelir
+   
     public enum StaysNotice
     {
         PastDate,

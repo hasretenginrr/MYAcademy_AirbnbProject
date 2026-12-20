@@ -21,7 +21,7 @@
 
     <div class="cc-field">
         <label asp-for="Title">Başlık<span class="req">*</span></label>
-        <input asp-for="Title" class="cc-input" placeholder="Örn. Selimiye manzaralı taş ev" maxlength="100" required autocomplete="off" />
+        <input asp-for="Title" class="cc-input" placeholder="Örn. Spree manzaralı Altbau daire" maxlength="100" required autocomplete="off" />
         <span asp-validation-for="Title" class="cc-err"></span>
     </div>
 
@@ -39,7 +39,7 @@
 
         <div class="cc-field">
             <label asp-for="TitleEn">Başlık (İngilizce)</label>
-            <input asp-for="TitleEn" class="cc-input" placeholder="Ex. Stone house with Selimiye view" maxlength="100" autocomplete="off" />
+            <input asp-for="TitleEn" class="cc-input" placeholder="Ex. Altbau flat with Spree view" maxlength="100" autocomplete="off" />
             <span asp-validation-for="TitleEn" class="cc-err"></span>
         </div>
 
@@ -51,7 +51,7 @@
 
         <div class="cc-field">
             <label asp-for="TitleDe">Başlık (Almanca)</label>
-            <input asp-for="TitleDe" class="cc-input" placeholder="z. B. Steinhaus mit Blick auf die Selimiye" maxlength="100" autocomplete="off" />
+            <input asp-for="TitleDe" class="cc-input" placeholder="z. B. Altbauwohnung mit Spreeblick" maxlength="100" autocomplete="off" />
             <span asp-validation-for="TitleDe" class="cc-err"></span>
         </div>
 
@@ -103,7 +103,7 @@
 
     <div class="hs-cols hs-cols-3">
         <div class="cc-field">
-            <label asp-for="PricePerNight">Gecelik Fiyat (₺)<span class="req">*</span></label>
+            <label asp-for="PricePerNight">Gecelik Fiyat (€)<span class="req">*</span></label>
             <input asp-for="PricePerNight" asp-format="{0:0}" type="number" min="1" max="1000000" step="1" class="cc-input" required />
             <span asp-validation-for="PricePerNight" class="cc-err"></span>
         </div>

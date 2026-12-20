@@ -27,5 +27,8 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
         Task ToggleFeaturedAsync(string id);
 
         Task<List<ResultHouseDto>> SearchAsync(HouseSearchFilterDto filter);
+
+        // Ziyaretçi detay sayfası: ev yoksa, Id geçersizse veya yayında değilse null döner
+        Task<ResultHouseDto?> GetPublishedHouseAsync(string id);
     }
 }

@@ -7,6 +7,9 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
     {
         Task<List<ResultReviewDto>> GetAllReviewsAsync();
 
+        // Ziyaretçi detay sayfası: evin sadece onaylı yorumları, en yeni üstte
+        Task<List<ResultReviewDto>> GetApprovedReviewsByHouseAsync(string houseId);
+
         Task<GetByIdReviewDto?> GetByIdReviewAsync(string id);
 
         Task CreateReviewAsync(CreateReviewDto createReviewDto);

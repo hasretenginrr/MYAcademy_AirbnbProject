@@ -88,8 +88,8 @@
                                 <small class="au-sub">@item.Nights gece</small>
                             </td>
                             <td class="c-desc" data-label="Tutar">
-                                <b>@PriceFormat.Tl(item.TotalPrice)</b>
-                                <small class="au-sub">@PriceFormat.Tl(item.NightlyPrice) / gece</small>
+                                <b>@PriceFormat.Euro(item.TotalPrice)</b>
+                                <small class="au-sub">@PriceFormat.Euro(item.NightlyPrice) / gece</small>
                             </td>
                             <td class="c-status" data-label="Durum">
                                 <span class="badge @ReservationLabels.StatusBadge(item.Status)">@ReservationLabels.Status(item.Status)</span>

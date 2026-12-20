@@ -1,0 +1,120 @@
+﻿@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StayDetailDto
+@using MYAcademy_AirbnbProject.Dtos.StaysDtos
+@{
+    var house = Model.House;
+    ViewData["Title"] = house.DisplayTitle;
+
+    // Galeri düzeni görsel sayısına göre değişir (site.css: data-count)
+    var galleryCount = house.Images.Count > 4 ? "many" : house.Images.Count.ToString();
+}
+
+<div class="site-container">
+    <header class="stay-head">
+        <a class="back-link" asp-controller="Stays" asp-action="Index"><span aria-hidden="true">←</span> @Localizer["Nav_Stays"]</a>
+        <h1 class="stay-head__title">@house.DisplayTitle</h1>
+        <div class="stay-head__meta">
+            @if (Model.AverageRating is { } rating)
+            {
+                <span class="stay-rating">
+                    <span class="stars" aria-hidden="true">★</span>
+                    <strong>@rating.ToString("0.0")</strong>
+                    <a href="#reviews">@Localizer["Detail_ReviewCount", Model.Reviews.Count]</a>
+                </span>
+            }
+            @if (!string.IsNullOrWhiteSpace(house.Address))
+            {
+                <span>@house.Address</span>
+            }
+        </div>
+    </header>
+
+    @if (house.Images.Count > 0)
+    {
+        @* İlk görsel kapak: büyük gösterilir ve hemen yüklenir *@
+        <div class="stay-gallery" data-count="@galleryCount">
+            @for (var i = 0; i < house.Images.Count; i++)
+            {
+                <img src="@house.Images[i]" alt="@(i == 0 ? house.DisplayTitle : "")" loading="@(i == 0 ? "eager" : "lazy")" width="1200" height="800" />
+            }
+        </div>
+    }
+
+    <div class="stay-layout">
+        <div>
+            <ul class="stay-facts">
+                <li>@Localizer["House_Guests", house.GuestCapacity]</li>
+                <li>@Localizer["House_Bedrooms", house.BedroomCount]</li>
+                <li>@Localizer["House_Beds", house.BedCount]</li>
+                <li>@Localizer["House_Baths", house.BathroomCount]</li>
+                <li>@house.SquareMeters m²</li>
+            </ul>
+
+            <section class="stay-section">
+                <h2 class="stay-section__title">@Localizer["Detail_About"]</h2>
+                <p class="stay-description">@house.DisplayDescription</p>
+            </section>
+
+            @if (Model.Amenities.Count > 0)
+            {
+                <section class="stay-section">
+                    <h2 class="stay-section__title">@Localizer["Stays_Amenities"]</h2>
+                    <ul class="stay-amenities">
+                        @foreach (var amenity in Model.Amenities)
+                        {
+                            <li><span aria-hidden="true">@amenity.Icon</span> @amenity.Name</li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <section class="stay-section" id="reviews">
+                <h2 class="stay-section__title">@Localizer["Detail_Reviews"]</h2>
+                @if (Model.Reviews.Count == 0)
+                {
+                    <p class="stay-description">@Localizer["Detail_NoReviews"]</p>
+                }
+                else
+                {
+                    <div class="review-grid">
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <partial name="_ReviewCard" model="new MYAcademy_AirbnbProject.Dtos.HomeDtos.ReviewCardDto(review, ShowHouse: false)" />
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+
+        @* Tarihe göre ücret hesabı (Adım 5) bu karta eklenecek *@
+        <aside class="price-card">
+            <p class="price-card__amount"><strong>@PriceFormat.Euro(house.PricePerNight)</strong> @Localizer["House_PerNight"]</p>
+            <dl class="price-card__rows">
+                @if (!string.IsNullOrEmpty(house.DistrictDisplayName))
+                {
+                    <div><dt>@Localizer["Search_District"]</dt><dd>@house.DistrictDisplayName</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(house.CategoryDisplayName))
+                {
+                    <div><dt>@Localizer["Stays_Category"]</dt><dd>@house.CategoryDisplayName</dd></div>
+                }
+                <div><dt>@Localizer["Search_Guests"]</dt><dd>@house.GuestCapacity</dd></div>
+            </dl>
+        </aside>
+    </div>
+
+    @* Benzer konaklamalar: aynı kategoriden, evin kendisi hariç en fazla 3 (StaysService) *@
+    @if (Model.SimilarHouses.Count > 0)
+    {
+        <section class="section">
+            <div class="section__head">
+                <h2 class="section__title">@Localizer["Detail_Similar"]</h2>
+            </div>
+            <div class="card-grid">
+                @foreach (var similar in Model.SimilarHouses)
+                {
+                    <partial name="_StayCard" model="new StayCardDto(similar)" />
+                }
+            </div>
+        </section>
+    }
+</div>

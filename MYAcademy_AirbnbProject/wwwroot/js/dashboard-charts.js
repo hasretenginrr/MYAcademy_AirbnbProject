@@ -13,7 +13,7 @@
     var surface = token("--card", "#FFFFFF");
     var font = token("--font-body", "system-ui, sans-serif");
 
-    var tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
+    var euro = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
     var compact = new Intl.NumberFormat("tr-TR", { notation: "compact", maximumFractionDigits: 1 });
 
     function read(id) {
@@ -113,9 +113,9 @@
                 plugins: {
                     legend: { display: false },
                     tooltip: Object.assign({}, tooltip, {
-                        callbacks: { label: function (c) { return tl.format(c.parsed.y); } }
+                        callbacks: { label: function (c) { return euro.format(c.parsed.y); } }
                     }),
-                    currentValueLabel: { format: function (v) { return tl.format(v); } }
+                    currentValueLabel: { format: function (v) { return euro.format(v); } }
                 },
                 scales: {
                     x: axisX,

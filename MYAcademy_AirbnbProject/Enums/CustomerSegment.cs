@@ -9,7 +9,7 @@ namespace MYAcademy_AirbnbProject.Enums
 
     public static class CustomerSegmentRules
     {
-        public const decimal VipMinTotalSpend = 15000m;
+        public const decimal VipMinTotalSpend = 1000m;
         public const int VipMinCompletedStays = 3;
 
         public static CustomerSegment Of(int reservationCount, int completedStayCount, decimal totalSpend)

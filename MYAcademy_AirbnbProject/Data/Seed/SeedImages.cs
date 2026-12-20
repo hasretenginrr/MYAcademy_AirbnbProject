@@ -12,49 +12,48 @@ namespace MYAcademy_AirbnbProject.Data.Seed
         // Bölge ImageKey → fotoğraf
         public static readonly IReadOnlyDictionary<string, string> Districts = new Dictionary<string, string>
         {
-            ["merkez"] = "1541432901042-2d8bd64b4a9b",    // cami silueti
-            ["kesan"] = "1519046904884-53103b34b206",     // Saros kıyısı
-            ["uzunkopru"] = "1524231757912-21f4fe3a7200", // eski şehir dokusu
-            ["enez"] = "1507525428034-b723cf961d3e",      // kumsal
-            ["ipsala"] = "1473116763249-2faaef81ccda",    // delta / gün batımı
-            ["havsa"] = "1527838832700-5059252407fa",     // külliye kubbeleri
-            ["meric"] = "1506744038136-46273834b3fb",     // nehir
-            ["lalapasa"] = "1441974231531-c6227db76b6e",  // orman
-            ["suloglu"] = "1542718610-a1d656d1884c"       // doğa içinde ev
+            ["mitte"] = "1764470741172-ea441f349ddf", // Bode Müzesi ve Spree
+            ["kreuzberg"] = "1611924355783-4e55e01373f0", // Oberbaum Köprüsü
+            ["charlottenburg"] = "1586804257780-6874ce8151f6", // Charlottenburg Sarayı
+            ["pankow"] = "1475452524438-d6a4a3f6fdc3", // Prenzlauer Berg sokağı
+            ["tempelhof"] = "1667145040277-945bdb81c6b5", // Tempelhofer Feld pisti
+            ["neukoelln"] = "1636194206943-fac5b0f4d54e", // kanal kıyısı
+            ["zehlendorf"] = "1612881075573-fcdf431f7e11", // Wannsee
+            ["koepenick"] = "1612881076429-e85cf5c5cb6b", // nehir gezi teknesi
+            ["spandau"] = "1669413541850-b246f62f4386" // Spandau Kalesi
         };
 
         // Kategori adı → dış cephe fotoğrafları (kapak)
         public static readonly IReadOnlyDictionary<string, string[]> Exteriors = new Dictionary<string, string[]>
         {
-            ["Tarihi Konak"] = new[]
+            ["Altbau Daire"] = new[]
             {
-                "1475855581690-80accde3ae2b", "1588880331179-bc9b93a8cb5e", "1416331108676-a22ccb276e35",
-                "1430285561322-7808604715df", "1505843513577-22bb7d21e455"
+                "1685151651730-bf2da73f8083", "1640432342187-6f87f270b188", "1640432341934-578d21439579",
+                "1640432342159-f837d870dcce", "1686012224555-1f0d0dfca4bf"
             },
-            ["Nehir Kenarı"] = new[]
+            ["Su Kenarı"] = new[]
             {
-                "1510798831971-661eb04b3739", "1449844908441-8829872d2607", "1568605114967-8130f3a36994",
-                "1583608205776-bfd35f0d9f83"
+                "1619348322414-26659e6882b2", "1605891927013-1a334c4414ae", "1671462121150-bf6fc259cc10",
+                "1605631975984-ff0e3ae28197", "1449844908441-8829872d2607", "1786007214445-a1080ffa83de"
             },
-            ["Sahil Evi"] = new[]
+            ["Loft"] = new[]
             {
-                "1564013799919-ab600027ffc6", "1580587771525-78b9dba3b914", "1582268611958-ebfd161ef9cf",
-                "1600596542815-ffad4c1539a9", "1602343168117-bb8ffe3e2e9f", "1613490493576-7fde63acd811",
-                "1512917774080-9991f1c4c750"
+                "1788855704523-49fdc4a7e23a", "1738346229549-63abde72d5dd", "1651081800677-03b384057428"
             },
             ["Şehir Dairesi"] = new[]
             {
-                "1574362848149-11496d93a7c7", "1494526585095-c41746248156", "1523217582562-09d0def993a6",
-                "1600047509807-ba8f99d2cdde"
+                "1664813953897-ada06817c48c", "1681751864665-f07e8a462c49", "1693645762630-3925229b809d",
+                "1664813954641-1ffcb7b55fd1"
             },
-            ["Bağ Evi"] = new[]
+            ["Bahçeli Ev"] = new[]
             {
-                "1558036117-15d82a90b9b1", "1518780664697-55e3ad937233", "1542718610-a1d656d1884c"
+                "1588880331179-bc9b93a8cb5e", "1572120360610-d971b9d7767c", "1576941089067-2de3c901e126",
+                "1568605114967-8130f3a36994"
             },
             ["Aile Evi"] = new[]
             {
-                "1570129477492-45c003edd2be", "1576941089067-2de3c901e126", "1572120360610-d971b9d7767c",
-                "1598228723793-52759bba239c", "1605276374104-dee2a0ed3cd6", "1599809275671-b5942cabc7a2"
+                "1598228723793-52759bba239c", "1605276374104-dee2a0ed3cd6", "1570129477492-45c003edd2be",
+                "1430285561322-7808604715df", "1475855581690-80accde3ae2b"
             }
         };
 
@@ -64,6 +63,8 @@ namespace MYAcademy_AirbnbProject.Data.Seed
         // İç mekân (salon, mutfak, yatak odası, banyo)
         public static readonly string[] Interiors =
         {
+            "1598718544285-7180f670198b", "1585128792103-0b591f96512e", "1585128833500-ec98262cb4f5",
+            "1585128833421-cb27e4911276", "1662379940109-1026a0dcfe95", "1617817643768-8855fc457e3a",
             "1493809842364-78817add7ffb", "1484154218962-a197022b5858", "1505691938895-1758d7feb511",
             "1501183638710-841dd1904471", "1502672260266-1c1ef2d93688", "1540518614846-7eded433c457",
             "1507089947368-19c1da9775ae", "1522708323590-d24dbb6b0267", "1554995207-c18c203602cb",

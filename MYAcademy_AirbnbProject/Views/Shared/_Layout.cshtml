@@ -13,7 +13,7 @@
     <meta name="description" content="@Localizer["Footer_About"].Value" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -48,6 +48,11 @@
                     </ul>
                 </nav>
                 <partial name="_LanguageSwitcher" />
+                @* Dashboard [Authorize]: oturum yoksa giriş sayfasına yönlenir *@
+                <a class="admin-link" asp-controller="Dashboard" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z" /></svg>
+                    @Localizer["Nav_Admin"]
+                </a>
             </div>
         </div>
     </header>
@@ -74,9 +79,11 @@
             </nav>
         </div>
         <div class="site-container site-footer__bottom">
-            <span>&copy; @DateTime.Now.Year Stayora · Edirne. @Localizer["Footer_Rights"]</span>
+            <span>&copy; @DateTime.Now.Year Stayora · Berlin. @Localizer["Footer_Rights"]</span>
         </div>
     </footer>
+
+    <partial name="_AssistantDock" />
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

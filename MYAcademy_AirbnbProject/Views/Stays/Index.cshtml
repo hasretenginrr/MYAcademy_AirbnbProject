@@ -12,6 +12,7 @@
     string ShortDate(DateTime value) => value.ToString("d MMM", CultureInfo.CurrentCulture);
 
     // Aktif filtre etiketleri: (metin, kaldırınca gidilecek URL)
+    // Parametreli metinlerde GetString: Localizer["..", x].Value parametreyi yerine koymaz, "{0}" döner
     var chips = new List<(string Text, string Url)>();
     if (filter.DistrictId is not null)
         chips.Add((Model.Districts.FirstOrDefault(x => x.Id == filter.DistrictId)?.Name ?? "", baseUrl + Model.QueryString(StaysFilterField.District)));
@@ -20,14 +21,14 @@
     if (filter.CheckIn.HasValue && filter.CheckOut.HasValue)
         chips.Add(($"{ShortDate(filter.CheckIn.Value)} → {ShortDate(filter.CheckOut.Value)}", baseUrl + Model.QueryString(StaysFilterField.Dates)));
     if (filter.GuestCount.HasValue)
-        chips.Add((Localizer["House_Guests", filter.GuestCount.Value].Value, baseUrl + Model.QueryString(StaysFilterField.Guests)));
+        chips.Add((Localizer.GetString("House_Guests", filter.GuestCount.Value).Value, baseUrl + Model.QueryString(StaysFilterField.Guests)));
     if (filter.MinPrice.HasValue || filter.MaxPrice.HasValue)
     {
         var priceText = (filter.MinPrice, filter.MaxPrice) switch
         {
-            ({ } min, { } max) => $"{PriceFormat.Tl(min)} – {PriceFormat.Tl(max)}",
-            ({ } min, null) => $"≥ {PriceFormat.Tl(min)}",
-            (null, { } max) => $"≤ {PriceFormat.Tl(max)}",
+            ({ } min, { } max) => $"{PriceFormat.Euro(min)} – {PriceFormat.Euro(max)}",
+            ({ } min, null) => $"≥ {PriceFormat.Euro(min)}",
+            (null, { } max) => $"≤ {PriceFormat.Euro(max)}",
             _ => ""
         };
         chips.Add((priceText, baseUrl + Model.QueryString(StaysFilterField.Price)));
@@ -42,28 +43,28 @@
         (HouseSortOption.PriceDesc, "Sort_PriceDesc"),
         (HouseSortOption.Newest, "Sort_Newest")
     };
+
+    // Fiyat veya olanak seçiliyse ek filtreler açık gelsin
+    var moreOpen = filter.MinPrice.HasValue || filter.MaxPrice.HasValue || filter.AmenityIds.Count > 0;
 }
 
-<section class="page-head">
-    <div class="site-container">
-        <p class="eyebrow">@Localizer["Hero_Eyebrow"]</p>
+<div class="site-container">
+    <header class="page-head">
         <h1 class="page-head__title">@Localizer["Nav_Stays"]</h1>
-    </div>
-</section>
+    </header>
 
-<div class="site-container stays-layout">
-    @* ---------- Filtre formu ---------- *@
-    <aside class="filters-wrap">
-        <details class="filters" open data-filters>
-            <summary class="filters__summary">
-                @Localizer["Stays_Filters"]
-                @if (chips.Count > 0)
-                {
-                    <span class="filters__count">@chips.Count</span>
-                }
-            </summary>
+    @* ---------- Filtreler: geniş ekranda çubuk, dar ekranda açılır panel ---------- *@
+    <details class="filters" open data-filters>
+        <summary class="filters__summary">
+            @Localizer["Stays_Filters"]
+            @if (chips.Count > 0)
+            {
+                <span class="filters__count">@chips.Count</span>
+            }
+        </summary>
 
-            <form id="filter-form" class="filters__form" asp-controller="Stays" asp-action="Index" method="get">
+        <form id="filter-form" class="filters__form" asp-controller="Stays" asp-action="Index" method="get">
+            <div class="search-bar search-bar--list">
                 <label class="field">
                     <span class="field__label">@Localizer["Search_District"]</span>
                     <select name="DistrictId" class="field__control">
@@ -74,7 +75,6 @@
                         }
                     </select>
                 </label>
-
                 <label class="field">
                     <span class="field__label">@Localizer["Stays_Category"]</span>
                     <select name="CategoryId" class="field__control">
@@ -85,74 +85,87 @@
                         }
                     </select>
                 </label>
-
-                <div class="field-pair">
-                    <label class="field">
-                        <span class="field__label">@Localizer["Search_CheckIn"]</span>
-                        <input type="date" name="CheckIn" min="@today" value="@DateValue(filter.CheckIn)" class="field__control" data-checkin />
-                    </label>
-                    <label class="field">
-                        <span class="field__label">@Localizer["Search_CheckOut"]</span>
-                        <input type="date" name="CheckOut" min="@today" value="@DateValue(filter.CheckOut)" class="field__control" data-checkout />
-                    </label>
-                </div>
-
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_CheckIn"]</span>
+                    <input type="date" name="CheckIn" min="@today" value="@DateValue(filter.CheckIn)" class="field__control" data-checkin />
+                </label>
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_CheckOut"]</span>
+                    <input type="date" name="CheckOut" min="@today" value="@DateValue(filter.CheckOut)" class="field__control" data-checkout />
+                </label>
                 <label class="field">
                     <span class="field__label">@Localizer["Search_Guests"]</span>
                     <input type="number" name="GuestCount" min="1" max="@StaysPageDto.MaxGuests" value="@filter.GuestCount" class="field__control" />
                 </label>
+                <button type="submit" class="btn btn--primary">@Localizer["Stays_Apply"]</button>
+            </div>
 
-                <fieldset class="field-group">
-                    <legend class="field__label">@Localizer["Stays_Price"]</legend>
-                    <div class="field-pair">
-                        <label class="field">
-                            <span class="visually-hidden">@Localizer["Stays_MinPrice"]</span>
-                            <input type="number" name="MinPrice" min="0" step="100" inputmode="numeric"
-                                   value="@filter.MinPrice?.ToString("0")" placeholder="@Localizer["Stays_MinPrice"].Value" class="field__control" />
-                        </label>
-                        <label class="field">
-                            <span class="visually-hidden">@Localizer["Stays_MaxPrice"]</span>
-                            <input type="number" name="MaxPrice" min="0" step="100" inputmode="numeric"
-                                   value="@filter.MaxPrice?.ToString("0")" placeholder="@Localizer["Stays_MaxPrice"].Value" class="field__control" />
-                        </label>
-                    </div>
-                </fieldset>
-
-                @if (Model.Amenities.Count > 0)
-                {
+            <details class="more-filters" open="@moreOpen">
+                <summary class="more-filters__toggle">@Localizer["Stays_MoreFilters"]</summary>
+                <div class="more-filters__body">
                     <fieldset class="field-group">
-                        <legend class="field__label">@Localizer["Stays_Amenities"]</legend>
-                        <div class="check-list">
-                            @foreach (var amenity in Model.Amenities)
-                            {
-                                <label class="check">
-                                    <input type="checkbox" name="AmenityIds" value="@amenity.Id" checked="@filter.AmenityIds.Contains(amenity.Id)" />
-                                    <span class="check__icon" aria-hidden="true">@amenity.Icon</span>
-                                    <span>@amenity.Name</span>
-                                </label>
-                            }
+                        <legend class="field__label">@Localizer["Stays_Price"]</legend>
+                        <div class="field-pair">
+                            <label class="field">
+                                <span class="visually-hidden">@Localizer["Stays_MinPrice"]</span>
+                                <input type="number" name="MinPrice" min="0" step="1" inputmode="numeric"
+                                       value="@filter.MinPrice?.ToString("0")" placeholder="@Localizer["Stays_MinPrice"].Value" class="field__control" />
+                            </label>
+                            <label class="field">
+                                <span class="visually-hidden">@Localizer["Stays_MaxPrice"]</span>
+                                <input type="number" name="MaxPrice" min="0" step="1" inputmode="numeric"
+                                       value="@filter.MaxPrice?.ToString("0")" placeholder="@Localizer["Stays_MaxPrice"].Value" class="field__control" />
+                            </label>
                         </div>
                     </fieldset>
-                }
 
-                @if (filter.Sort != HouseSortOption.Recommended)
-                {
-                    <input type="hidden" name="Sort" value="@filter.Sort" />
-                }
-
-                <div class="filters__actions">
-                    <button type="submit" class="btn btn--primary">@Localizer["Stays_Apply"]</button>
-                    @if (Model.HasActiveFilters)
+                    @if (Model.Amenities.Count > 0)
                     {
-                        <a class="btn btn--ghost" asp-controller="Stays" asp-action="Index">@Localizer["Stays_Clear"]</a>
+                        <fieldset class="field-group">
+                            <legend class="field__label">@Localizer["Stays_Amenities"]</legend>
+                            <div class="check-list">
+                                @foreach (var amenity in Model.Amenities)
+                                {
+                                    <label class="check">
+                                        <input type="checkbox" name="AmenityIds" value="@amenity.Id" checked="@filter.AmenityIds.Contains(amenity.Id)" />
+                                        <span class="check__icon" aria-hidden="true">@amenity.Icon</span>
+                                        <span>@amenity.Name</span>
+                                    </label>
+                                }
+                            </div>
+                        </fieldset>
                     }
                 </div>
-            </form>
-        </details>
-    </aside>
+            </details>
+
+            @if (filter.Sort != HouseSortOption.Recommended)
+            {
+                <input type="hidden" name="Sort" value="@filter.Sort" />
+            }
+        </form>
+    </details>
 
     @* ---------- Sonuçlar ---------- *@
     <section class="results" aria-labelledby="result-count">
+        @* Servisin hata metni Türkçe ve teknik; ziyaretçiye kendi dilinde genel mesaj gösterilir *@
+        @if (Model.AssistantError is not null || !string.IsNullOrWhiteSpace(Model.AssistantExplanation))
+        {
+            <div class="assistant-reply" role="status">
+                <span class="assistant-reply__icon"><partial name="_SparkIcon" /></span>
+                <div>
+                    <p class="assistant-reply__query">“@Model.AssistantQuery”</p>
+                    @if (Model.AssistantError is not null)
+                    {
+                        <p class="assistant-reply__text">@Localizer["Assistant_Error"]</p>
+                    }
+                    else
+                    {
+                        <p class="assistant-reply__text"><span class="visually-hidden">@Localizer["Assistant_Understood"]:</span> @Model.AssistantExplanation</p>
+                    }
+                </div>
+            </div>
+        }
+
         @foreach (var notice in Model.Notices)
         {
             <p class="notice" role="status">@Localizer[$"Notice_{notice}"]</p>
@@ -186,11 +199,12 @@
                 @foreach (var chip in chips)
                 {
                     <li>
-                        <a class="active-filter" href="@chip.Url" aria-label="@Localizer["Stays_RemoveFilter", chip.Text].Value">
+                        <a class="active-filter" href="@chip.Url" aria-label="@Localizer.GetString("Stays_RemoveFilter", chip.Text).Value">
                             @chip.Text <span aria-hidden="true">×</span>
                         </a>
                     </li>
                 }
+                <li><a class="active-filter active-filter--clear" asp-controller="Stays" asp-action="Index">@Localizer["Stays_Clear"]</a></li>
             </ul>
         }
 

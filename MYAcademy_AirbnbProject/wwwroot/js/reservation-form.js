@@ -10,7 +10,7 @@
     var guestCount = form.querySelector("[data-guest-count]");
 
     var $ = function (id) { return document.getElementById(id); };
-    var tl = function (n) { return n.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " ₺"; };
+    var euro = function (n) { return n.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " €"; };
     var DAY = 24 * 60 * 60 * 1000;
 
     function selectedHouse() {
@@ -34,9 +34,9 @@
 
         if (checkIn.value) checkOut.min = checkIn.value;
 
-        $("sumPrice").textContent = house && house.price > 0 ? tl(house.price) : "—";
+        $("sumPrice").textContent = house && house.price > 0 ? euro(house.price) : "—";
         $("sumNights").textContent = n !== null && n > 0 ? n + " gece" : "—";
-        $("sumTotal").textContent = house && n > 0 ? tl(house.price * n) : "—";
+        $("sumTotal").textContent = house && n > 0 ? euro(house.price * n) : "—";
 
         if (n !== null && n <= 0) warning = "Çıkış tarihi giriş tarihinden sonra olmalı.";
         else if (house && house.capacity && parseInt(guestCount.value, 10) > house.capacity)

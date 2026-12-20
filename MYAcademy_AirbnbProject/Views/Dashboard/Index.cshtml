@@ -28,14 +28,14 @@
 <section class="db-top">
     <article class="card db-hero">
         <span class="db-label">Toplam tahsil edilen gelir</span>
-        <span class="db-hero-value">@PriceFormat.Tl(Model.TotalRevenue)</span>
-        <span class="db-sub">Ödenmiş rezervasyonlar · ortalama @PriceFormat.Tl(Model.AverageReservationAmount) / rezervasyon</span>
+        <span class="db-hero-value">@PriceFormat.Euro(Model.TotalRevenue)</span>
+        <span class="db-sub">Ödenmiş rezervasyonlar · ortalama @PriceFormat.Euro(Model.AverageReservationAmount) / rezervasyon</span>
     </article>
 
     <div class="db-tiles">
         <article class="card db-tile">
             <span class="db-label">Bu ayın geliri</span>
-            <span class="db-value">@PriceFormat.Tl(Model.ThisMonthRevenue)</span>
+            <span class="db-value">@PriceFormat.Euro(Model.ThisMonthRevenue)</span>
             <span class="db-delta @changeClass">@changeText</span>
         </article>
         <article class="card db-tile">
@@ -90,7 +90,7 @@
                 <tbody>
                     @foreach (var p in Model.MonthlyRevenue)
                     {
-                        <tr><td>@p.Label</td><td class="t-right">@PriceFormat.Tl(p.Value)</td></tr>
+                        <tr><td>@p.Label</td><td class="t-right">@PriceFormat.Euro(p.Value)</td></tr>
                     }
                 </tbody>
             </table>

@@ -42,7 +42,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
                 <input type="search" data-table-search placeholder="Bölge ara…" aria-label="Bölge ara" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif · toplam gelir <b>@PriceFormat.Tl(totalRevenue)</b></span>
+            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif · toplam gelir <b>@PriceFormat.Euro(totalRevenue)</b></span>
         </div>
     }
 
@@ -99,10 +99,10 @@
                             </td>
                             <td class="c-desc" data-label="Konaklama · Ort. Fiyat">
                                 <b>@item.HouseCount</b> konaklama
-                                <small class="au-sub">@(item.HouseCount == 0 ? "—" : PriceFormat.Tl(item.AveragePrice) + " / gece")</small>
+                                <small class="au-sub">@(item.HouseCount == 0 ? "—" : PriceFormat.Euro(item.AveragePrice) + " / gece")</small>
                             </td>
                             <td class="c-desc" data-label="Rezervasyon · Gelir">
-                                <b>@PriceFormat.Tl(item.Revenue)</b>
+                                <b>@PriceFormat.Euro(item.Revenue)</b>
                                 <small class="au-sub">@item.ReservationCount rezervasyon</small>
                             </td>
                             <td class="c-status" data-label="Durum">

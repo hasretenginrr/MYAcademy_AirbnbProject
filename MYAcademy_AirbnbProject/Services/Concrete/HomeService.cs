@@ -80,34 +80,13 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 Reviews = approvedReviews
                     .Where(x => x.Rating >= MinReviewRating && !string.IsNullOrWhiteSpace(x.Comment))
                     .Take(HomePageDto.ReviewCount)
-                    .Select(x => new HomeReviewDto
-                    {
-                        Comment = x.Comment,
-                        Rating = x.Rating,
-                        AuthorName = ShortName(x.CustomerFullName),
-                        HouseId = x.HouseId,
-                        HouseTitle = x.HouseDisplayTitle,
-                        CreatedDate = x.CreatedDate
-                    })
+                    .Select(HomeReviewDto.From)
                     .ToList(),
 
                 DistrictOptions = districtItems.OrderBy(x => x.Name).ToList(),
                 PublishedHouseCount = houses.Count,
                 DistrictWithHouseCount = houseCountByDistrict.Count,
                 AverageRating = approvedReviews.Count > 0 ? Math.Round(approvedReviews.Average(x => x.Rating), 1) : null
-            };
-        }
-
-        // "Ayşe Yılmaz" → "Ayşe Y."; ad bulunamazsa null (view çevrili "Misafir" yazar)
-        private static string? ShortName(string? fullName)
-        {
-            var parts = (fullName ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-            return parts.Length switch
-            {
-                0 => null,
-                1 => parts[0],
-                _ => $"{parts[0]} {parts[^1][0]}."
             };
         }
     }

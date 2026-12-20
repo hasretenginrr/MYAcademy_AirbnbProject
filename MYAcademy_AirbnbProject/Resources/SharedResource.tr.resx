@@ -24,6 +24,12 @@
   <data name="Nav_Stays" xml:space="preserve">
     <value>Konaklamalar</value>
   </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Yönetim paneli</value>
+  </data>
+  <data name="Stays_MoreFilters" xml:space="preserve">
+    <value>Fiyat ve olanaklar</value>
+  </data>
   <data name="Nav_Menu" xml:space="preserve">
     <value>Menü</value>
   </data>
@@ -31,19 +37,19 @@
     <value>İçeriğe geç</value>
   </data>
   <data name="Hero_Eyebrow" xml:space="preserve">
-    <value>Edirne'de konaklama</value>
+    <value>Berlin'de konaklama</value>
   </data>
   <data name="Hero_Title" xml:space="preserve">
-    <value>Edirne'yi bir yerli gibi yaşa</value>
+    <value>Berlin'i bir yerli gibi yaşa</value>
   </data>
   <data name="Hero_Lead" xml:space="preserve">
-    <value>Selimiye'nin gölgesindeki tarihi konaklardan Enez kıyısındaki yazlıklara, ne aradığını anlat, sana uygun evi bulalım.</value>
+    <value>Prenzlauer Berg'in yüksek tavanlı Altbau dairelerinden Wannsee kıyısındaki evlere, ne aradığını anlat, sana uygun evi bulalım.</value>
   </data>
   <data name="Assistant_Label" xml:space="preserve">
     <value>Nasıl bir konaklama arıyorsun?</value>
   </data>
   <data name="Assistant_Placeholder" xml:space="preserve">
-    <value>Örn: 4 kişiyiz, Enez'de denize yakın, gecesi 3.000 ₺'yi geçmesin</value>
+    <value>Örn: 4 kişiyiz, göl manzaralı olsun, gecesi 200 €'yu geçmesin</value>
   </data>
   <data name="Assistant_Submit" xml:space="preserve">
     <value>Asistana sor</value>
@@ -51,14 +57,20 @@
   <data name="Assistant_Hint" xml:space="preserve">
     <value>Yapay zekâ isteğini filtrelere çevirir; sonuçları sonra düzenleyebilirsin.</value>
   </data>
+  <data name="Assistant_Understood" xml:space="preserve">
+    <value>Asistan şunu anladı</value>
+  </data>
+  <data name="Assistant_Error" xml:space="preserve">
+    <value>Asistan şu an cevap veremedi. Tüm konaklamaları gösteriyoruz, filtrelerle arayabilirsin.</value>
+  </data>
   <data name="Assistant_Examples" xml:space="preserve">
     <value>Örnekler</value>
   </data>
   <data name="Assistant_Example1" xml:space="preserve">
-    <value>Selimiye'ye yakın tarihi bir konak</value>
+    <value>Mitte'de tarihi bir Altbau daire</value>
   </data>
   <data name="Assistant_Example2" xml:space="preserve">
-    <value>2 kişilik, şömineli bir bağ evi</value>
+    <value>2 kişilik, şömineli ve bahçeli bir ev</value>
   </data>
   <data name="Assistant_Example3" xml:space="preserve">
     <value>6 kişilik aile, bahçeli ve evcil hayvan kabul eden</value>
@@ -123,6 +135,27 @@
   <data name="House_Bedrooms" xml:space="preserve">
     <value>{0} yatak odası</value>
   </data>
+  <data name="House_Beds" xml:space="preserve">
+    <value>{0} yatak</value>
+  </data>
+  <data name="House_Baths" xml:space="preserve">
+    <value>{0} banyo</value>
+  </data>
+  <data name="Detail_Reviews" xml:space="preserve">
+    <value>Misafir yorumları</value>
+  </data>
+  <data name="Detail_ReviewCount" xml:space="preserve">
+    <value>{0} yorum</value>
+  </data>
+  <data name="Detail_Similar" xml:space="preserve">
+    <value>Benzer konaklamalar</value>
+  </data>
+  <data name="Detail_NoReviews" xml:space="preserve">
+    <value>Bu konaklama için henüz yorum yok.</value>
+  </data>
+  <data name="Detail_About" xml:space="preserve">
+    <value>Konaklama hakkında</value>
+  </data>
   <data name="House_PerNight" xml:space="preserve">
     <value>/ gece</value>
   </data>
@@ -136,7 +169,7 @@
     <value>{0} üzerinden {1} puan</value>
   </data>
   <data name="Footer_About" xml:space="preserve">
-    <value>Edirne ve çevresinde özenle seçilmiş konaklamalar.</value>
+    <value>Berlin'in dört bir yanından özenle seçilmiş konaklamalar.</value>
   </data>
   <data name="Footer_Explore" xml:space="preserve">
     <value>Keşfet</value>
@@ -157,7 +190,7 @@
     <value>Tüm kategoriler</value>
   </data>
   <data name="Stays_Price" xml:space="preserve">
-    <value>Gecelik fiyat (₺)</value>
+    <value>Gecelik fiyat (€)</value>
   </data>
   <data name="Stays_MinPrice" xml:space="preserve">
     <value>En az</value>

@@ -1,0 +1,20 @@
+@model string
+@* Konaklama asistanı formu (ana sayfa girişi + sağ alttaki panel). Model: sayfada benzersiz input id'si *@
+@{
+    var examples = new[] { "Assistant_Example1", "Assistant_Example2", "Assistant_Example3" };
+}
+<form class="assistant" asp-controller="Stays" asp-action="Index" method="get" role="search" data-assistant>
+    <label class="assistant__label" for="@Model">@Localizer["Assistant_Label"]</label>
+    <div class="assistant__row">
+        <partial name="_SparkIcon" />
+        <input id="@Model" class="assistant__input" type="text" name="q" maxlength="300" required autocomplete="off"
+               value="@Context.Request.Query["q"]" placeholder="@Localizer["Assistant_Placeholder"].Value" />
+        <button class="btn btn--signal" type="submit">@Localizer["Assistant_Submit"]</button>
+    </div>
+    <div class="assistant__examples" role="group" aria-label="@Localizer["Assistant_Examples"].Value">
+        @foreach (var key in examples)
+        {
+            <button type="button" class="chip" data-example>@Localizer[key]</button>
+        }
+    </div>
+</form>

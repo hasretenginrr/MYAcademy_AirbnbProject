@@ -16,6 +16,7 @@
             }
         </div>
         <div class="stay-card__body">
+            <h3 class="stay-card__title">@house.DisplayTitle</h3>
             <p class="stay-card__meta">
                 @house.DistrictDisplayName
                 @if (!string.IsNullOrEmpty(house.CategoryDisplayName))
@@ -23,19 +24,18 @@
                     <span aria-hidden="true">·</span> @house.CategoryDisplayName
                 }
             </p>
-            <h3 class="stay-card__title">@house.DisplayTitle</h3>
             <p class="stay-card__facts">
                 @Localizer["House_Guests", house.GuestCapacity]
                 <span aria-hidden="true">·</span>
                 @Localizer["House_Bedrooms", house.BedroomCount]
             </p>
             <p class="stay-card__price">
-                <strong>@PriceFormat.Tl(house.PricePerNight)</strong>
+                <strong>@PriceFormat.Euro(house.PricePerNight)</strong>
                 <span>@Localizer["House_PerNight"]</span>
             </p>
             @if (Model.Nights > 0)
             {
-                <p class="stay-card__total">@Localizer["Stays_TotalForNights", Model.Nights, PriceFormat.Tl(Model.TotalPrice)]</p>
+                <p class="stay-card__total">@Localizer["Stays_TotalForNights", Model.Nights, PriceFormat.Euro(Model.TotalPrice)]</p>
             }
         </div>
     </a>

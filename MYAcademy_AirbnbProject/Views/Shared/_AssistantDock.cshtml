@@ -1,0 +1,11 @@
+@* Her ziyaretçi sayfasında sağ altta duran asistan. Ana sayfada, girişteki form görünürken gizlenir (site.js) *@
+<details class="assistant-dock" data-assistant-dock>
+    <summary class="assistant-dock__toggle">
+        <partial name="_SparkIcon" />
+        <span class="assistant-dock__text">@Localizer["Assistant_Submit"]</span>
+    </summary>
+    <div class="assistant-dock__panel">
+        <partial name="_AssistantForm" model="@("assistant-dock-q")" />
+        <p class="assistant-dock__hint">@Localizer["Assistant_Hint"]</p>
+    </div>
+</details>

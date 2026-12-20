@@ -84,7 +84,7 @@
         setText($("pvMeta"), meta, "Kategori · Bölge");
 
         var price = parseInt($("PricePerNight").value, 10);
-        $("pvPrice").textContent = price > 0 ? price.toLocaleString("tr-TR") + " ₺" : "—";
+        $("pvPrice").textContent = price > 0 ? price.toLocaleString("tr-TR") + " €" : "—";
         $("pvGuests").textContent = $("GuestCapacity").value || "—";
 
         var published = $("IsPublished").checked, featured = $("IsFeatured").checked;

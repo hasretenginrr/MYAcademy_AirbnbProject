@@ -35,6 +35,22 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 .SortByDescending(x => x.CreatedDate)
                 .ToListAsync();
 
+            return await MapWithNamesAsync(reviews);
+        }
+
+        public async Task<List<ResultReviewDto>> GetApprovedReviewsByHouseAsync(string houseId)
+        {
+            var reviews = await _reviewCollection
+                .Find(x => x.HouseId == houseId && x.Status == ReviewStatus.Approved)
+                .SortByDescending(x => x.CreatedDate)
+                .ToListAsync();
+
+            return await MapWithNamesAsync(reviews);
+        }
+
+        // İlişkili sorgu: ev ve müşteri adları tek seferde ($in) çekilir; silinmiş referansın adı null kalır
+        private async Task<List<ResultReviewDto>> MapWithNamesAsync(List<Review> reviews)
+        {
             var houseIds = ValidIds(reviews.Select(x => x.HouseId));
             var appUserIds = ValidIds(reviews.Select(x => x.AppUserId));
 

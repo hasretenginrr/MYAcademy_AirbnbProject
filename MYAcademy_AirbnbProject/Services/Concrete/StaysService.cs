@@ -1,3 +1,4 @@
+﻿using MYAcademy_AirbnbProject.Dtos.HomeDtos;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
 using MYAcademy_AirbnbProject.Dtos.StaysDtos;
 using MYAcademy_AirbnbProject.Enums;
@@ -10,14 +11,30 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
     public class StaysService : IStaysService
     {
         private readonly IHouseService _houseService;
+        private readonly IAiService _aiService;
+        private readonly IReviewService _reviewService;
 
-        public StaysService(IHouseService houseService)
+        public StaysService(IHouseService houseService, IAiService aiService, IReviewService reviewService)
         {
             _houseService = houseService;
+            _aiService = aiService;
+            _reviewService = reviewService;
         }
 
-        public async Task<StaysPageDto> GetStaysPageAsync(HouseSearchFilterDto filter)
+        public async Task<StaysPageDto> GetStaysPageAsync(HouseSearchFilterDto filter, string? q = null)
         {
+            string? explanation = null;
+            string? error = null;
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var result = await _aiService.ParseStayRequestAsync(q);
+
+
+                filter = result.Value?.Filter ?? new HouseSearchFilterDto();
+                explanation = result.Value?.Explanation;
+                error = result.ErrorMessage;
+            }
             var options = await _houseService.GetFormOptionsAsync();
 
             // Ziyaretçi sadece aktif seçenekleri görür
@@ -35,7 +52,41 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 Districts = districts,
                 Categories = categories,
                 Amenities = amenities,
-                Notices = notices
+                Notices = notices,
+                AssistantQuery = q,
+                AssistantError = error,
+                AssistantExplanation = explanation
+            };
+        }
+
+        public async Task<StayDetailDto?> GetStayDetailAsync(string id)
+        {
+            var house = await _houseService.GetPublishedHouseAsync(id);
+
+            if (house is null)
+                return null;
+
+            var options = await _houseService.GetFormOptionsAsync();
+            var reviews = await _reviewService.GetApprovedReviewsByHouseAsync(house.HouseId);
+            var similarHouses = new List<ResultHouseDto>();
+
+            if (!string.IsNullOrWhiteSpace(house.CategoryId))
+            {
+                var found = await _houseService.SearchAsync(new HouseSearchFilterDto
+                {
+                    CategoryId = house.CategoryId
+                });
+                similarHouses = found.Where(x => x.HouseId != house.HouseId).Take(3).ToList();
+            }
+
+            return new StayDetailDto
+            {
+                House = house,
+                Amenities = options.Amenities
+                    .Where(x => x.IsActive && house.AmenityIds.Contains(x.Id))
+                    .ToList(),
+                Reviews = reviews.Select(HomeReviewDto.From).ToList(),
+                SimilarHouses = similarHouses
             };
         }
 

@@ -95,7 +95,7 @@
                                 <small class="au-sub @(item.DistrictDisplayName is null ? "hs-missing" : "")">@(item.DistrictDisplayName ?? "Bölge bulunamadı")</small>
                             </td>
                             <td class="c-desc" data-label="Fiyat · Kapasite">
-                                <b>@PriceFormat.Tl(item.PricePerNight)</b><span style="color:var(--muted)"> / gece</span>
+                                <b>@PriceFormat.Euro(item.PricePerNight)</b><span style="color:var(--muted)"> / gece</span>
                                 <small class="au-sub">@item.GuestCapacity kişi · @item.BedroomCount oda · @item.SquareMeters m²</small>
                             </td>
                             <td class="c-status" data-label="Durum">

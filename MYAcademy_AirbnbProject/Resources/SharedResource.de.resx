@@ -24,6 +24,12 @@
   <data name="Nav_Stays" xml:space="preserve">
     <value>Unterkünfte</value>
   </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="Stays_MoreFilters" xml:space="preserve">
+    <value>Preis und Ausstattung</value>
+  </data>
   <data name="Nav_Menu" xml:space="preserve">
     <value>Menü</value>
   </data>
@@ -31,19 +37,19 @@
     <value>Zum Inhalt springen</value>
   </data>
   <data name="Hero_Eyebrow" xml:space="preserve">
-    <value>Unterkünfte in Edirne</value>
+    <value>Unterkünfte in Berlin</value>
   </data>
   <data name="Hero_Title" xml:space="preserve">
-    <value>Erleben Sie Edirne wie ein Einheimischer</value>
+    <value>Erleben Sie Berlin wie ein Einheimischer</value>
   </data>
   <data name="Hero_Lead" xml:space="preserve">
-    <value>Von historischen Herrenhäusern im Schatten der Selimiye bis zu Sommerhäusern an der Küste von Enez: Sagen Sie uns, was Sie suchen, und wir finden das passende Zuhause.</value>
+    <value>Von Altbauwohnungen mit hohen Decken in Prenzlauer Berg bis zu Häusern am Ufer des Wannsees: Sagen Sie uns, was Sie suchen, und wir finden das passende Zuhause.</value>
   </data>
   <data name="Assistant_Label" xml:space="preserve">
     <value>Was für eine Unterkunft suchen Sie?</value>
   </data>
   <data name="Assistant_Placeholder" xml:space="preserve">
-    <value>z. B. 4 Personen, am Meer in Enez, unter 3.000 ₺ pro Nacht</value>
+    <value>z. B. 4 Personen, mit Seeblick, unter 200 € pro Nacht</value>
   </data>
   <data name="Assistant_Submit" xml:space="preserve">
     <value>Assistent fragen</value>
@@ -51,14 +57,20 @@
   <data name="Assistant_Hint" xml:space="preserve">
     <value>Die KI wandelt Ihre Anfrage in Filter um; Sie können die Ergebnisse danach anpassen.</value>
   </data>
+  <data name="Assistant_Understood" xml:space="preserve">
+    <value>Der Assistent hat verstanden</value>
+  </data>
+  <data name="Assistant_Error" xml:space="preserve">
+    <value>Der Assistent konnte gerade nicht antworten. Wir zeigen alle Unterkünfte; Sie können die Filter nutzen.</value>
+  </data>
   <data name="Assistant_Examples" xml:space="preserve">
     <value>Beispiele</value>
   </data>
   <data name="Assistant_Example1" xml:space="preserve">
-    <value>Ein historisches Herrenhaus nahe der Selimiye</value>
+    <value>Eine historische Altbauwohnung in Mitte</value>
   </data>
   <data name="Assistant_Example2" xml:space="preserve">
-    <value>Ein Weinberghaus mit Kamin für zwei</value>
+    <value>Ein Haus mit Kamin und Garten für zwei</value>
   </data>
   <data name="Assistant_Example3" xml:space="preserve">
     <value>Familie mit 6 Personen, mit Garten, Haustiere erlaubt</value>
@@ -123,6 +135,27 @@
   <data name="House_Bedrooms" xml:space="preserve">
     <value>{0} Schlafzimmer</value>
   </data>
+  <data name="House_Beds" xml:space="preserve">
+    <value>{0} Betten</value>
+  </data>
+  <data name="House_Baths" xml:space="preserve">
+    <value>{0} Badezimmer</value>
+  </data>
+  <data name="Detail_Reviews" xml:space="preserve">
+    <value>Gästebewertungen</value>
+  </data>
+  <data name="Detail_ReviewCount" xml:space="preserve">
+    <value>Bewertungen: {0}</value>
+  </data>
+  <data name="Detail_Similar" xml:space="preserve">
+    <value>Ähnliche Unterkünfte</value>
+  </data>
+  <data name="Detail_NoReviews" xml:space="preserve">
+    <value>Für diese Unterkunft gibt es noch keine Bewertungen.</value>
+  </data>
+  <data name="Detail_About" xml:space="preserve">
+    <value>Über diese Unterkunft</value>
+  </data>
   <data name="House_PerNight" xml:space="preserve">
     <value>/ Nacht</value>
   </data>
@@ -136,7 +169,7 @@
     <value>{1} von {0} Punkten</value>
   </data>
   <data name="Footer_About" xml:space="preserve">
-    <value>Ausgewählte Unterkünfte in und um Edirne.</value>
+    <value>Ausgewählte Unterkünfte in ganz Berlin.</value>
   </data>
   <data name="Footer_Explore" xml:space="preserve">
     <value>Entdecken</value>
@@ -157,7 +190,7 @@
     <value>Alle Kategorien</value>
   </data>
   <data name="Stays_Price" xml:space="preserve">
-    <value>Preis pro Nacht (₺)</value>
+    <value>Preis pro Nacht (€)</value>
   </data>
   <data name="Stays_MinPrice" xml:space="preserve">
     <value>Min.</value>

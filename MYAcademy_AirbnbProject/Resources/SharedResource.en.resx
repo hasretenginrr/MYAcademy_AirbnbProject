@@ -24,6 +24,12 @@
   <data name="Nav_Stays" xml:space="preserve">
     <value>Stays</value>
   </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="Stays_MoreFilters" xml:space="preserve">
+    <value>Price and amenities</value>
+  </data>
   <data name="Nav_Menu" xml:space="preserve">
     <value>Menu</value>
   </data>
@@ -31,19 +37,19 @@
     <value>Skip to content</value>
   </data>
   <data name="Hero_Eyebrow" xml:space="preserve">
-    <value>Stays in Edirne</value>
+    <value>Stays in Berlin</value>
   </data>
   <data name="Hero_Title" xml:space="preserve">
-    <value>Experience Edirne like a local</value>
+    <value>Experience Berlin like a local</value>
   </data>
   <data name="Hero_Lead" xml:space="preserve">
-    <value>From historic mansions in the shadow of Selimiye to summer houses on the Enez coast: tell us what you need and we'll find the right home.</value>
+    <value>From high-ceilinged Altbau flats in Prenzlauer Berg to homes on the shores of Wannsee: tell us what you need and we'll find the right home.</value>
   </data>
   <data name="Assistant_Label" xml:space="preserve">
     <value>What kind of stay are you looking for?</value>
   </data>
   <data name="Assistant_Placeholder" xml:space="preserve">
-    <value>e.g. 4 guests, near the sea in Enez, under ₺3,000 a night</value>
+    <value>e.g. 4 guests, with a lake view, under €200 a night</value>
   </data>
   <data name="Assistant_Submit" xml:space="preserve">
     <value>Ask the assistant</value>
@@ -51,14 +57,20 @@
   <data name="Assistant_Hint" xml:space="preserve">
     <value>AI turns your request into filters; you can adjust the results afterwards.</value>
   </data>
+  <data name="Assistant_Understood" xml:space="preserve">
+    <value>The assistant understood</value>
+  </data>
+  <data name="Assistant_Error" xml:space="preserve">
+    <value>The assistant couldn't respond right now. We're showing all stays; you can search with the filters.</value>
+  </data>
   <data name="Assistant_Examples" xml:space="preserve">
     <value>Try</value>
   </data>
   <data name="Assistant_Example1" xml:space="preserve">
-    <value>A historic mansion near Selimiye</value>
+    <value>A historic Altbau apartment in Mitte</value>
   </data>
   <data name="Assistant_Example2" xml:space="preserve">
-    <value>A vineyard house with a fireplace for two</value>
+    <value>A house with a fireplace and garden for two</value>
   </data>
   <data name="Assistant_Example3" xml:space="preserve">
     <value>Family of 6, with a garden, pets allowed</value>
@@ -123,6 +135,27 @@
   <data name="House_Bedrooms" xml:space="preserve">
     <value>{0} bedrooms</value>
   </data>
+  <data name="House_Beds" xml:space="preserve">
+    <value>{0} beds</value>
+  </data>
+  <data name="House_Baths" xml:space="preserve">
+    <value>{0} bathrooms</value>
+  </data>
+  <data name="Detail_Reviews" xml:space="preserve">
+    <value>Guest reviews</value>
+  </data>
+  <data name="Detail_ReviewCount" xml:space="preserve">
+    <value>Reviews: {0}</value>
+  </data>
+  <data name="Detail_Similar" xml:space="preserve">
+    <value>Similar stays</value>
+  </data>
+  <data name="Detail_NoReviews" xml:space="preserve">
+    <value>No reviews for this stay yet.</value>
+  </data>
+  <data name="Detail_About" xml:space="preserve">
+    <value>About this stay</value>
+  </data>
   <data name="House_PerNight" xml:space="preserve">
     <value>/ night</value>
   </data>
@@ -136,7 +169,7 @@
     <value>Rated {1} out of {0}</value>
   </data>
   <data name="Footer_About" xml:space="preserve">
-    <value>Handpicked stays in and around Edirne.</value>
+    <value>Handpicked stays across Berlin.</value>
   </data>
   <data name="Footer_Explore" xml:space="preserve">
     <value>Explore</value>
@@ -157,7 +190,7 @@
     <value>All categories</value>
   </data>
   <data name="Stays_Price" xml:space="preserve">
-    <value>Price per night (₺)</value>
+    <value>Price per night (€)</value>
   </data>
   <data name="Stays_MinPrice" xml:space="preserve">
     <value>Min</value>

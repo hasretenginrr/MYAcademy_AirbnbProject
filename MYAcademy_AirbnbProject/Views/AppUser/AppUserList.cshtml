@@ -97,12 +97,12 @@
                             </td>
                             <td class="c-desc" data-label="Kayıt Tarihi">@item.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
                             <td class="c-desc" data-label="Rezervasyon · Harcama">
-                                <b>@PriceFormat.Tl(item.TotalSpend)</b>
+                                <b>@PriceFormat.Euro(item.TotalSpend)</b>
                                 <small class="au-sub">@item.ReservationCount rezervasyon · @item.CompletedStayCount konaklama</small>
                             </td>
                             <td class="c-desc" data-label="Son Konaklama">@(item.LastStayDate?.ToString("dd.MM.yyyy") ?? "—")</td>
                             <td class="c-status" data-label="Durum">
-                                <span class="badge @CustomerLabels.SegmentBadge(item.Segment)" title="VIP: en az @PriceFormat.Tl(CustomerSegmentRules.VipMinTotalSpend) harcama veya @CustomerSegmentRules.VipMinCompletedStays tamamlanmış konaklama">@CustomerLabels.Segment(item.Segment)</span>
+                                <span class="badge @CustomerLabels.SegmentBadge(item.Segment)" title="VIP: en az @PriceFormat.Euro(CustomerSegmentRules.VipMinTotalSpend) harcama veya @CustomerSegmentRules.VipMinCompletedStays tamamlanmış konaklama">@CustomerLabels.Segment(item.Segment)</span>
                                 @if (item.IsActive)
                                 {
                                     <span class="badge b-ok">Aktif</span>

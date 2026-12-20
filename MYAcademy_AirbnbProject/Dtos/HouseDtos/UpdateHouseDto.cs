@@ -38,7 +38,7 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
         [StringLength(200, ErrorMessage = "Adres en fazla {1} karakter olabilir.")]
         public string Address { get; set; }
 
-        // Tam sayı TL: <input type="number"> noktalı gönderir, tr/de kültüründe nokta binlik ayırıcıdır
+        // Tam sayı Euro: <input type="number"> noktalı gönderir, tr/de kültüründe nokta binlik ayırıcıdır
         [Range(typeof(decimal), "1", "1000000", ErrorMessage = "Gecelik fiyat {1} ile {2} arasında olmalıdır.")]
         public decimal PricePerNight { get; set; }
 

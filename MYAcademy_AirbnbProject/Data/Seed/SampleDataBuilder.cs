@@ -165,7 +165,7 @@ namespace MYAcademy_AirbnbProject.Data.Seed
                 var user = _random.NextDouble() < 0.3 ? loyalUsers[_random.Next(loyalUsers.Count)] : userPool[_random.Next(userPool.Count)];
 
                 var nightlyPrice = (_today - checkIn).Days > OldPriceAfterDays
-                    ? Math.Round(house.PricePerNight * OldPriceRatio / 50m) * 50m
+                    ? Math.Round(house.PricePerNight * OldPriceRatio)
                     : house.PricePerNight;
 
                 var createdDate = checkIn.AddDays(-_random.Next(5, 40)).AddHours(_random.Next(8, 22));
