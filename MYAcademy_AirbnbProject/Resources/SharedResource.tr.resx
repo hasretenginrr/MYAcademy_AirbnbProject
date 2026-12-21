@@ -243,4 +243,31 @@
   <data name="Notice_OneDate" xml:space="preserve">
     <value>Müsaitlik için giriş ve çıkış tarihini birlikte seç.</value>
   </data>
+  <data name="Quote_Calculate" xml:space="preserve">
+    <value>Fiyatı hesapla</value>
+  </data>
+  <data name="Quote_Available" xml:space="preserve">
+    <value>Bu tarihler müsait</value>
+  </data>
+  <data name="Quote_Unavailable" xml:space="preserve">
+    <value>Seçtiğin tarihlerde dolu, başka tarih dene.</value>
+  </data>
+  <data name="Quote_NightsTimesPrice" xml:space="preserve">
+    <value>{0} gece × {1}</value>
+  </data>
+  <data name="Quote_Total" xml:space="preserve">
+    <value>Toplam</value>
+  </data>
+  <data name="Quote_TooManyGuests" xml:space="preserve">
+    <value>Bu konaklama en fazla {0} misafir alır.</value>
+  </data>
+  <data name="Quote_Hint" xml:space="preserve">
+    <value>Tarih seç, toplam ücreti ve müsaitliği gör.</value>
+  </data>
+  <data name="Quote_MaxGuests" xml:space="preserve">
+    <value>En fazla misafir</value>
+  </data>
+  <data name="Quote_BookedDates" xml:space="preserve">
+    <value>Dolu tarihler</value>
+  </data>
 </root>

@@ -243,4 +243,31 @@
   <data name="Notice_OneDate" xml:space="preserve">
     <value>Choose both check-in and check-out to check availability.</value>
   </data>
+  <data name="Quote_Calculate" xml:space="preserve">
+    <value>Calculate price</value>
+  </data>
+  <data name="Quote_Available" xml:space="preserve">
+    <value>Available for these dates</value>
+  </data>
+  <data name="Quote_Unavailable" xml:space="preserve">
+    <value>Booked on these dates, try other dates.</value>
+  </data>
+  <data name="Quote_NightsTimesPrice" xml:space="preserve">
+    <value>{0} nights × {1}</value>
+  </data>
+  <data name="Quote_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Quote_TooManyGuests" xml:space="preserve">
+    <value>This stay hosts up to {0} guests.</value>
+  </data>
+  <data name="Quote_Hint" xml:space="preserve">
+    <value>Pick your dates to see the total price and availability.</value>
+  </data>
+  <data name="Quote_MaxGuests" xml:space="preserve">
+    <value>Max guests</value>
+  </data>
+  <data name="Quote_BookedDates" xml:space="preserve">
+    <value>Booked dates</value>
+  </data>
 </root>

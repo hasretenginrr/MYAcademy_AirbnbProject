@@ -537,6 +537,21 @@ select.field__control {
 .price-card__rows dt { color: var(--muted); }
 .price-card__rows dd { margin: 0; font-weight: 600; text-align: right; }
 
+/* Tarihe göre ücret formu */
+.quote-form { display: grid; gap: .8rem; margin-top: 1.25rem; }
+.quote-form__dates { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.quote-form__submit { width: 100%; justify-content: center; }
+.quote-hint { margin-top: 1rem; color: var(--muted); font-size: .92rem; }
+.quote-status { margin-top: 1.1rem; padding: .75rem 1rem; border-radius: var(--radius-sm); font-weight: 600; }
+.quote-status--ok { background: #E3F2EA; color: var(--brand); }
+.quote-status--busy { background: #FBEAEA; color: #8A1F1F; }
+.quote-breakdown { margin-top: .4rem; }
+.quote-breakdown__total dt, .quote-breakdown__total dd { color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.booked { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.booked__title { font-size: .88rem; font-weight: 600; }
+.booked__list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.booked__list li { padding: .25rem .6rem; border-radius: 999px; background: var(--tint); color: var(--ink-soft); font-size: .85rem; }
+
 @media (max-width: 900px) {
     .stay-layout { grid-template-columns: minmax(0, 1fr); }
     .price-card { position: static; order: -1; }

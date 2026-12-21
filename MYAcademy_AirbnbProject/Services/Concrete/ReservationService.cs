@@ -312,6 +312,32 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             return null;
         }
 
+        public async Task<bool> IsAvailableAsync(string houseId, DateTime checkIn, DateTime checkOut)
+        {
+            if (!ObjectId.TryParse(houseId, out _))
+                return false;
+
+            return !await HasOverlapAsync(houseId, AsDate(checkIn), AsDate(checkOut), excludeReservationId: null);
+        }
+
+        public async Task<List<(DateTime CheckIn, DateTime CheckOut)>> GetUpcomingBookedRangesAsync(string houseId, int limit)
+        {
+            if (!ObjectId.TryParse(houseId, out _))
+                return new();
+
+            var today = Today();
+            var ranges = await _reservationCollection
+                .Find(x => x.HouseId == houseId
+                           && x.Status != ReservationStatus.Cancelled
+                           && x.CheckOutDate > today)
+                .SortBy(x => x.CheckInDate)
+                .Limit(limit)
+                .Project(x => new { x.CheckInDate, x.CheckOutDate })
+                .ToListAsync();
+
+            return ranges.Select(x => (x.CheckInDate, x.CheckOutDate)).ToList();
+        }
+
         private async Task<bool> HasOverlapAsync(string houseId, DateTime checkIn, DateTime checkOut, string? excludeReservationId)
         {
             return await _reservationCollection.Find(x =>

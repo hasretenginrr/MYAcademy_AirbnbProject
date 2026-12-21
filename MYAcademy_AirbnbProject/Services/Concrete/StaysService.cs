@@ -13,12 +13,18 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IHouseService _houseService;
         private readonly IAiService _aiService;
         private readonly IReviewService _reviewService;
+        private readonly IReservationService _reservationService;
 
-        public StaysService(IHouseService houseService, IAiService aiService, IReviewService reviewService)
+        // Detay sayfasında gösterilecek en fazla dolu aralık sayısı
+        private const int BookedRangeLimit = 6;
+
+        public StaysService(IHouseService houseService, IAiService aiService, IReviewService reviewService,
+            IReservationService reservationService)
         {
             _houseService = houseService;
             _aiService = aiService;
             _reviewService = reviewService;
+            _reservationService = reservationService;
         }
 
         public async Task<StaysPageDto> GetStaysPageAsync(HouseSearchFilterDto filter, string? q = null)
@@ -59,7 +65,8 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             };
         }
 
-        public async Task<StayDetailDto?> GetStayDetailAsync(string id)
+        public async Task<StayDetailDto?> GetStayDetailAsync(string id, DateTime? checkIn = null, DateTime? checkOut = null,
+            int? guestCount = null)
         {
             var house = await _houseService.GetPublishedHouseAsync(id);
 
@@ -86,8 +93,54 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                     .Where(x => x.IsActive && house.AmenityIds.Contains(x.Id))
                     .ToList(),
                 Reviews = reviews.Select(HomeReviewDto.From).ToList(),
-                SimilarHouses = similarHouses
+                SimilarHouses = similarHouses,
+                Quote = await BuildQuoteAsync(house, checkIn, checkOut, guestCount)
             };
+        }
+
+        // Ücret kuralı rezervasyonla aynı: gece sayısı × güncel gecelik fiyat; müsaitlikte iptaller sayılmaz
+        private async Task<StayQuoteDto> BuildQuoteAsync(ResultHouseDto house, DateTime? checkIn, DateTime? checkOut,
+            int? guestCount)
+        {
+            var quote = new StayQuoteDto
+            {
+                CheckIn = checkIn?.Date,
+                CheckOut = checkOut?.Date,
+                GuestCount = guestCount is > 0 ? Math.Min(guestCount.Value, StaysPageDto.MaxGuests) : null,
+                NightlyPrice = house.PricePerNight,
+                BookedRanges = await _reservationService.GetUpcomingBookedRangesAsync(house.HouseId, BookedRangeLimit)
+            };
+
+            if (!checkIn.HasValue && !checkOut.HasValue)
+                return quote;
+
+            var notices = new List<StaysNotice>();
+            var (start, end) = NormalizeDates(checkIn, checkOut, notices);
+
+            if (notices.Count > 0)
+            {
+                quote.Status = notices[0] switch
+                {
+                    StaysNotice.OneDate => StayQuoteStatus.OneDate,
+                    StaysNotice.PastDate => StayQuoteStatus.PastDate,
+                    _ => StayQuoteStatus.InvalidDates
+                };
+                return quote;
+            }
+
+            quote.Nights = (end!.Value - start!.Value).Days;
+
+            if (quote.GuestCount > house.GuestCapacity)
+            {
+                quote.Status = StayQuoteStatus.TooManyGuests;
+                return quote;
+            }
+
+            quote.Status = await _reservationService.IsAvailableAsync(house.HouseId, start.Value, end.Value)
+                ? StayQuoteStatus.Available
+                : StayQuoteStatus.Unavailable;
+
+            return quote;
         }
 
         private static HouseSearchFilterDto Normalize(HouseSearchFilterDto filter,

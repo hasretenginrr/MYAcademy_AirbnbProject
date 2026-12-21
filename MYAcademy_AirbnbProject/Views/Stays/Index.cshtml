@@ -1,4 +1,4 @@
-@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StaysPageDto
+﻿@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StaysPageDto
 @using System.Globalization
 @using MYAcademy_AirbnbProject.Dtos.StaysDtos
 @using MYAcademy_AirbnbProject.Enums
@@ -224,7 +224,7 @@
             <div class="card-grid card-grid--results">
                 @foreach (var house in Model.Houses)
                 {
-                    <partial name="_StayCard" model="new StayCardDto(house, Model.Nights)" />
+                    <partial name="_StayCard" model="new StayCardDto(house, Model.Nights, filter.CheckIn, filter.CheckOut, filter.GuestCount)" />
                 }
             </div>
         }

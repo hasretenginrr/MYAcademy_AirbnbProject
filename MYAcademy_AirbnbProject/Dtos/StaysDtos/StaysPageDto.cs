@@ -79,7 +79,9 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
         }
     }
 
-    public record StayCardDto(ResultHouseDto House, int Nights = 0)
+    // Tarih/misafir verilirse detay linkine taşınır: detay sayfası ücreti doğrudan hesaplar
+    public record StayCardDto(ResultHouseDto House, int Nights = 0, DateTime? CheckIn = null, DateTime? CheckOut = null,
+        int? GuestCount = null)
     {
         public decimal TotalPrice => House.PricePerNight * Nights;
     }

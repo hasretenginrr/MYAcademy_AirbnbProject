@@ -26,9 +26,9 @@ namespace MYAcademy_AirbnbProject.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Detail(string id)
+        public async Task<IActionResult> Detail(string id, DateTime? checkIn, DateTime? checkOut, int? guestCount)
         {
-            var model = await _staysService.GetStayDetailAsync(id);
+            var model = await _staysService.GetStayDetailAsync(id, checkIn, checkOut, guestCount);
             return model is null ? NotFound() : View(model);
         }
     }

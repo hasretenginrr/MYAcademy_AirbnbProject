@@ -1,10 +1,12 @@
-@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StayCardDto
+﻿@model MYAcademy_AirbnbProject.Dtos.StaysDtos.StayCardDto
 @{
     var house = Model.House;
 }
 @* Ortak konaklama kartı: ana sayfa ve liste sayfası *@
 <article class="stay-card">
-    <a class="stay-card__link" asp-controller="Stays" asp-action="Detail" asp-route-id="@house.HouseId">
+    <a class="stay-card__link" asp-controller="Stays" asp-action="Detail" asp-route-id="@house.HouseId"
+       asp-route-checkIn="@Model.CheckIn?.ToString("yyyy-MM-dd")" asp-route-checkOut="@Model.CheckOut?.ToString("yyyy-MM-dd")"
+       asp-route-guestCount="@Model.GuestCount" asp-fragment="@(Model.CheckIn.HasValue ? "price" : null)">
         <div class="stay-card__media">
             @if (!string.IsNullOrWhiteSpace(house.ImageUrl))
             {

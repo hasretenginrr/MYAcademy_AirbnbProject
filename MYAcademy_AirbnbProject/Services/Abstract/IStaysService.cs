@@ -9,7 +9,8 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
         // SearchAsync ile arar ve form seçeneklerini ekler. Hatalı girdi hata değil uyarı üretir.
         Task<StaysPageDto> GetStaysPageAsync(HouseSearchFilterDto filter, string? q = null);
 
-        
-        Task<StayDetailDto?> GetStayDetailAsync(string id);
+        // Ziyaretçi detay sayfası; tarih (ve misafir) verilirse ücret + müsaitlik hesaplanır.
+        // Ev yoksa veya yayında değilse null.
+        Task<StayDetailDto?> GetStayDetailAsync(string id, DateTime? checkIn = null, DateTime? checkOut = null, int? guestCount = null);
     }
 }

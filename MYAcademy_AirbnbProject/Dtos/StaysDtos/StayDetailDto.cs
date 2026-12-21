@@ -13,6 +13,9 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
 
         public List<ResultHouseDto> SimilarHouses { get; set; } = new();
 
+        // Tarih seçilince ücret ve müsaitlik (seçilmediyse Status = NotRequested)
+        public StayQuoteDto Quote { get; set; } = new();
+
         // Onaylı yorumların ortalaması; yorum yoksa null ("0 puan" gibi görünmesin)
         public double? AverageRating =>
             Reviews.Count > 0 ? Math.Round(Reviews.Average(x => x.Rating), 1) : null;

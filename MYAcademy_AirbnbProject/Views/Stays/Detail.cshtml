@@ -6,6 +6,11 @@
 
     // Galeri düzeni görsel sayısına göre değişir (site.css: data-count)
     var galleryCount = house.Images.Count > 4 ? "many" : house.Images.Count.ToString();
+
+    var quote = Model.Quote;
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+    string DateValue(DateTime? value) => value?.ToString("yyyy-MM-dd") ?? "";
+    string ShortDate(DateTime value) => value.ToString("d MMM", System.Globalization.CultureInfo.CurrentCulture);
 }
 
 <div class="site-container">
@@ -85,9 +90,54 @@
             </section>
         </div>
 
-        @* Tarihe göre ücret hesabı (Adım 5) bu karta eklenecek *@
-        <aside class="price-card">
+        @* Tarihe göre ücret ve müsaitlik: GET formu, hesap sunucuda (StaysService.BuildQuoteAsync) *@
+        <aside class="price-card" id="price">
             <p class="price-card__amount"><strong>@PriceFormat.Euro(house.PricePerNight)</strong> @Localizer["House_PerNight"]</p>
+
+            <form class="quote-form" asp-controller="Stays" asp-action="Detail" asp-route-id="@house.HouseId" asp-fragment="price" method="get">
+                <div class="quote-form__dates">
+                    <label class="field">
+                        <span class="field__label">@Localizer["Search_CheckIn"]</span>
+                        <input type="date" name="checkIn" min="@today" value="@DateValue(quote.CheckIn)" class="field__control" data-checkin required />
+                    </label>
+                    <label class="field">
+                        <span class="field__label">@Localizer["Search_CheckOut"]</span>
+                        <input type="date" name="checkOut" min="@today" value="@DateValue(quote.CheckOut)" class="field__control" data-checkout required />
+                    </label>
+                </div>
+                <label class="field">
+                    <span class="field__label">@Localizer["Search_Guests"]</span>
+                    <input type="number" name="guestCount" min="1" max="@house.GuestCapacity" value="@quote.GuestCount" class="field__control" />
+                </label>
+                <button type="submit" class="btn btn--primary quote-form__submit">@Localizer["Quote_Calculate"]</button>
+            </form>
+
+            @switch (quote.Status)
+            {
+                case StayQuoteStatus.Available:
+                case StayQuoteStatus.Unavailable:
+                    var available = quote.Status == StayQuoteStatus.Available;
+                    <p class="quote-status @(available ? "quote-status--ok" : "quote-status--busy")" role="status">
+                        @Localizer[available ? "Quote_Available" : "Quote_Unavailable"]
+                    </p>
+                    <dl class="price-card__rows quote-breakdown">
+                        <div><dt>@Localizer.GetString("Quote_NightsTimesPrice", quote.Nights, PriceFormat.Euro(quote.NightlyPrice)).Value</dt><dd>@PriceFormat.Euro(quote.TotalPrice)</dd></div>
+                        <div class="quote-breakdown__total"><dt>@Localizer["Quote_Total"]</dt><dd>@PriceFormat.Euro(quote.TotalPrice)</dd></div>
+                    </dl>
+                    break;
+                case StayQuoteStatus.TooManyGuests:
+                    <p class="quote-status quote-status--busy" role="status">@Localizer.GetString("Quote_TooManyGuests", house.GuestCapacity).Value</p>
+                    break;
+                case StayQuoteStatus.OneDate:
+                case StayQuoteStatus.PastDate:
+                case StayQuoteStatus.InvalidDates:
+                    <p class="quote-status quote-status--busy" role="status">@Localizer[$"Notice_{quote.Status}"]</p>
+                    break;
+                default:
+                    <p class="quote-hint">@Localizer["Quote_Hint"]</p>
+                    break;
+            }
+
             <dl class="price-card__rows">
                 @if (!string.IsNullOrEmpty(house.DistrictDisplayName))
                 {
@@ -97,8 +147,21 @@
                 {
                     <div><dt>@Localizer["Stays_Category"]</dt><dd>@house.CategoryDisplayName</dd></div>
                 }
-                <div><dt>@Localizer["Search_Guests"]</dt><dd>@house.GuestCapacity</dd></div>
+                <div><dt>@Localizer["Quote_MaxGuests"]</dt><dd>@house.GuestCapacity</dd></div>
             </dl>
+
+            @if (quote.BookedRanges.Count > 0)
+            {
+                <div class="booked">
+                    <p class="booked__title">@Localizer["Quote_BookedDates"]</p>
+                    <ul class="booked__list">
+                        @foreach (var range in quote.BookedRanges)
+                        {
+                            <li>@ShortDate(range.CheckIn) → @ShortDate(range.CheckOut)</li>
+                        }
+                    </ul>
+                </div>
+            }
         </aside>
     </div>
 
@@ -112,7 +175,7 @@
             <div class="card-grid">
                 @foreach (var similar in Model.SimilarHouses)
                 {
-                    <partial name="_StayCard" model="new StayCardDto(similar)" />
+                    <partial name="_StayCard" model="new StayCardDto(similar, quote.Status == StayQuoteStatus.Available ? quote.Nights : 0, quote.CheckIn, quote.CheckOut, quote.GuestCount)" />
                 }
             </div>
         </section>

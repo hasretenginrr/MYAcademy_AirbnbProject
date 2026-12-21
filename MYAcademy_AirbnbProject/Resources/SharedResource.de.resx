@@ -243,4 +243,31 @@
   <data name="Notice_OneDate" xml:space="preserve">
     <value>Wählen Sie An- und Abreise, um die Verfügbarkeit zu prüfen.</value>
   </data>
+  <data name="Quote_Calculate" xml:space="preserve">
+    <value>Preis berechnen</value>
+  </data>
+  <data name="Quote_Available" xml:space="preserve">
+    <value>An diesen Tagen verfügbar</value>
+  </data>
+  <data name="Quote_Unavailable" xml:space="preserve">
+    <value>An diesen Tagen belegt, versuche andere Daten.</value>
+  </data>
+  <data name="Quote_NightsTimesPrice" xml:space="preserve">
+    <value>{0} Nächte × {1}</value>
+  </data>
+  <data name="Quote_Total" xml:space="preserve">
+    <value>Gesamt</value>
+  </data>
+  <data name="Quote_TooManyGuests" xml:space="preserve">
+    <value>Diese Unterkunft bietet Platz für höchstens {0} Gäste.</value>
+  </data>
+  <data name="Quote_Hint" xml:space="preserve">
+    <value>Wähle Daten, um Gesamtpreis und Verfügbarkeit zu sehen.</value>
+  </data>
+  <data name="Quote_MaxGuests" xml:space="preserve">
+    <value>Max. Gäste</value>
+  </data>
+  <data name="Quote_BookedDates" xml:space="preserve">
+    <value>Belegte Tage</value>
+  </data>
 </root>

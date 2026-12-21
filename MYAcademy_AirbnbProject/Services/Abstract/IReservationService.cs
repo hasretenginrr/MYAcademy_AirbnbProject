@@ -22,5 +22,11 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
         Task<string?> ChangeStatusAsync(string id, ReservationStatus newStatus);
 
         Task<string?> ChangePaymentStatusAsync(string id, PaymentStatus newPaymentStatus);
+
+        // Ziyaretçi detay sayfası: tarih aralığında iptal edilmemiş rezervasyon yoksa true (çakışma koşulu ortak)
+        Task<bool> IsAvailableAsync(string houseId, DateTime checkIn, DateTime checkOut);
+
+        // Ziyaretçi detay sayfası: bugünden sonraki dolu aralıklar (iptaller hariç), en yakın üstte
+        Task<List<(DateTime CheckIn, DateTime CheckOut)>> GetUpcomingBookedRangesAsync(string houseId, int limit);
     }
 }
