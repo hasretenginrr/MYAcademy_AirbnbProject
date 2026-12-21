@@ -48,6 +48,7 @@ builder.Services.AddScoped<IAiService, AiService>();
 
 builder.Services.AddScoped<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DatabaseSeeder>();
+builder.Services.AddScoped<MongoIndexInitializer>();
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
@@ -82,6 +83,7 @@ builder.Services
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
+    await scope.ServiceProvider.GetRequiredService<MongoIndexInitializer>().EnsureIndexesAsync();
     await scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().SeedAsync();
 }
 
