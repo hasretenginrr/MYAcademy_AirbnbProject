@@ -44,6 +44,7 @@
                 </div>
             </div>
 
+            <partial name="_AiTranslate" model="@("CategoryName,Description")" />
             <div class="cc-field">
                 <label asp-for="CategoryNameEn">@Localizer["Kategori adı (İngilizce)"]</label>
                 <input asp-for="CategoryNameEn" class="input" placeholder="@Localizer["Ex. Seaside"]" maxlength="50" autocomplete="off" />

@@ -36,6 +36,7 @@
                 <span asp-validation-for="AmenityName" class="cc-err"></span>
             </div>
 
+            <partial name="_AiTranslate" model="@("AmenityName")" />
             <div class="cc-field">
                 <label asp-for="AmenityNameEn">@Localizer["Olanak Adı (İngilizce)"]</label>
                 <input asp-for="AmenityNameEn" class="cc-input" placeholder="@Localizer["Ex. Free Wi-Fi"]" maxlength="60" autocomplete="off" />

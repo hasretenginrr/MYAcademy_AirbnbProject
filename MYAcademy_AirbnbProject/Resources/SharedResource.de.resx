@@ -2010,4 +2010,31 @@
   <data name="Kamp" xml:space="preserve">
     <value>Camping</value>
   </data>
+  <data name="Türkçeden çevir (AI)" xml:space="preserve">
+    <value>Aus dem Türkischen übersetzen (KI)</value>
+  </data>
+  <data name="İngilizce ve Almanca alanlara taslak çeviri yazar; kaydetmeden önce kontrol edin." xml:space="preserve">
+    <value>Schreibt Übersetzungsentwürfe in die englischen und deutschen Felder; vor dem Speichern prüfen.</value>
+  </data>
+  <data name="Önce Türkçe alanları doldurun." xml:space="preserve">
+    <value>Fülle zuerst die türkischen Felder aus.</value>
+  </data>
+  <data name="Mevcut İngilizce ve Almanca metinlerin üzerine yazılacak. Devam edilsin mi?" xml:space="preserve">
+    <value>Vorhandene englische und deutsche Texte werden überschrieben. Fortfahren?</value>
+  </data>
+  <data name="Çevriliyor…" xml:space="preserve">
+    <value>Wird übersetzt…</value>
+  </data>
+  <data name="Çeviri yapılamadı." xml:space="preserve">
+    <value>Übersetzung fehlgeschlagen.</value>
+  </data>
+  <data name="Çeviriler yazıldı. Kontrol edip kaydedin." xml:space="preserve">
+    <value>Übersetzungen eingefügt. Prüfen und speichern.</value>
+  </data>
+  <data name="Çeviri isteği gönderilemedi. Sayfayı yenileyip tekrar deneyin." xml:space="preserve">
+    <value>Die Übersetzungsanfrage konnte nicht gesendet werden. Lade die Seite neu und versuche es erneut.</value>
+  </data>
+  <data name="Çevrilecek Türkçe metin bulunamadı veya çok uzun." xml:space="preserve">
+    <value>Kein türkischer Text zum Übersetzen oder er ist zu lang.</value>
+  </data>
 </root>

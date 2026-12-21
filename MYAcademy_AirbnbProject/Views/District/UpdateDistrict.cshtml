@@ -38,6 +38,7 @@
                 <span asp-validation-for="DistrictName" class="cc-err"></span>
             </div>
 
+            <partial name="_AiTranslate" model="@("DistrictName,Description")" />
             <div class="cc-field">
                 <label asp-for="DistrictNameEn">@Localizer["Bölge Adı (İngilizce)"]</label>
                 <input asp-for="DistrictNameEn" class="cc-input" placeholder="@Localizer["Ex. Mitte"]" maxlength="60" autocomplete="off" />

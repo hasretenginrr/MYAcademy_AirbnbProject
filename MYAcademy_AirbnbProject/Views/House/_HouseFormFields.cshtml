@@ -37,6 +37,7 @@
             <small>@Localizer["Opsiyonel. Boş kalan dilde Türkçe metin gösterilir."]</small>
         </summary>
 
+        <partial name="_AiTranslate" model="@("Title,Description")" />
         <div class="cc-field">
             <label asp-for="TitleEn">@Localizer["Başlık (İngilizce)"]</label>
             <input asp-for="TitleEn" class="cc-input" placeholder="@Localizer["Ex. Altbau flat with Spree view"]" maxlength="100" autocomplete="off" />
