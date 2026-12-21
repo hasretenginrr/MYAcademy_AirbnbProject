@@ -50,8 +50,8 @@ Para birimi Euro (€), arayüz dilleri **Türkçe (varsayılan), İngilizce ve 
 
 **Ziyaretçi tarafı**
 - 🔎 **AI konaklama asistanı:** "4 kişiyiz, göl manzaralı olsun, gecesi 200 €'yu geçmesin" gibi bir isteği filtrelere çevirir ve MongoDB'deki evlerden sonuç getirir.
-- 🗂️ **Filtreli liste:** bölge, kategori, giriş/çıkış tarihi (dolu evler dışlanır), misafir sayısı, fiyat aralığı ve olanaklar; fiyata ve tarihe göre sıralama. Filtreler URL'de tutulur, link paylaşılabilir.
-- 🏡 **Detay sayfası:** görsel galerisi, açıklama, oda/yatak/banyo bilgileri, olanaklar, onaylı yorumlar, ortalama puan ve aynı kategoriden benzer konaklamalar.
+- 🗂️ **Filtreli liste:** bölge, kategori, giriş/çıkış tarihi (dolu evler dışlanır), misafir sayısı, fiyat aralığı, puan ve olanaklar; fiyata, puana ve yeniliğe göre sıralama. Filtreler URL'de tutulur, link paylaşılabilir.
+- 🏡 **Detay sayfası:** görsel galerisi, açıklama, oda/yatak/banyo bilgileri, olanaklar, onaylı yorumlar, ortalama puan, aynı kategoriden benzer konaklamalar ve **tarih seçince toplam ücret + müsaitlik** (yaklaşan dolu tarihler de listelenir).
 - 🏙️ **Ana sayfa:** öne çıkan konaklamalar, bölgeler, kategoriler ve misafir yorumları.
 - 📱 Mobil uyumlu tasarım (390 / 820 / 1366 px'te denendi).
 
@@ -62,6 +62,7 @@ Para birimi Euro (€), arayüz dilleri **Türkçe (varsayılan), İngilizce ve 
 - 👥 **Müşteriler:** rezervasyon sayısı, toplam harcama, son konaklama ve dinamik **VIP / Düzenli / Yeni** segmenti.
 - ⭐ **Değerlendirmeler:** onayla/gizle, puan dağılımı, olumlu oran, son 30 gün, en beğenilen konaklamalar.
 - 🤖 **AI yorum analizi:** genel duygu, öne çıkan olumlu yönler, tekrarlayan şikâyetler ve iyileştirme önerisi.
+- 🌐 **AI çeviri:** konaklama, bölge, kategori ve olanak formlarında "Türkçeden çevir" butonu İngilizce ve Almanca alanlara taslak çeviri yazar.
 
 ---
 
@@ -144,8 +145,8 @@ MYAcademy_AirbnbProject/
 ├── Dtos/            # Create / Update / Result DTO'ları (validation burada)
 ├── Enums/           # ReservationStatus, PaymentStatus, ReviewStatus + geçiş kuralları
 ├── Mapping/         # AutoMapper profili
-├── Data/            # MongoDbContext (singleton) ve DatabaseSeeder + Seed/
-├── Localization/    # LocalizedText (dile göre alan seçimi), fiyat ve etiket biçimleri
+├── Data/            # MongoDbContext (singleton), MongoIndexInitializer, DatabaseSeeder + Seed/
+├── Localization/    # LocalizedText (dile göre alan seçimi), AppText (servis mesajları), etiket biçimleri
 ├── Resources/       # SharedResource.tr/en/de.resx
 └── Views/           # Ziyaretçi ve admin Razor görünümleri
 ```
@@ -222,8 +223,20 @@ erDiagram
 4. Rezervasyon → konaklama ve müşteri adı
 5. En beğenilen konaklamalar → konaklama ve bölge adı
 
-**Aggregation kullanımı:** puan dağılımı, en beğenilen 5 ev, müşteri istatistikleri (tek `$group` + `$cond`),
-bölge bazlı konaklama sayısı / ortalama fiyat / gelir ve dashboard göstergeleri MongoDB pipeline'ı ile hesaplanır.
+**Aggregation kullanımı:** puan dağılımı, en beğenilen 5 ev, ev başına ortalama puan (liste filtresi ve sıralaması),
+müşteri istatistikleri (tek `$group` + `$cond`), bölge bazlı konaklama sayısı / ortalama fiyat / gelir ve dashboard
+göstergeleri MongoDB pipeline'ı ile hesaplanır.
+
+**Index'ler:** uygulama açılışında `MongoIndexInitializer` sık kullanılan sorgular için index oluşturur:
+
+| Koleksiyon | Index | Kullanıldığı yer |
+|---|---|---|
+| `Houses` | `IsPublished + IsFeatured + CreatedDate` | Ziyaretçi listesi ve vitrin |
+| `Houses` | `CategoryId`, `DistrictId`, `PricePerNight` | Filtreler ve benzer konaklamalar |
+| `Reservations` | `HouseId + CheckInDate + CheckOutDate` | Çakışma ve müsaitlik kontrolü |
+| `Reservations` | `CheckInDate`, `AppUserId` | Takvim, dashboard, müşteri istatistikleri |
+| `Reviews` | `HouseId + Status`, `Status + CreatedDate` | Ev puanları, moderasyon, son 30 gün |
+| `Admins` | `UserName` (unique) | Giriş |
 
 **Örnek veri:** Uygulama ilk açılışta `Houses` koleksiyonu boşsa birbirine bağlı 193 kaydı otomatik ekler.
 Rezervasyonlar bugünün tarihine göre (−150 / +60 gün) üretilir, çakışmasızdır ve kapasiteye uyar;
@@ -250,11 +263,11 @@ eski rezervasyonlar geçmişteki fiyatı taşır.
 ## Yapay zekâ entegrasyonu
 
 AI, ayrı bir servis katmanında (`IGeminiClient` → `GeminiClient`, `IAiService` → `AiService`) yönetilir.
-İki senaryo gerçek Gemini API'si ile çalışır:
+Üç senaryo gerçek Gemini API'si ile çalışır:
 
 ### 1. Konaklama asistanı (ziyaretçi)
 1. Ziyaretçi isteğini doğal dilde yazar.
-2. Gemini isteği **JSON şemasına uygun** bir filtreye çevirir (bölge, kategori, misafir, bütçe, tarih, olanaklar).
+2. Gemini isteği **JSON şemasına uygun** bir filtreye çevirir (bölge, kategori, misafir, bütçe, tarih, olanaklar, puan, sıralama).
 3. Bu filtre normal arama ile aynı `HouseSearchFilterDto`'yu doldurur ve sonuçlar **MongoDB'deki gerçek kayıtlardan** gelir.
 4. Sonuç açıklaması arayüzün seçili dilinde gösterilir; ziyaretçi filtreleri sonradan düzenleyebilir.
 
@@ -263,6 +276,12 @@ AI, ayrı bir servis katmanında (`IGeminiClient` → `GeminiClient`, `IAiServic
 - Metindeki e-posta ve telefon numaraları gönderimden önce maskelenir (`PersonalDataMasker`).
 - Sayısal değerler (adet, ortalama) kodda hesaplanır; AI yalnızca duygu, özet, olumlu yönler, şikâyetler ve öneri üretir.
 - Prompt injection'a karşı yorum metinleri "veri" olarak işaretlenir.
+
+### 3. İçerik çevirisi (admin, bonus)
+- Konaklama, bölge, kategori ve olanak formlarında **"Türkçeden çevir (AI)"** butonu Türkçe ad/başlık/açıklamayı İngilizce ve Almancaya çevirir.
+- Özel isimler (Berlin, bölge ve sokak adları, "Altbau") çevrilmez.
+- Çeviri yalnızca formu doldurur; admin kontrol edip kaydeder. Böylece her ziyarette değil, **bir kez** çevrilir ve veritabanında saklanır.
+- AI hata verirse kayıt yine yapılabilir; İngilizce/Almanca alanlar boş kalırsa sitede Türkçe metin gösterilir.
 
 ### Güvenilirlik
 - API anahtarı **User Secrets**'ta tutulur (`Gemini:ApiKey`), kodda ya da repoda yer almaz.
@@ -275,7 +294,11 @@ AI, ayrı bir servis katmanında (`IGeminiClient` → `GeminiClient`, `IAiServic
 
 - **3 dil:** Türkçe (varsayılan), İngilizce, Almanca. Hem ziyaretçi arayüzünde hem admin panelinde üst menüden değiştirilir.
 - Seçim **culture cookie** ile saklanır, sayfa geçişlerinde korunur.
-- Arayüz metinleri `Resources/SharedResource.{tr,en,de}.resx` dosyalarındadır (`IViewLocalizer` / `IStringLocalizer`).
+- Arayüz metinleri `Resources/SharedResource.{tr,en,de}.resx` dosyalarındadır (`IHtmlLocalizer` / `IStringLocalizer`).
+  Ziyaretçi sayfalarında anahtar adları (`Nav_Stays` gibi), yönetim panelinde Türkçe metnin kendisi anahtar olarak kullanılır.
+- **Kapsam:** menüler, butonlar, formlar, filtreler, tablo başlıkları, durum etiketleri, onay pencereleri,
+  doğrulama mesajları (DataAnnotations ve model binding), servis hata mesajları, AI mesajları ve JavaScript metinleri (grafikler, önizlemeler).
+- Tarih ve sayı biçimleri de seçili dile göre değişir.
 - **Veritabanı içeriği** de çevrilebilir: ad ve açıklama alanlarının `...En` ve `...De` karşılıkları vardır.
   Seçili dile göre alan seçimi tek bir yerde (`LocalizedText.Pick`) yapılır; çeviri boşsa Türkçeye düşer.
 - Admin yalnızca Türkçe alanları doldurmak zorundadır, diğer diller isteğe bağlıdır.
@@ -330,12 +353,10 @@ Case kapsamına göre durum:
 | Admin paneli, dashboard (9 gösterge + 2 grafik), CRUD ekranları, istatistikler | ✅ |
 | Rezervasyon iş kuralları ve haftalık takvim | ✅ |
 | AI: konaklama asistanı + yorum analizi | ✅ |
-| Ziyaretçi arayüzü: ana sayfa, filtreli liste, detay, benzer konaklamalar | ✅ |
-| Çoklu dil: ziyaretçi arayüzü ve veritabanı içerikleri | ✅ |
-| Detayda tarih seçince ücret ve müsaitlik hesabı | 🚧 Devam ediyor |
-| Puan filtresi ve puana göre sıralama | 🚧 Planlandı |
-| Admin panelindeki tüm metinlerin çevirisi | 🚧 Devam ediyor |
-| Bonus: AI ile içerik çevirisi, MongoDB index | 🗓️ Planlandı |
+| Ziyaretçi arayüzü: ana sayfa, filtreli/sıralı liste (puan dahil), detay, benzer konaklamalar, tarihe göre ücret ve müsaitlik | ✅ |
+| Çoklu dil: ziyaretçi arayüzü, yönetim paneli, doğrulama mesajları ve veritabanı içerikleri | ✅ |
+| Bonus: AI ile içerik çevirisi | ✅ |
+| Bonus: MongoDB index + aggregation | ✅ |
 
 ---
 
