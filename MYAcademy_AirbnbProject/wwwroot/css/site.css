@@ -404,6 +404,10 @@ select.field__control {
 .stay-card__body { padding-top: 1rem; }
 .stay-card__title { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.015em; }
 .stay-card__link:hover .stay-card__title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.stay-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.stay-card__rating { flex: none; font-weight: 600; white-space: nowrap; }
+.stay-card__rating > span:first-child { color: var(--star); }
+.stay-card__reviews { color: var(--muted); font-weight: 400; }
 .stay-card__meta, .stay-card__facts { margin-top: .3rem; color: var(--muted); font-size: 1rem; }
 .stay-card__price { margin-top: .6rem; }
 .stay-card__price strong { font: 700 1.25rem/1 var(--font-head); }

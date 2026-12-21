@@ -5,6 +5,7 @@
         Recommended,
         PriceAsc,
         PriceDesc,
-        Newest
+        Newest,
+        RatingDesc
     }
 }

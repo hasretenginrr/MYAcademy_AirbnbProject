@@ -10,6 +10,7 @@
         public List<string>? AmenityIds { get; set; }
         public string? CheckIn { get; set; }
         public string? CheckOut { get; set; }
+        public double? MinRating { get; set; }
         public string? Sort { get; set; }
         public string? Explanation { get; set; }
     }

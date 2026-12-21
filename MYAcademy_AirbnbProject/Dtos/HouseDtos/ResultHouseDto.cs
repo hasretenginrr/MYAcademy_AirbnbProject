@@ -54,6 +54,11 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
         public string? DistrictDisplayName { get; set; }
 
+        // Onaylı yorumların ortalaması (serviste aggregation ile); yorum yoksa null
+        public double? AverageRating { get; set; }
+
+        public int ReviewCount { get; set; }
+
         // Seçili dile göre gösterilecek değer (fallback: Türkçe). Karar LocalizedText.Pick içinde.
         public string DisplayTitle => LocalizedText.Pick(Title, TitleEn, TitleDe);
         public string DisplayDescription => LocalizedText.Pick(Description, DescriptionEn, DescriptionDe);

@@ -18,7 +18,10 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
        public DateTime? CheckIn { get; set; }
       public DateTime? CheckOut{ get; set; }
 
-       public  HouseSortOption Sort { get; set; }
+        // En düşük ortalama puan (onaylı yorumlar); yorumu olmayan evler bu filtrede elenir
+        public double? MinRating { get; set; }
+
+        public HouseSortOption Sort { get; set; }
 
     }
 }

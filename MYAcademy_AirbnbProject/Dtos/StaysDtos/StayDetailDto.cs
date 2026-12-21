@@ -18,6 +18,6 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
 
         // Onaylı yorumların ortalaması; yorum yoksa null ("0 puan" gibi görünmesin)
         public double? AverageRating =>
-            Reviews.Count > 0 ? Math.Round(Reviews.Average(x => x.Rating), 1) : null;
+            Reviews.Count > 0 ? Math.Round(Reviews.Average(x => x.Rating), 1, MidpointRounding.AwayFromZero) : null;
     }
 }

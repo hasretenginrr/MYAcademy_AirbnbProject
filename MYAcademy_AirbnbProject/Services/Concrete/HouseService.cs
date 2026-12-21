@@ -17,6 +17,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         private readonly IMongoCollection<District> _districtCollection;
         private readonly IMongoCollection<Amenity> _amenityCollection;
         private readonly IMongoCollection<Reservation> _reservationCollection;
+        private readonly IMongoCollection<Review> _reviewCollection;
         private readonly IMapper _mapper;
 
         public HouseService(MongoDbContext context, IMapper mapper)
@@ -26,6 +27,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             _districtCollection = context.Districts;
             _amenityCollection = context.Amenities;
             _reservationCollection = context.Reservations;
+            _reviewCollection = context.Reviews;
             _mapper = mapper;
         }
 
@@ -91,6 +93,18 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 }
             }
 
+            // Puan filtresi: ortalaması yeterli evlerin Id'leri aggregation ile bulunur, sorguya $in olarak eklenir
+            if (filter.MinRating is > 0)
+            {
+                var minRating = filter.MinRating.Value;
+                var ratedIds = (await GetRatingsAsync(null))
+                    .Where(x => x.Value.Average >= minRating)
+                    .Select(x => x.Key)
+                    .ToList();
+
+                filters.Add(builder.In(x => x.HouseId, ratedIds));
+            }
+
             var query = _houseCollection.Find(builder.And(filters));
 
             query = filter.Sort switch
@@ -101,7 +115,37 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 _ => query.SortByDescending(x => x.IsFeatured).ThenByDescending(x => x.CreatedDate)
             };
 
-            return await MapWithNamesAsync(await query.ToListAsync());
+            var houses = await MapWithNamesAsync(await query.ToListAsync());
+
+            // Puan evde saklanmadığı için (yorumlardan hesaplanır) bu sıralama bellekte yapılır; yorumsuzlar sonda
+            if (filter.Sort == HouseSortOption.RatingDesc)
+            {
+                houses = houses
+                    .OrderByDescending(x => x.AverageRating.HasValue)
+                    .ThenByDescending(x => x.AverageRating)
+                    .ThenByDescending(x => x.ReviewCount)
+                    .ToList();
+            }
+
+            return houses;
+        }
+
+        // Onaylı yorumlardan ev başına ortalama puan ve yorum sayısı ($match + $group).
+        // houseIds null ise tüm evler.
+        private async Task<Dictionary<string, (double Average, int Count)>> GetRatingsAsync(List<string>? houseIds)
+        {
+            var match = Builders<Review>.Filter.Eq(x => x.Status, ReviewStatus.Approved);
+            if (houseIds is not null)
+                match &= Builders<Review>.Filter.In(x => x.HouseId, houseIds);
+
+            var groups = await _reviewCollection.Aggregate()
+                .Match(match)
+                .Group(x => x.HouseId, g => new { HouseId = g.Key, Average = g.Average(r => r.Rating), Count = g.Count() })
+                .ToListAsync();
+
+            return groups
+                .Where(x => x.HouseId is not null)
+                .ToDictionary(x => x.HouseId, x => (x.Average, x.Count));
         }
 
         // İlişkili sorgu: her ev için ayrı sorgu yerine, gereken kategori/bölgeler tek seferde ($in) çekilir.
@@ -122,9 +166,16 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 x => LocalizedText.Pick(x.DistrictName, x.DistrictNameEn, x.DistrictNameDe));
 
             var values = _mapper.Map<List<ResultHouseDto>>(houses);
+            var ratings = await GetRatingsAsync(houses.Select(x => x.HouseId).ToList());
 
             foreach (var item in values)
             {
+                if (ratings.TryGetValue(item.HouseId, out var rating))
+                {
+                    item.AverageRating = Math.Round(rating.Average, 1, MidpointRounding.AwayFromZero);
+                    item.ReviewCount = rating.Count;
+                }
+
                 item.CategoryDisplayName = item.CategoryId is not null ? categoryNames.GetValueOrDefault(item.CategoryId) : null;
                 item.DistrictDisplayName = item.DistrictId is not null ? districtNames.GetValueOrDefault(item.DistrictId) : null;
             }

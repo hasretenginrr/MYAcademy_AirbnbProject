@@ -270,4 +270,19 @@
   <data name="Quote_BookedDates" xml:space="preserve">
     <value>Dolu tarihler</value>
   </data>
+  <data name="Stays_Rating" xml:space="preserve">
+    <value>Puan</value>
+  </data>
+  <data name="Stays_AnyRating" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Stays_RatingAtLeast" xml:space="preserve">
+    <value>{0} ve üzeri</value>
+  </data>
+  <data name="Stays_RatingLabel" xml:space="preserve">
+    <value>Puan {0}, {1} yorum</value>
+  </data>
+  <data name="Sort_RatingDesc" xml:space="preserve">
+    <value>En yüksek puan</value>
+  </data>
 </root>

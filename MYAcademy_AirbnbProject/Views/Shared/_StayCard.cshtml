@@ -18,7 +18,15 @@
             }
         </div>
         <div class="stay-card__body">
-            <h3 class="stay-card__title">@house.DisplayTitle</h3>
+            <div class="stay-card__head">
+                <h3 class="stay-card__title">@house.DisplayTitle</h3>
+                @if (house.AverageRating is { } rating)
+                {
+                    <span class="stay-card__rating" aria-label="@Localizer.GetString("Stays_RatingLabel", rating.ToString("0.0"), house.ReviewCount).Value">
+                        <span aria-hidden="true">★</span> @rating.ToString("0.0") <span class="stay-card__reviews">(@house.ReviewCount)</span>
+                    </span>
+                }
+            </div>
             <p class="stay-card__meta">
                 @house.DistrictDisplayName
                 @if (!string.IsNullOrEmpty(house.CategoryDisplayName))

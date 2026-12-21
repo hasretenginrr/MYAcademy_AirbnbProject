@@ -9,6 +9,9 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
     {
         public const int MaxGuests = 20;
 
+        // Puan filtresindeki seçenekler ("4,5 ve üzeri" gibi)
+        public static readonly double[] RatingOptions = { 4.5, 4, 3.5, 3 };
+
         public HouseSearchFilterDto Filter { get; set; } = new();
 
         public List<ResultHouseDto> Houses { get; set; } = new();
@@ -36,7 +39,7 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
         public bool HasActiveFilters =>
             Filter.DistrictId is not null || Filter.CategoryId is not null || Filter.GuestCount.HasValue
             || Filter.MinPrice.HasValue || Filter.MaxPrice.HasValue || Filter.AmenityIds.Count > 0
-            || Filter.CheckIn.HasValue || Filter.CheckOut.HasValue;
+            || Filter.CheckIn.HasValue || Filter.CheckOut.HasValue || Filter.MinRating.HasValue;
 
         // Mevcut filtreyi query string olarak verir; "except" ile bir filtre (veya bir olanak) çıkarılır.
         // Aktif filtre etiketlerindeki "kaldır" linkleri bunu kullanır.
@@ -72,6 +75,10 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
                     query.Add(nameof(HouseSearchFilterDto.CheckOut), Filter.CheckOut.Value.ToString("yyyy-MM-dd"));
             }
 
+            if (Filter.MinRating.HasValue && except != StaysFilterField.Rating)
+                query.Add(nameof(HouseSearchFilterDto.MinRating),
+                    Filter.MinRating.Value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
             if (Filter.Sort != HouseSortOption.Recommended)
                 query.Add(nameof(HouseSearchFilterDto.Sort), Filter.Sort.ToString());
 
@@ -92,7 +99,8 @@ namespace MYAcademy_AirbnbProject.Dtos.StaysDtos
         Category,
         Guests,
         Price,
-        Dates
+        Dates,
+        Rating
     }
 
    

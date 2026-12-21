@@ -33,6 +33,9 @@
         };
         chips.Add((priceText, baseUrl + Model.QueryString(StaysFilterField.Price)));
     }
+    if (filter.MinRating.HasValue)
+        chips.Add((Localizer.GetString("Stays_RatingAtLeast", filter.MinRating.Value.ToString("0.#", CultureInfo.CurrentCulture)).Value,
+            baseUrl + Model.QueryString(StaysFilterField.Rating)));
     foreach (var amenityId in filter.AmenityIds)
         chips.Add((Model.Amenities.FirstOrDefault(x => x.Id == amenityId)?.Name ?? "", baseUrl + Model.QueryString(exceptAmenityId: amenityId)));
 
@@ -41,11 +44,12 @@
         (HouseSortOption.Recommended, "Sort_Recommended"),
         (HouseSortOption.PriceAsc, "Sort_PriceAsc"),
         (HouseSortOption.PriceDesc, "Sort_PriceDesc"),
-        (HouseSortOption.Newest, "Sort_Newest")
+        (HouseSortOption.Newest, "Sort_Newest"),
+        (HouseSortOption.RatingDesc, "Sort_RatingDesc")
     };
 
     // Fiyat veya olanak seçiliyse ek filtreler açık gelsin
-    var moreOpen = filter.MinPrice.HasValue || filter.MaxPrice.HasValue || filter.AmenityIds.Count > 0;
+    var moreOpen = filter.MinPrice.HasValue || filter.MaxPrice.HasValue || filter.AmenityIds.Count > 0 || filter.MinRating.HasValue;
 }
 
 <div class="site-container">
@@ -116,6 +120,24 @@
                                 <input type="number" name="MaxPrice" min="0" step="1" inputmode="numeric"
                                        value="@filter.MaxPrice?.ToString("0")" placeholder="@Localizer["Stays_MaxPrice"].Value" class="field__control" />
                             </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="field-group">
+                        <legend class="field__label">@Localizer["Stays_Rating"]</legend>
+                        <div class="check-list">
+                            <label class="check">
+                                <input type="radio" name="MinRating" value="" checked="@(!filter.MinRating.HasValue)" />
+                                <span>@Localizer["Stays_AnyRating"]</span>
+                            </label>
+                            @foreach (var option in StaysPageDto.RatingOptions)
+                            {
+                                <label class="check">
+                                    <input type="radio" name="MinRating" value="@option.ToString(CultureInfo.InvariantCulture)" checked="@(filter.MinRating == option)" />
+                                    <span class="check__icon" aria-hidden="true">★</span>
+                                    <span>@Localizer.GetString("Stays_RatingAtLeast", option.ToString("0.#", CultureInfo.CurrentCulture)).Value</span>
+                                </label>
+                            }
                         </div>
                     </fieldset>
 

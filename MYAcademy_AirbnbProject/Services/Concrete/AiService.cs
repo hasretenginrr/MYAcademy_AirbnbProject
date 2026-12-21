@@ -56,7 +56,8 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             - minPrice, maxPrice: gecelik fiyat sınırları, Euro.
             - amenityIds: ziyaretçinin açıkça istediği olanakların Id'leri.
             - checkIn, checkOut: giriş ve çıkış tarihi, YYYY-MM-DD biçiminde. "Yarın", "hafta sonu" gibi ifadeleri bugünün tarihine göre hesapla. Hafta sonu cuma giriş, pazar çıkış demektir.
-            - sort: en ucuzlar isteniyorsa PriceAsc, en pahalı veya lüks olanlar isteniyorsa PriceDesc, en yeniler isteniyorsa Newest. Diğer durumlarda null.
+            - minRating: ziyaretçi yüksek puanlı veya çok beğenilen yerler istiyorsa en düşük ortalama puan; yalnızca 3, 3.5, 4 veya 4.5 olabilir. Belirtmediyse null.
+            - sort: en ucuzlar isteniyorsa PriceAsc, en pahalı veya lüks olanlar isteniyorsa PriceDesc, en yeniler isteniyorsa Newest, en yüksek puanlılar isteniyorsa RatingDesc. Diğer durumlarda null.
             - explanation: isteği nasıl anladığını anlatan tek kısa cümle. Yalnızca "Açıklama dili" satırında verilen dilde yaz; listeler Türkçe olsa bile başka dil kullanma.
 
             Kurallar:
@@ -81,6 +82,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 amenityIds = new { type = "ARRAY", items = new { type = "STRING" }, nullable = true },
                 checkIn = new { type = "STRING", nullable = true },
                 checkOut = new { type = "STRING", nullable = true },
+                minRating = new { type = "NUMBER", nullable = true },
                 sort = new { type = "STRING", @enum = Enum.GetNames<HouseSortOption>(), nullable = true },
                 explanation = new { type = "STRING" }
             },
@@ -172,6 +174,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 AmenityIds = value.AmenityIds ?? new(),
                 CheckIn = ParseDate(value.CheckIn),
                 CheckOut = ParseDate(value.CheckOut),
+                MinRating = value.MinRating,
                 Sort = Enum.TryParse<HouseSortOption>(value.Sort, out var sort) ? sort : HouseSortOption.Recommended
             };
 

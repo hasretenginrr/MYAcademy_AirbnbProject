@@ -270,4 +270,19 @@
   <data name="Quote_BookedDates" xml:space="preserve">
     <value>Belegte Tage</value>
   </data>
+  <data name="Stays_Rating" xml:space="preserve">
+    <value>Bewertung</value>
+  </data>
+  <data name="Stays_AnyRating" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Stays_RatingAtLeast" xml:space="preserve">
+    <value>ab {0}</value>
+  </data>
+  <data name="Stays_RatingLabel" xml:space="preserve">
+    <value>Bewertung {0}, {1} Bewertungen</value>
+  </data>
+  <data name="Sort_RatingDesc" xml:space="preserve">
+    <value>Beste Bewertung</value>
+  </data>
 </root>

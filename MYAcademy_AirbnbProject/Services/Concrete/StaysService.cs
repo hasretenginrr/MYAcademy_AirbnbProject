@@ -164,6 +164,9 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
             var (checkIn, checkOut) = NormalizeDates(filter.CheckIn, filter.CheckOut, notices);
 
+            // Sadece listede sunulan puan eşikleri kabul edilir
+            double? minRating = filter.MinRating is { } r && StaysPageDto.RatingOptions.Contains(r) ? r : null;
+
             return new HouseSearchFilterDto
             {
                 DistrictId = districtId,
@@ -174,6 +177,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 AmenityIds = amenityIds,
                 CheckIn = checkIn,
                 CheckOut = checkOut,
+                MinRating = minRating,
                 Sort = Enum.IsDefined(filter.Sort) ? filter.Sort : HouseSortOption.Recommended
             };
         }

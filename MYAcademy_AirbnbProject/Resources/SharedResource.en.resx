@@ -270,4 +270,19 @@
   <data name="Quote_BookedDates" xml:space="preserve">
     <value>Booked dates</value>
   </data>
+  <data name="Stays_Rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Stays_AnyRating" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="Stays_RatingAtLeast" xml:space="preserve">
+    <value>{0} and up</value>
+  </data>
+  <data name="Stays_RatingLabel" xml:space="preserve">
+    <value>Rated {0}, {1} reviews</value>
+  </data>
+  <data name="Sort_RatingDesc" xml:space="preserve">
+    <value>Highest rated</value>
+  </data>
 </root>
