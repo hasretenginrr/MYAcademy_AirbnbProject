@@ -21,7 +21,7 @@
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         button.disabled = true;
-        label.textContent = "Analiz ediliyor…";
+        label.textContent = T("Analiz ediliyor…");
         target.setAttribute("aria-busy", "true");
 
         fetch(form.action, {
@@ -41,7 +41,7 @@
                 if (html !== null) target.innerHTML = html;
             })
             .catch(function () {
-                showError("Analiz isteği gönderilemedi. Sayfayı yenileyip tekrar deneyin.");
+                showError(T("Analiz isteği gönderilemedi. Sayfayı yenileyip tekrar deneyin."));
             })
             .finally(function () {
                 button.disabled = false;

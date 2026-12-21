@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.AdminDtos
 @model LoginAdminDto
 @{
-    ViewData["Title"] = "Yönetici Girişi";
+    ViewData["Title"] = Localizer["Yönetici Girişi"].Value;
     Layout = null;
 }
 <!DOCTYPE html>
@@ -79,7 +79,7 @@
 <body>
     <main class="lg-card">
         <h1 class="lg-brand">Stayora</h1>
-        <p class="lg-sub">Yönetim paneline giriş yapın</p>
+        <p class="lg-sub">@Localizer["Yönetim paneline giriş yapın"]</p>
 
         <form asp-action="Login" method="post">
             <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
@@ -87,18 +87,18 @@
             <div asp-validation-summary="ModelOnly" class="lg-alert"></div>
 
             <div class="lg-field">
-                <label asp-for="UserName">Kullanıcı adı</label>
+                <label asp-for="UserName">@Localizer["Kullanıcı adı"]</label>
                 <input asp-for="UserName" class="lg-input" autocomplete="username" autofocus />
                 <span asp-validation-for="UserName" class="lg-err"></span>
             </div>
 
             <div class="lg-field">
-                <label asp-for="Password">Şifre</label>
+                <label asp-for="Password">@Localizer["Şifre"]</label>
                 <input asp-for="Password" type="password" class="lg-input" autocomplete="current-password" />
                 <span asp-validation-for="Password" class="lg-err"></span>
             </div>
 
-            <button type="submit" class="lg-btn">Giriş Yap</button>
+            <button type="submit" class="lg-btn">@Localizer["Giriş Yap"]</button>
         </form>
     </main>
 </body>

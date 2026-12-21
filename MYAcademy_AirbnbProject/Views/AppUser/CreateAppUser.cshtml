@@ -1,7 +1,7 @@
 ﻿@using MYAcademy_AirbnbProject.Dtos.AppUserDtos
 @model CreateAppUserDto
 @{
-    ViewData["Title"] = "Yeni Müşteri";
+    ViewData["Title"] = Localizer["Yeni Müşteri"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
@@ -10,11 +10,11 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Müşteri</h1>
-        <p>Rezervasyon ve yorumlarda kullanılacak yeni bir müşteri kaydı ekleyin.</p>
+        <h1>@Localizer["Yeni Müşteri"]</h1>
+        <p>@Localizer["Rezervasyon ve yorumlarda kullanılacak yeni bir müşteri kaydı ekleyin."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="AppUserList">← Müşteri Listesi</a>
+        <a class="cc-cancel" asp-action="AppUserList">@Localizer["← Müşteri Listesi"]</a>
     </div>
 </section>
 
@@ -23,8 +23,8 @@
     <!-- ▼▼▼ Form ▼▼▼ -->
     <form class="card" id="appUserForm" asp-action="CreateAppUser" method="post" aria-labelledby="userFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="userFormTitle">Müşteri Bilgileri</h2>
-            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+            <h2 id="userFormTitle">@Localizer["Müşteri Bilgileri"]</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> @Localizer["zorunlu alan"]</span>
         </div>
 
         <div class="cc-body">
@@ -32,67 +32,67 @@
 
             <div class="au-row">
                 <div class="cc-field">
-                    <label asp-for="FirstName">Ad<span class="req">*</span></label>
-                    <input asp-for="FirstName" class="cc-input" placeholder="Örn. Ayşe" maxlength="35" required autocomplete="off" />
+                    <label asp-for="FirstName">@Localizer["Ad"]<span class="req">*</span></label>
+                    <input asp-for="FirstName" class="cc-input" placeholder="@Localizer["Örn. Ayşe"]" maxlength="35" required autocomplete="off" />
                     <span asp-validation-for="FirstName" class="cc-err"></span>
                 </div>
 
                 <div class="cc-field">
-                    <label asp-for="LastName">Soyad<span class="req">*</span></label>
-                    <input asp-for="LastName" class="cc-input" placeholder="Örn. Yılmaz" maxlength="35" required autocomplete="off" />
+                    <label asp-for="LastName">@Localizer["Soyad"]<span class="req">*</span></label>
+                    <input asp-for="LastName" class="cc-input" placeholder="@Localizer["Örn. Yılmaz"]" maxlength="35" required autocomplete="off" />
                     <span asp-validation-for="LastName" class="cc-err"></span>
                 </div>
             </div>
 
             <div class="cc-field">
-                <label asp-for="Email">E-posta<span class="req">*</span></label>
+                <label asp-for="Email">@Localizer["E-posta"]<span class="req">*</span></label>
                 <input asp-for="Email" type="email" class="cc-input" placeholder="ornek@mail.com" maxlength="100" required autocomplete="off" />
                 <span asp-validation-for="Email" class="cc-err"></span>
             </div>
 
             <div class="au-row">
                 <div class="cc-field">
-                    <label asp-for="PhoneNumber">Telefon</label>
-                    <input asp-for="PhoneNumber" type="tel" class="cc-input" placeholder="+90 5xx xxx xx xx" maxlength="20" autocomplete="off" />
+                    <label asp-for="PhoneNumber">@Localizer["Telefon"]</label>
+                    <input asp-for="PhoneNumber" type="tel" class="cc-input" placeholder="@Localizer["+90 5xx xxx xx xx"]" maxlength="20" autocomplete="off" />
                     <span asp-validation-for="PhoneNumber" class="cc-err"></span>
                 </div>
 
                 <div class="cc-field">
-                    <label asp-for="Country">Ülke<span class="req">*</span></label>
-                    <input asp-for="Country" class="cc-input" placeholder="Örn. Türkiye" maxlength="50" required autocomplete="off" />
+                    <label asp-for="Country">@Localizer["Ülke"]<span class="req">*</span></label>
+                    <input asp-for="Country" class="cc-input" placeholder="@Localizer["Örn. Türkiye"]" maxlength="50" required autocomplete="off" />
                     <span asp-validation-for="Country" class="cc-err"></span>
                 </div>
             </div>
 
             <label class="cc-switch" for="IsActive">
                 <span>
-                    <b>Aktif</b>
-                    <small>Pasif müşteriler için yeni rezervasyon oluşturulmaz, geçmiş kayıtları korunur.</small>
+                    <b>@Localizer["Aktif"]</b>
+                    <small>@Localizer["Pasif müşteriler için yeni rezervasyon oluşturulmaz, geçmiş kayıtları korunur."]</small>
                 </span>
                 <input asp-for="IsActive" type="checkbox" role="switch" />
             </label>
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="AppUserList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="AppUserList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Müşteriyi Kaydet
+                @Localizer["Müşteriyi Kaydet"]
             </button>
         </div>
     </form>
 
     <!-- ▼▼▼ Canlı önizleme ▼▼▼ -->
-    <aside class="cc-preview" aria-label="Önizleme">
+    <aside class="cc-preview" aria-label="@Localizer["Önizleme"]">
         <div>
-            <div class="cc-pv-label">Önizleme</div>
+            <div class="cc-pv-label">@Localizer["Önizleme"]</div>
             <div class="card cc-pv-card">
                 <div class="am-pv-row">
                     <span class="au-avatar is-lg" id="pvInitials">?</span>
                     <div style="min-width:0">
-                        <h3 id="pvName">Ad Soyad</h3>
-                        <small id="pvEmail">E-posta</small>
-                        <small id="pvCountry">Ülke</small>
+                        <h3 id="pvName">@Localizer["Ad Soyad"]</h3>
+                        <small id="pvEmail">@Localizer["E-posta"]</small>
+                        <small id="pvCountry">@Localizer["Ülke"]</small>
                     </div>
                     <span class="am-pv-badge" id="pvStatus"></span>
                 </div>

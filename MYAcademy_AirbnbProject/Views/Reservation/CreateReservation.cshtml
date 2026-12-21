@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.ReservationDtos
 @model CreateReservationDto
 @{
-    ViewData["Title"] = "Yeni Rezervasyon";
+    ViewData["Title"] = Localizer["Yeni Rezervasyon"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     var options = ViewData[ReservationFormOptionsDto.ViewDataKey] as ReservationFormOptionsDto ?? new ReservationFormOptionsDto();
@@ -12,11 +12,11 @@
 
 <section class="page-head">
     <div>
-        <h1>Yeni Rezervasyon</h1>
-        <p>Konaklama, müşteri ve tarihleri seçin. Tutar, evin güncel gecelik fiyatıyla hesaplanıp sabitlenir.</p>
+        <h1>@Localizer["Yeni Rezervasyon"]</h1>
+        <p>@Localizer["Konaklama, müşteri ve tarihleri seçin. Tutar, evin güncel gecelik fiyatıyla hesaplanıp sabitlenir."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="ReservationList">← Rezervasyon Listesi</a>
+        <a class="cc-cancel" asp-action="ReservationList">@Localizer["← Rezervasyon Listesi"]</a>
     </div>
 </section>
 
@@ -24,70 +24,70 @@
 
     <form class="card" id="reservationForm" asp-action="CreateReservation" method="post" aria-labelledby="reservationFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="reservationFormTitle">Rezervasyon Bilgileri</h2>
-            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+            <h2 id="reservationFormTitle">@Localizer["Rezervasyon Bilgileri"]</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> @Localizer["zorunlu alan"]</span>
         </div>
 
         <div class="cc-body">
             <div asp-validation-summary="ModelOnly" class="cc-err"></div>
 
             <div class="cc-field">
-                <label asp-for="HouseId">Konaklama<span class="req">*</span></label>
+                <label asp-for="HouseId">@Localizer["Konaklama"]<span class="req">*</span></label>
                 <select asp-for="HouseId" class="cc-input" required data-house-select>
-                    <option value="">Konaklama seçin…</option>
+                    <option value="">@Localizer["Konaklama seçin…"]</option>
                     @foreach (var h in options.Houses)
                     {
                         <option value="@h.Id" data-price="@h.PricePerNight.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-capacity="@h.GuestCapacity">
-                            @h.Title — @PriceFormat.Euro(h.PricePerNight) / gece · en fazla @h.GuestCapacity kişi
+                            @Localizer["{0} — {1} / gece · en fazla {2} kişi", h.Title, PriceFormat.Euro(h.PricePerNight), h.GuestCapacity]
                         </option>
                     }
                 </select>
                 <span asp-validation-for="HouseId" class="cc-err"></span>
                 @if (!options.Houses.Any())
                 {
-                    <small class="cc-hint">Yayında konaklama yok. Önce bir konaklamayı yayınlayın.</small>
+                    <small class="cc-hint">@Localizer["Yayında konaklama yok. Önce bir konaklamayı yayınlayın."]</small>
                 }
             </div>
 
             <div class="cc-field">
-                <label asp-for="AppUserId">Müşteri<span class="req">*</span></label>
+                <label asp-for="AppUserId">@Localizer["Müşteri"]<span class="req">*</span></label>
                 <select asp-for="AppUserId" class="cc-input" required>
-                    <option value="">Müşteri seçin…</option>
+                    <option value="">@Localizer["Müşteri seçin…"]</option>
                     @foreach (var c in options.Customers)
                     {
                         <option value="@c.Id">@c.FullName</option>
                     }
                 </select>
                 <span asp-validation-for="AppUserId" class="cc-err"></span>
-                <small class="cc-hint">Pasif müşteriler listede yer almaz.</small>
+                <small class="cc-hint">@Localizer["Pasif müşteriler listede yer almaz."]</small>
             </div>
 
             <div class="au-row">
                 <div class="cc-field">
-                    <label asp-for="CheckInDate">Giriş tarihi<span class="req">*</span></label>
+                    <label asp-for="CheckInDate">@Localizer["Giriş tarihi"]<span class="req">*</span></label>
                     <input asp-for="CheckInDate" type="date" class="cc-input" min="@today" required data-check-in />
                     <span asp-validation-for="CheckInDate" class="cc-err"></span>
                 </div>
 
                 <div class="cc-field">
-                    <label asp-for="CheckOutDate">Çıkış tarihi<span class="req">*</span></label>
+                    <label asp-for="CheckOutDate">@Localizer["Çıkış tarihi"]<span class="req">*</span></label>
                     <input asp-for="CheckOutDate" type="date" class="cc-input" min="@today" required data-check-out />
                     <span asp-validation-for="CheckOutDate" class="cc-err"></span>
                 </div>
             </div>
 
             <div class="cc-field">
-                <label asp-for="GuestCount">Misafir sayısı<span class="req">*</span></label>
+                <label asp-for="GuestCount">@Localizer["Misafir sayısı"]<span class="req">*</span></label>
                 <input asp-for="GuestCount" type="number" class="cc-input" min="1" max="50" required data-guest-count />
                 <span asp-validation-for="GuestCount" class="cc-err"></span>
             </div>
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="ReservationList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="ReservationList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Rezervasyonu Oluştur
+                @Localizer["Rezervasyonu Oluştur"]
             </button>
         </div>
     </form>

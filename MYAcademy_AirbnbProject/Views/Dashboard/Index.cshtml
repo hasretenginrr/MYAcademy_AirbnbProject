@@ -2,12 +2,12 @@
 @using MYAcademy_AirbnbProject.Enums
 @model DashboardDto
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = Localizer["Dashboard"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     var change = Model.RevenueChangePercent;
     var changeClass = change is null ? "" : change >= 0 ? "is-up" : "is-down";
-    var changeText = change is null ? "Geçen ay gelir yok" : $"{(change >= 0 ? "+" : "−")}%{Math.Abs(change.Value)} geçen aya göre";
+    var changeText = change is null ? Localizer["Geçen ay gelir yok"].Value : Localizer.GetString("{0}%{1} geçen aya göre", change >= 0 ? "+" : "−", Math.Abs(change.Value)).Value;
     var revenueChart = Model.MonthlyRevenue.Select(x => new { label = x.Label, value = x.Value, current = x.IsCurrent });
     var occupancyChart = Model.DailyOccupancy.Select(x => new { label = x.Label, value = x.Value, current = x.IsCurrent });
 }
@@ -17,61 +17,61 @@
 
 <section class="page-head">
     <div>
-        <h1>Dashboard</h1>
-        <p>Gelir, doluluk, müşteri ve değerlendirme özetleri.</p>
+        <h1>@Localizer["Dashboard"]</h1>
+        <p>@Localizer["Gelir, doluluk, müşteri ve değerlendirme özetleri."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-controller="Reservation" asp-action="Calendar">Takvim →</a>
+        <a class="cc-cancel" asp-controller="Reservation" asp-action="Calendar">@Localizer["Takvim →"]</a>
     </div>
 </section>
 
 <section class="db-top">
     <article class="card db-hero">
-        <span class="db-label">Toplam tahsil edilen gelir</span>
+        <span class="db-label">@Localizer["Toplam tahsil edilen gelir"]</span>
         <span class="db-hero-value">@PriceFormat.Euro(Model.TotalRevenue)</span>
-        <span class="db-sub">Ödenmiş rezervasyonlar · ortalama @PriceFormat.Euro(Model.AverageReservationAmount) / rezervasyon</span>
+        <span class="db-sub">@Localizer["Ödenmiş rezervasyonlar · ortalama {0} / rezervasyon", PriceFormat.Euro(Model.AverageReservationAmount)]</span>
     </article>
 
     <div class="db-tiles">
         <article class="card db-tile">
-            <span class="db-label">Bu ayın geliri</span>
+            <span class="db-label">@Localizer["Bu ayın geliri"]</span>
             <span class="db-value">@PriceFormat.Euro(Model.ThisMonthRevenue)</span>
             <span class="db-delta @changeClass">@changeText</span>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Bugünkü doluluk</span>
+            <span class="db-label">@Localizer["Bugünkü doluluk"]</span>
             <span class="db-value">%@Model.TodayOccupancyPercent</span>
-            <span class="db-sub">@Model.PublishedHouseCount yayındaki konaklama</span>
+            <span class="db-sub">@Localizer["{0} yayındaki konaklama", Model.PublishedHouseCount]</span>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Aktif rezervasyon</span>
+            <span class="db-label">@Localizer["Aktif rezervasyon"]</span>
             <span class="db-value">@Model.ActiveReservationCount</span>
-            <span class="db-sub">Beklemede veya onaylı, çıkışı gelmemiş</span>
+            <span class="db-sub">@Localizer["Beklemede veya onaylı, çıkışı gelmemiş"]</span>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Onay bekleyen rezervasyon</span>
+            <span class="db-label">@Localizer["Onay bekleyen rezervasyon"]</span>
             <span class="db-value">@Model.PendingReservationCount</span>
-            <a class="db-sub" asp-controller="Reservation" asp-action="ReservationList">Rezervasyonlara git →</a>
+            <a class="db-sub" asp-controller="Reservation" asp-action="ReservationList">@Localizer["Rezervasyonlara git →"]</a>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Müşteri</span>
+            <span class="db-label">@Localizer["Müşteri"]</span>
             <span class="db-value">@Model.CustomerCount</span>
-            <span class="db-sub">@Model.VipCustomerCount VIP müşteri</span>
+            <span class="db-sub">@Localizer["{0} VIP müşteri", Model.VipCustomerCount]</span>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Ortalama puan</span>
+            <span class="db-label">@Localizer["Ortalama puan"]</span>
             <span class="db-value">@Model.AverageRating.ToString("0.0") <small>/ 5</small></span>
-            <span class="db-sub">Tüm değerlendirmeler</span>
+            <span class="db-sub">@Localizer["Tüm değerlendirmeler"]</span>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Onay bekleyen yorum</span>
+            <span class="db-label">@Localizer["Onay bekleyen yorum"]</span>
             <span class="db-value">@Model.PendingReviewCount</span>
-            <a class="db-sub" asp-controller="Review" asp-action="ReviewList">Yorumlara git →</a>
+            <a class="db-sub" asp-controller="Review" asp-action="ReviewList">@Localizer["Yorumlara git →"]</a>
         </article>
         <article class="card db-tile">
-            <span class="db-label">Yayındaki konaklama</span>
+            <span class="db-label">@Localizer["Yayındaki konaklama"]</span>
             <span class="db-value">@Model.PublishedHouseCount</span>
-            <a class="db-sub" asp-controller="House" asp-action="HouseList">Konaklamalara git →</a>
+            <a class="db-sub" asp-controller="House" asp-action="HouseList">@Localizer["Konaklamalara git →"]</a>
         </article>
     </div>
 </section>
@@ -79,14 +79,14 @@
 <section class="db-charts">
     <figure class="card db-chart">
         <figcaption class="card-head">
-            <h2>Aylık gelir</h2>
-            <span class="meta">Son @DashboardDto.RevenueMonths ay · giriş tarihine göre, ödenmiş</span>
+            <h2>@Localizer["Aylık gelir"]</h2>
+            <span class="meta">@Localizer["Son {0} ay · giriş tarihine göre, ödenmiş", DashboardDto.RevenueMonths]</span>
         </figcaption>
-        <div class="db-canvas"><canvas id="revenueChart" role="img" aria-label="Son @DashboardDto.RevenueMonths ayın aylık geliri, sütun grafik"></canvas></div>
+        <div class="db-canvas"><canvas id="revenueChart" role="img" aria-label="@Localizer["Son {0} ayın aylık geliri, sütun grafik", DashboardDto.RevenueMonths]"></canvas></div>
         <details class="db-table">
-            <summary>Tablo görünümü</summary>
+            <summary>@Localizer["Tablo görünümü"]</summary>
             <table>
-                <thead><tr><th scope="col">Ay</th><th scope="col" class="t-right">Gelir</th></tr></thead>
+                <thead><tr><th scope="col">@Localizer["Ay"]</th><th scope="col" class="t-right">@Localizer["Gelir"]</th></tr></thead>
                 <tbody>
                     @foreach (var p in Model.MonthlyRevenue)
                     {
@@ -99,18 +99,18 @@
 
     <figure class="card db-chart">
         <figcaption class="card-head">
-            <h2>Günlük doluluk</h2>
-            <span class="meta">Bugünden @DashboardDto.OccupancyDaysBefore gün önce – @DashboardDto.OccupancyDaysAfter gün sonra · iptaller hariç</span>
+            <h2>@Localizer["Günlük doluluk"]</h2>
+            <span class="meta">@Localizer["Bugünden {0} gün önce – {1} gün sonra · iptaller hariç", DashboardDto.OccupancyDaysBefore, DashboardDto.OccupancyDaysAfter]</span>
         </figcaption>
-        <div class="db-canvas"><canvas id="occupancyChart" role="img" aria-label="Günlük doluluk oranı, çizgi grafik"></canvas></div>
+        <div class="db-canvas"><canvas id="occupancyChart" role="img" aria-label="@Localizer["Günlük doluluk oranı, çizgi grafik"]"></canvas></div>
         <details class="db-table">
-            <summary>Tablo görünümü</summary>
+            <summary>@Localizer["Tablo görünümü"]</summary>
             <table>
-                <thead><tr><th scope="col">Gün</th><th scope="col" class="t-right">Doluluk</th></tr></thead>
+                <thead><tr><th scope="col">@Localizer["Gün"]</th><th scope="col" class="t-right">@Localizer["Doluluk"]</th></tr></thead>
                 <tbody>
                     @foreach (var p in Model.DailyOccupancy)
                     {
-                        <tr class="@(p.IsCurrent ? "is-today" : "")"><td>@p.Label@(p.IsCurrent ? " (bugün)" : "")</td><td class="t-right">%@p.Value.ToString("0")</td></tr>
+                        <tr class="@(p.IsCurrent ? "is-today" : "")"><td>@p.Label@(p.IsCurrent ? " (" + Localizer["bugün"].Value + ")" : "")</td><td class="t-right">%@p.Value.ToString("0")</td></tr>
                     }
                 </tbody>
             </table>
@@ -120,36 +120,36 @@
 
 <section class="card" aria-labelledby="upcomingTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="upcomingTitle">Yaklaşan girişler <span class="count-chip">@Model.UpcomingCheckIns.Count</span></h2>
-        <span class="meta">Önümüzdeki @DashboardDto.UpcomingDays gün</span>
+        <h2 id="upcomingTitle">@Localizer["Yaklaşan girişler"] <span class="count-chip">@Model.UpcomingCheckIns.Count</span></h2>
+        <span class="meta">@Localizer["Önümüzdeki {0} gün", DashboardDto.UpcomingDays]</span>
     </div>
     <div class="table-wrap">
         <table class="table ct-table">
             <thead>
                 <tr>
-                    <th scope="col">Giriş · Çıkış</th>
-                    <th scope="col">Konaklama</th>
-                    <th scope="col">Müşteri</th>
-                    <th scope="col">Misafir</th>
-                    <th scope="col">Durum</th>
+                    <th scope="col">@Localizer["Giriş · Çıkış"]</th>
+                    <th scope="col">@Localizer["Konaklama"]</th>
+                    <th scope="col">@Localizer["Müşteri"]</th>
+                    <th scope="col">@Localizer["Misafir"]</th>
+                    <th scope="col">@Localizer["Durum"]</th>
                 </tr>
             </thead>
             <tbody>
                 @if (!Model.UpcomingCheckIns.Any())
                 {
-                    <tr><td class="ct-empty" colspan="5">Önümüzdeki @DashboardDto.UpcomingDays günde giriş yok.</td></tr>
+                    <tr><td class="ct-empty" colspan="5">@Localizer["Önümüzdeki {0} günde giriş yok.", DashboardDto.UpcomingDays]</td></tr>
                 }
                 @foreach (var item in Model.UpcomingCheckIns)
                 {
                     <tr>
-                        <td class="c-desc" data-label="Giriş · Çıkış">
+                        <td class="c-desc" data-label="@Localizer["Giriş · Çıkış"]">
                             <b>@ReservationLabels.Date(item.CheckInDate)</b>
                             <small class="au-sub">@ReservationLabels.Date(item.CheckOutDate)</small>
                         </td>
-                        <td class="c-desc" data-label="Konaklama"><span class="@(item.HouseTitle is null ? "hs-missing" : "")">@(item.HouseTitle ?? "Silinmiş konaklama")</span></td>
-                        <td class="c-desc" data-label="Müşteri"><span class="@(item.CustomerFullName is null ? "hs-missing" : "")">@(item.CustomerFullName ?? "Silinmiş müşteri")</span></td>
-                        <td class="c-desc" data-label="Misafir">@item.GuestCount</td>
-                        <td class="c-status" data-label="Durum"><span class="badge @ReservationLabels.StatusBadge(item.Status)">@ReservationLabels.Status(item.Status)</span></td>
+                        <td class="c-desc" data-label="@Localizer["Konaklama"]"><span class="@(item.HouseTitle is null ? "hs-missing" : "")">@(item.HouseTitle ?? Localizer["Silinmiş konaklama"].Value)</span></td>
+                        <td class="c-desc" data-label="@Localizer["Müşteri"]"><span class="@(item.CustomerFullName is null ? "hs-missing" : "")">@(item.CustomerFullName ?? Localizer["Silinmiş müşteri"].Value)</span></td>
+                        <td class="c-desc" data-label="@Localizer["Misafir"]">@item.GuestCount</td>
+                        <td class="c-status" data-label="@Localizer["Durum"]"><span class="badge @ReservationLabels.StatusBadge(item.Status)">@ReservationLabels.Status(item.Status)</span></td>
                     </tr>
                 }
             </tbody>

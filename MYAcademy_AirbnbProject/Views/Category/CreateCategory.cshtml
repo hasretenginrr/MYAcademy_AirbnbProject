@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.CategoryDtos
 @model CreateCategoryDto
 @{
-    ViewData["Title"] = "Yeni Kategori";
+    ViewData["Title"] = Localizer["Yeni Kategori"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
@@ -10,13 +10,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Kategori</h1>
-        <p>Konaklamaların gruplanacağı yeni bir kategori oluşturun. Önizleme sağ tarafta anlık güncellenir.</p>
+        <h1>@Localizer["Yeni Kategori"]</h1>
+        <p>@Localizer["Konaklamaların gruplanacağı yeni bir kategori oluşturun. Önizleme sağ tarafta anlık güncellenir."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-ghost" asp-action="CategoryList">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
-            Kategori Listesi
+            @Localizer["Kategori Listesi"]
         </a>
     </div>
 </section>
@@ -30,13 +30,13 @@
         <!-- Temel bilgiler -->
         <div class="cc-section">
             <div class="cc-section-head">
-                <h2>Temel bilgiler</h2>
-                <p>Kategori adı misafirlerin gördüğü kategori çubuğunda kullanılır.</p>
+                <h2>@Localizer["Temel bilgiler"]</h2>
+                <p>@Localizer["Kategori adı misafirlerin gördüğü kategori çubuğunda kullanılır."]</p>
             </div>
 
             <div class="cc-field">
-                <label asp-for="CategoryName">Kategori adı (Türkçe)<span class="req">*</span></label>
-                <input asp-for="CategoryName" class="input" placeholder="Örn. Sahil Kenarı" maxlength="50" required autocomplete="off" />
+                <label asp-for="CategoryName">@Localizer["Kategori adı (Türkçe)"]<span class="req">*</span></label>
+                <input asp-for="CategoryName" class="input" placeholder="@Localizer["Örn. Sahil Kenarı"]" maxlength="50" required autocomplete="off" />
                 <div class="cc-hint-row">
                     <span asp-validation-for="CategoryName"></span>
                     <span class="cc-counter" data-counter-for="CategoryName" data-max="50">0/50</span>
@@ -44,8 +44,8 @@
             </div>
 
             <div class="cc-field">
-                <label asp-for="CategoryNameEn">Kategori adı (İngilizce)</label>
-                <input asp-for="CategoryNameEn" class="input" placeholder="Ex. Seaside" maxlength="50" autocomplete="off" />
+                <label asp-for="CategoryNameEn">@Localizer["Kategori adı (İngilizce)"]</label>
+                <input asp-for="CategoryNameEn" class="input" placeholder="@Localizer["Ex. Seaside"]" maxlength="50" autocomplete="off" />
                 <div class="cc-hint-row">
                     <span asp-validation-for="CategoryNameEn"></span>
                     <span class="cc-counter" data-counter-for="CategoryNameEn" data-max="50">0/50</span>
@@ -53,8 +53,8 @@
             </div>
 
             <div class="cc-field">
-                <label asp-for="CategoryNameDe">Kategori adı (Almanca)</label>
-                <input asp-for="CategoryNameDe" class="input" placeholder="z. B. Am Meer" maxlength="50" autocomplete="off" />
+                <label asp-for="CategoryNameDe">@Localizer["Kategori adı (Almanca)"]</label>
+                <input asp-for="CategoryNameDe" class="input" placeholder="@Localizer["z. B. Am Meer"]" maxlength="50" autocomplete="off" />
                 <div class="cc-hint-row">
                     <span asp-validation-for="CategoryNameDe"></span>
                     <span class="cc-counter" data-counter-for="CategoryNameDe" data-max="50">0/50</span>
@@ -62,8 +62,8 @@
             </div>
 
             <div class="cc-field">
-                <label asp-for="Description">Açıklama (Türkçe)</label>
-                <textarea asp-for="Description" placeholder="Örn. Denize yürüme mesafesinde, manzaralı konaklamalar." maxlength="250"></textarea>
+                <label asp-for="Description">@Localizer["Açıklama (Türkçe)"]</label>
+                <textarea asp-for="Description" placeholder="@Localizer["Örn. Denize yürüme mesafesinde, manzaralı konaklamalar."]" maxlength="250"></textarea>
                 <div class="cc-hint-row">
                     <span asp-validation-for="Description"></span>
                     <span class="cc-counter" data-counter-for="Description" data-max="250">0/250</span>
@@ -71,8 +71,8 @@
             </div>
 
             <div class="cc-field">
-                <label asp-for="DescriptionEn">Açıklama (İngilizce)</label>
-                <textarea asp-for="DescriptionEn" placeholder="Ex. Stays within walking distance of the sea." maxlength="250"></textarea>
+                <label asp-for="DescriptionEn">@Localizer["Açıklama (İngilizce)"]</label>
+                <textarea asp-for="DescriptionEn" placeholder="@Localizer["Ex. Stays within walking distance of the sea."]" maxlength="250"></textarea>
                 <div class="cc-hint-row">
                     <span asp-validation-for="DescriptionEn"></span>
                     <span class="cc-counter" data-counter-for="DescriptionEn" data-max="250">0/250</span>
@@ -80,8 +80,8 @@
             </div>
 
             <div class="cc-field">
-                <label asp-for="DescriptionDe">Açıklama (Almanca)</label>
-                <textarea asp-for="DescriptionDe" placeholder="z. B. Unterkünfte in Gehweite zum Meer." maxlength="250"></textarea>
+                <label asp-for="DescriptionDe">@Localizer["Açıklama (Almanca)"]</label>
+                <textarea asp-for="DescriptionDe" placeholder="@Localizer["z. B. Unterkünfte in Gehweite zum Meer."]" maxlength="250"></textarea>
                 <div class="cc-hint-row">
                     <span asp-validation-for="DescriptionDe"></span>
                     <span class="cc-counter" data-counter-for="DescriptionDe" data-max="250">0/250</span>
@@ -92,8 +92,8 @@
         <!-- İkon -->
         <div class="cc-section">
             <div class="cc-section-head">
-                <h2>İkon<span style="color:var(--danger);margin-left:2px">*</span></h2>
-                <p>Kategoriyi temsil eden ikonu seçin.</p>
+                <h2>@Localizer["İkon"]<span style="color:var(--danger);margin-left:2px">*</span></h2>
+                <p>@Localizer["Kategoriyi temsil eden ikonu seçin."]</p>
             </div>
             <partial name="_CategoryIconPicker" model="Model.Icon" />
             <span asp-validation-for="Icon" style="display:block;margin-top:8px"></span>
@@ -102,12 +102,12 @@
         <!-- Durum -->
         <div class="cc-section">
             <div class="cc-section-head">
-                <h2>Yayın durumu</h2>
+                <h2>@Localizer["Yayın durumu"]</h2>
             </div>
             <label class="cc-switch" for="IsActive">
                 <span>
                     <b id="activeTitle">@(Model.IsActive ? "Aktif" : "Pasif")</b>
-                    <small id="activeHint">@(Model.IsActive ? "Kategori misafirlere gösterilir." : "Kategori kaydedilir ancak misafirlere gösterilmez.")</small>
+                    <small id="activeHint">@(Model.IsActive ? Localizer["Kategori misafirlere gösterilir."] : Localizer["Kategori kaydedilir ancak misafirlere gösterilmez."])</small>
                 </span>
                 <span class="cc-toggle">
                     <input type="checkbox" id="IsActive" name="IsActive" value="true" checked="@Model.IsActive" />
@@ -117,8 +117,8 @@
 
             <label class="cc-switch" for="IsFeatured" style="margin-top:12px">
                 <span>
-                    <b>Öne Çıkan</b>
-                    <small>Açıksa kategori ana sayfada öne çıkarılır.</small>
+                    <b>@Localizer["Öne Çıkan"]</b>
+                    <small>@Localizer["Açıksa kategori ana sayfada öne çıkarılır."]</small>
                 </span>
                 <span class="cc-toggle">
                     <input type="checkbox" id="IsFeatured" name="IsFeatured" value="true" checked="@Model.IsFeatured" />
@@ -131,24 +131,24 @@
         </div>
 
         <div class="cc-actions">
-            <a class="btn btn-ghost" asp-action="CategoryList">Vazgeç</a>
+            <a class="btn btn-ghost" asp-action="CategoryList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent" id="saveBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Kategoriyi Kaydet
+                @Localizer["Kategoriyi Kaydet"]
             </button>
         </div>
     </form>
 
     <!-- ▼▼▼ Önizleme ▼▼▼ -->
-    <aside class="cc-side" aria-label="Önizleme">
+    <aside class="cc-side" aria-label="@Localizer["Önizleme"]">
         <section class="card">
-            <div class="card-head"><h2>Önizleme</h2><span class="meta">Misafir görünümü</span></div>
+            <div class="card-head"><h2>@Localizer["Önizleme"]</h2><span class="meta">@Localizer["Misafir görünümü"]</span></div>
             <div class="cc-preview">
                 <!-- Kategori çubuğu görünümü -->
                 <div class="cc-chips" aria-hidden="true">
                     <span class="cc-chip">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5" /></svg>
-                        Tümü
+                        @Localizer["Tümü"]
                     </span>
                     <span class="cc-chip is-active">
                         <span class="pv-icon-slot"></span>
@@ -156,7 +156,7 @@
                     </span>
                     <span class="cc-chip">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5L9 8l4 7 2.5-4 6 8.5z" /></svg>
-                        Dağ
+                        @Localizer["Dağ"]
                     </span>
                 </div>
 
@@ -173,11 +173,11 @@
         </section>
 
         <section class="card cc-tips">
-            <h2>İpuçları</h2>
+            <h2>@Localizer["İpuçları"]</h2>
             <ul>
-                <li>Kısa ve akılda kalıcı bir ad seçin (1–3 kelime).</li>
-                <li>Açıklama, kategorinin hangi konaklamaları kapsadığını anlatmalı.</li>
-                <li>Pasif kategoriler listede kalır, misafirlere gösterilmez.</li>
+                <li>@Localizer["Kısa ve akılda kalıcı bir ad seçin (1–3 kelime)."]</li>
+                <li>@Localizer["Açıklama, kategorinin hangi konaklamaları kapsadığını anlatmalı."]</li>
+                <li>@Localizer["Pasif kategoriler listede kalır, misafirlere gösterilmez."]</li>
             </ul>
         </section>
     </aside>

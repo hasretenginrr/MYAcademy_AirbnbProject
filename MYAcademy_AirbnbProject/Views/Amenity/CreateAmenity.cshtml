@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.AmenityDtos
 @model CreateAmenityDto
 @{
-    ViewData["Title"] = "Yeni Olanak";
+    ViewData["Title"] = Localizer["Yeni Olanak"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
@@ -10,11 +10,11 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Olanak</h1>
-        <p>Konaklamalarda seçilebilecek yeni bir olanak ekleyin.</p>
+        <h1>@Localizer["Yeni Olanak"]</h1>
+        <p>@Localizer["Konaklamalarda seçilebilecek yeni bir olanak ekleyin."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="AmenityList">← Olanak Listesi</a>
+        <a class="cc-cancel" asp-action="AmenityList">@Localizer["← Olanak Listesi"]</a>
     </div>
 </section>
 
@@ -23,68 +23,68 @@
     <!-- ▼▼▼ Form ▼▼▼ -->
     <form class="card" asp-action="CreateAmenity" method="post" aria-labelledby="amenityFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="amenityFormTitle">Olanak Bilgileri</h2>
-            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+            <h2 id="amenityFormTitle">@Localizer["Olanak Bilgileri"]</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> @Localizer["zorunlu alan"]</span>
         </div>
 
         <div class="cc-body">
             <div asp-validation-summary="ModelOnly" class="cc-err"></div>
 
             <div class="cc-field">
-                <label asp-for="AmenityName">Olanak Adı (Türkçe)<span class="req">*</span></label>
-                <input asp-for="AmenityName" class="cc-input" placeholder="Örn. Ücretsiz Wi-Fi" maxlength="60" required autocomplete="off" />
+                <label asp-for="AmenityName">@Localizer["Olanak Adı (Türkçe)"]<span class="req">*</span></label>
+                <input asp-for="AmenityName" class="cc-input" placeholder="@Localizer["Örn. Ücretsiz Wi-Fi"]" maxlength="60" required autocomplete="off" />
                 <span asp-validation-for="AmenityName" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="AmenityNameEn">Olanak Adı (İngilizce)</label>
-                <input asp-for="AmenityNameEn" class="cc-input" placeholder="Ex. Free Wi-Fi" maxlength="60" autocomplete="off" />
-                <div class="cc-hint"><span>Boş bırakılırsa İngilizce arayüzde Türkçe ad gösterilir.</span></div>
+                <label asp-for="AmenityNameEn">@Localizer["Olanak Adı (İngilizce)"]</label>
+                <input asp-for="AmenityNameEn" class="cc-input" placeholder="@Localizer["Ex. Free Wi-Fi"]" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>@Localizer["Boş bırakılırsa İngilizce arayüzde Türkçe ad gösterilir."]</span></div>
                 <span asp-validation-for="AmenityNameEn" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="AmenityNameDe">Olanak Adı (Almanca)</label>
-                <input asp-for="AmenityNameDe" class="cc-input" placeholder="z. B. Kostenloses WLAN" maxlength="60" autocomplete="off" />
-                <div class="cc-hint"><span>Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir.</span></div>
+                <label asp-for="AmenityNameDe">@Localizer["Olanak Adı (Almanca)"]</label>
+                <input asp-for="AmenityNameDe" class="cc-input" placeholder="@Localizer["z. B. Kostenloses WLAN"]" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>@Localizer["Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir."]</span></div>
                 <span asp-validation-for="AmenityNameDe" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="Icon">Simge</label>
-                <input asp-for="Icon" class="cc-input" placeholder="Örn. 📶" maxlength="10" autocomplete="off" />
-                <div class="cc-hint"><span>Bir emoji yazın. Listelerde ve konaklama kartlarında gösterilir.</span></div>
+                <label asp-for="Icon">@Localizer["Simge"]</label>
+                <input asp-for="Icon" class="cc-input" placeholder="@Localizer["Örn. 📶"]" maxlength="10" autocomplete="off" />
+                <div class="cc-hint"><span>@Localizer["Bir emoji yazın. Listelerde ve konaklama kartlarında gösterilir."]</span></div>
                 <span asp-validation-for="Icon" class="cc-err"></span>
             </div>
 
             <label class="cc-switch" for="IsActive">
                 <span>
-                    <b>Aktif</b>
-                    <small>Kapalıysa olanak konaklama formlarında ve sitede seçilemez.</small>
+                    <b>@Localizer["Aktif"]</b>
+                    <small>@Localizer["Kapalıysa olanak konaklama formlarında ve sitede seçilemez."]</small>
                 </span>
                 <input asp-for="IsActive" type="checkbox" role="switch" />
             </label>
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="AmenityList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="AmenityList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Olanağı Kaydet
+                @Localizer["Olanağı Kaydet"]
             </button>
         </div>
     </form>
 
     <!-- ▼▼▼ Canlı önizleme ▼▼▼ -->
-    <aside class="cc-preview" aria-label="Önizleme">
+    <aside class="cc-preview" aria-label="@Localizer["Önizleme"]">
         <div>
-            <div class="cc-pv-label">Önizleme</div>
+            <div class="cc-pv-label">@Localizer["Önizleme"]</div>
             <div class="card cc-pv-card">
                 <div class="am-pv-row">
                     <span class="am-icon" id="pvIcon">—</span>
                     <div>
-                        <h3 id="pvName">Olanak adı</h3>
-                        <small id="pvNameEn">English name</small>
+                        <h3 id="pvName">@Localizer["Olanak adı"]</h3>
+                        <small id="pvNameEn">@Localizer["English name"]</small>
                     </div>
                     <span class="am-pv-badge" id="pvStatus"></span>
                 </div>

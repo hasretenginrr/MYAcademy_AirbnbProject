@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Dtos.ReservationDtos
 @model UpdateReservationDto
 @{
-    ViewData["Title"] = "Rezervasyonu Düzenle";
+    ViewData["Title"] = Localizer["Rezervasyonu Düzenle"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     var detail = ViewData[ReservationController.DetailViewDataKey] as ResultReservationDto;
@@ -13,10 +13,10 @@
 
 <section class="page-head">
     <div>
-        <h1>Rezervasyonu Düzenle</h1>
+        <h1>@Localizer["Rezervasyonu Düzenle"]</h1>
         <p>
-            <b>@(detail?.HouseDisplayTitle ?? "Silinmiş konaklama")</b> ·
-            @(detail?.CustomerFullName ?? "Silinmiş müşteri")
+            <b>@(detail?.HouseDisplayTitle ?? Localizer["Silinmiş konaklama"].Value)</b> ·
+            @(detail?.CustomerFullName ?? Localizer["Silinmiş müşteri"].Value)
             @if (detail is not null)
             {
                 <span class="badge @ReservationLabels.StatusBadge(detail.Status)">@ReservationLabels.Status(detail.Status)</span>
@@ -24,7 +24,7 @@
         </p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="ReservationList">← Rezervasyon Listesi</a>
+        <a class="cc-cancel" asp-action="ReservationList">@Localizer["← Rezervasyon Listesi"]</a>
     </div>
 </section>
 
@@ -35,8 +35,8 @@
         <input type="hidden" asp-for="ReservationId" />
 
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="reservationFormTitle">Tarih ve Misafir</h2>
-            <span class="meta">Gecelik fiyat rezervasyon anındaki değerde sabit: <b>@PriceFormat.Euro(nightlyPrice)</b></span>
+            <h2 id="reservationFormTitle">@Localizer["Tarih ve Misafir"]</h2>
+            <span class="meta">@Localizer["Gecelik fiyat rezervasyon anındaki değerde sabit:"] <b>@PriceFormat.Euro(nightlyPrice)</b></span>
         </div>
 
         <div class="cc-body">
@@ -44,32 +44,32 @@
 
             <div class="au-row">
                 <div class="cc-field">
-                    <label asp-for="CheckInDate">Giriş tarihi<span class="req">*</span></label>
+                    <label asp-for="CheckInDate">@Localizer["Giriş tarihi"]<span class="req">*</span></label>
                     <input asp-for="CheckInDate" type="date" class="cc-input" required data-check-in />
                     <span asp-validation-for="CheckInDate" class="cc-err"></span>
                 </div>
 
                 <div class="cc-field">
-                    <label asp-for="CheckOutDate">Çıkış tarihi<span class="req">*</span></label>
+                    <label asp-for="CheckOutDate">@Localizer["Çıkış tarihi"]<span class="req">*</span></label>
                     <input asp-for="CheckOutDate" type="date" class="cc-input" required data-check-out />
                     <span asp-validation-for="CheckOutDate" class="cc-err"></span>
                 </div>
             </div>
 
             <div class="cc-field">
-                <label asp-for="GuestCount">Misafir sayısı<span class="req">*</span></label>
+                <label asp-for="GuestCount">@Localizer["Misafir sayısı"]<span class="req">*</span></label>
                 <input asp-for="GuestCount" type="number" class="cc-input" min="1" max="50" required data-guest-count />
                 <span asp-validation-for="GuestCount" class="cc-err"></span>
             </div>
 
-            <small class="cc-hint">Konaklama veya müşteri değişecekse bu rezervasyonu iptal edip yeni rezervasyon oluşturun.</small>
+            <small class="cc-hint">@Localizer["Konaklama veya müşteri değişecekse bu rezervasyonu iptal edip yeni rezervasyon oluşturun."]</small>
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="ReservationList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="ReservationList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Değişiklikleri Kaydet
+                @Localizer["Değişiklikleri Kaydet"]
             </button>
         </div>
     </form>

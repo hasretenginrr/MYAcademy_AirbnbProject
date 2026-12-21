@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.AmenityDtos
 @model List<ResultAmenityDto>
 @{
-    ViewData["Title"] = "Olanaklar";
+    ViewData["Title"] = Localizer["Olanaklar"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
@@ -16,13 +16,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Olanaklar</h1>
-        <p>Konaklamalarda sunulan olanakları (Wi-Fi, klima, otopark vb.) görüntüleyin ve yönetin.</p>
+        <h1>@Localizer["Olanaklar"]</h1>
+        <p>@Localizer["Konaklamalarda sunulan olanakları (Wi-Fi, klima, otopark vb.) görüntüleyin ve yönetin."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-accent" asp-action="CreateAmenity">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Olanak
+            @Localizer["Yeni Olanak"]
         </a>
     </div>
 </section>
@@ -30,8 +30,8 @@
 <!-- ▼▼▼ Olanak tablosu ▼▼▼ -->
 <section class="card" aria-labelledby="amenityTableTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="amenityTableTitle">Tüm Olanaklar <span class="count-chip">@amenities.Count</span></h2>
-        <span class="meta">Kayıt sırasına göre</span>
+        <h2 id="amenityTableTitle">@Localizer["Tüm Olanaklar"] <span class="count-chip">@amenities.Count</span></h2>
+        <span class="meta">@Localizer["Kayıt sırasına göre"]</span>
     </div>
 
     @if (amenities.Any())
@@ -39,9 +39,9 @@
         <div class="ct-tools">
             <label class="ct-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" data-table-search placeholder="Olanak ara…" aria-label="Olanak ara" autocomplete="off" />
+                <input type="search" data-table-search placeholder="@Localizer["Olanak ara…"]" aria-label="@Localizer["Olanak ara"]" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</span>
+            <span class="ct-stats"><b>@activeCount</b> @Localizer["aktif ·"] <b>@passiveCount</b> @Localizer["pasif"]</span>
         </div>
     }
 
@@ -50,9 +50,9 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Olanak</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col" class="t-right">İşlemler</th>
+                    <th scope="col">@Localizer["Olanak"]</th>
+                    <th scope="col">@Localizer["Durum"]</th>
+                    <th scope="col" class="t-right">@Localizer["İşlemler"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -60,7 +60,7 @@
                 {
                     <tr>
                         <td class="ct-empty" colspan="4">
-                            Henüz olanak eklenmemiş. <a asp-action="CreateAmenity">İlk olanağı ekleyin</a>.
+                            @Localizer["Henüz olanak eklenmemiş."] <a asp-action="CreateAmenity">@Localizer["İlk olanağı ekleyin"]</a>.
                         </td>
                     </tr>
                 }
@@ -71,7 +71,7 @@
                         rowNo++;
                         <tr data-search="@($"{item.AmenityName} {item.AmenityNameEn} {item.AmenityNameDe}")">
                             <td class="c-no">@rowNo</td>
-                            <td data-label="Olanak">
+                            <td data-label="@Localizer["Olanak"]">
                                 <div class="ct-district">
                                     <span class="am-icon @(string.IsNullOrWhiteSpace(item.Icon) ? "is-empty" : "")">@(string.IsNullOrWhiteSpace(item.Icon) ? "—" : item.Icon)</span>
                                     <div>
@@ -84,28 +84,28 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="c-status" data-label="Durum">
+                            <td class="c-status" data-label="@Localizer["Durum"]">
                                 @if (item.IsActive)
                                 {
-                                    <span class="badge b-ok">Aktif</span>
+                                    <span class="badge b-ok">@Localizer["Aktif"]</span>
                                 }
                                 else
                                 {
-                                    <span class="badge b-done">Pasif</span>
+                                    <span class="badge b-done">@Localizer["Pasif"]</span>
                                 }
                             </td>
                             <td class="c-act">
                                 <div class="ct-actions">
                                     <a class="ct-btn" asp-action="UpdateAmenity" asp-route-id="@item.AmenityId">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
-                                        Düzenle
+                                        @Localizer["Düzenle"]
                                     </a>
                                     <form asp-action="DeleteAmenity" method="post" style="margin:0"
-                                          data-confirm="@($"\"{item.AmenityName}\" olanağı silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                                          data-confirm="@Localizer.GetString("\"{0}\" olanağı silinecek. Bu işlem geri alınamaz. Devam edilsin mi?", item.AmenityName).Value">
                                         <input type="hidden" name="id" value="@item.AmenityId" />
                                         <button type="submit" class="ct-btn is-danger">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
-                                            Sil
+                                            @Localizer["Sil"]
                                         </button>
                                     </form>
                                 </div>
@@ -113,14 +113,14 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="4">Aramanızla eşleşen olanak bulunamadı.</td>
+                        <td class="ct-empty" colspan="4">@Localizer["Aramanızla eşleşen olanak bulunamadı."]</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 
-    <div class="ct-foot">Toplam <b>@amenities.Count</b> olanak</div>
+    <div class="ct-foot">@Localizer["Toplam"] <b>@amenities.Count</b> @Localizer["olanak"]</div>
 </section>
 
 <script src="~/js/admin-list.js" asp-append-version="true"></script>

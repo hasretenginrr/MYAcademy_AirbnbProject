@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Enums
 @model List<ResultAppUserDto>
 @{
-    ViewData["Title"] = "Müşteriler";
+    ViewData["Title"] = Localizer["Müşteriler"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
@@ -22,13 +22,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Müşteriler</h1>
-        <p>Müşteri kayıtlarını görüntüleyin ve yönetin.</p>
+        <h1>@Localizer["Müşteriler"]</h1>
+        <p>@Localizer["Müşteri kayıtlarını görüntüleyin ve yönetin."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-accent" asp-action="CreateAppUser">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Müşteri
+            @Localizer["Yeni Müşteri"]
         </a>
     </div>
 </section>
@@ -36,8 +36,8 @@
 <!-- ▼▼▼ Müşteri tablosu ▼▼▼ -->
 <section class="card" aria-labelledby="userTableTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="userTableTitle">Tüm Müşteriler <span class="count-chip">@users.Count</span></h2>
-        <span class="meta">Kayıt sırasına göre</span>
+        <h2 id="userTableTitle">@Localizer["Tüm Müşteriler"] <span class="count-chip">@users.Count</span></h2>
+        <span class="meta">@Localizer["Kayıt sırasına göre"]</span>
     </div>
 
     @if (users.Any())
@@ -45,9 +45,9 @@
         <div class="ct-tools">
             <label class="ct-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" data-table-search placeholder="Ad, e-posta, telefon veya ülke ara…" aria-label="Müşteri ara" autocomplete="off" />
+                <input type="search" data-table-search placeholder="@Localizer["Ad, e-posta, telefon veya ülke ara…"]" aria-label="@Localizer["Müşteri ara"]" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif · <b>@vipCount</b> VIP</span>
+            <span class="ct-stats"><b>@activeCount</b> @Localizer["aktif ·"] <b>@passiveCount</b> @Localizer["pasif ·"] <b>@vipCount</b> VIP</span>
         </div>
     }
 
@@ -56,13 +56,13 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Müşteri</th>
-                    <th scope="col">Telefon · Ülke</th>
-                    <th scope="col">Kayıt Tarihi</th>
-                    <th scope="col">Rezervasyon · Harcama</th>
-                    <th scope="col">Son Konaklama</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col" class="t-right">İşlemler</th>
+                    <th scope="col">@Localizer["Müşteri"]</th>
+                    <th scope="col">@Localizer["Telefon · Ülke"]</th>
+                    <th scope="col">@Localizer["Kayıt Tarihi"]</th>
+                    <th scope="col">@Localizer["Rezervasyon · Harcama"]</th>
+                    <th scope="col">@Localizer["Son Konaklama"]</th>
+                    <th scope="col">@Localizer["Durum"]</th>
+                    <th scope="col" class="t-right">@Localizer["İşlemler"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -70,7 +70,7 @@
                 {
                     <tr>
                         <td class="ct-empty" colspan="8">
-                            Henüz müşteri eklenmemiş. <a asp-action="CreateAppUser">İlk müşteriyi ekleyin</a>.
+                            @Localizer["Henüz müşteri eklenmemiş."] <a asp-action="CreateAppUser">@Localizer["İlk müşteriyi ekleyin"]</a>.
                         </td>
                     </tr>
                 }
@@ -82,7 +82,7 @@
                         var fullName = $"{item.FirstName} {item.LastName}".Trim();
                         <tr data-search="@($"{fullName} {item.Email} {item.PhoneNumber} {item.Country} {CustomerLabels.Segment(item.Segment)}")">
                             <td class="c-no">@rowNo</td>
-                            <td class="c-district" data-label="Müşteri">
+                            <td class="c-district" data-label="@Localizer["Müşteri"]">
                                 <div class="ct-district">
                                     <span class="au-avatar" aria-hidden="true">@Initials(item)</span>
                                     <div style="min-width:0">
@@ -91,39 +91,39 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="c-desc" data-label="Telefon · Ülke">
+                            <td class="c-desc" data-label="@Localizer["Telefon · Ülke"]">
                                 @(string.IsNullOrWhiteSpace(item.PhoneNumber) ? "—" : item.PhoneNumber)
                                 <small class="au-sub">@(string.IsNullOrWhiteSpace(item.Country) ? "—" : item.Country)</small>
                             </td>
-                            <td class="c-desc" data-label="Kayıt Tarihi">@item.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
-                            <td class="c-desc" data-label="Rezervasyon · Harcama">
+                            <td class="c-desc" data-label="@Localizer["Kayıt Tarihi"]">@item.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                            <td class="c-desc" data-label="@Localizer["Rezervasyon · Harcama"]">
                                 <b>@PriceFormat.Euro(item.TotalSpend)</b>
-                                <small class="au-sub">@item.ReservationCount rezervasyon · @item.CompletedStayCount konaklama</small>
+                                <small class="au-sub">@Localizer["{0} rezervasyon · {1} konaklama", item.ReservationCount, item.CompletedStayCount]</small>
                             </td>
-                            <td class="c-desc" data-label="Son Konaklama">@(item.LastStayDate?.ToString("dd.MM.yyyy") ?? "—")</td>
-                            <td class="c-status" data-label="Durum">
-                                <span class="badge @CustomerLabels.SegmentBadge(item.Segment)" title="VIP: en az @PriceFormat.Euro(CustomerSegmentRules.VipMinTotalSpend) harcama veya @CustomerSegmentRules.VipMinCompletedStays tamamlanmış konaklama">@CustomerLabels.Segment(item.Segment)</span>
+                            <td class="c-desc" data-label="@Localizer["Son Konaklama"]">@(item.LastStayDate?.ToString("dd.MM.yyyy") ?? "—")</td>
+                            <td class="c-status" data-label="@Localizer["Durum"]">
+                                <span class="badge @CustomerLabels.SegmentBadge(item.Segment)" title="@Localizer["VIP: en az {0} harcama veya {1} tamamlanmış konaklama", PriceFormat.Euro(CustomerSegmentRules.VipMinTotalSpend), CustomerSegmentRules.VipMinCompletedStays]">@CustomerLabels.Segment(item.Segment)</span>
                                 @if (item.IsActive)
                                 {
-                                    <span class="badge b-ok">Aktif</span>
+                                    <span class="badge b-ok">@Localizer["Aktif"]</span>
                                 }
                                 else
                                 {
-                                    <span class="badge b-done">Pasif</span>
+                                    <span class="badge b-done">@Localizer["Pasif"]</span>
                                 }
                             </td>
                             <td class="c-act">
                                 <div class="ct-actions">
                                     <a class="ct-btn" asp-action="UpdateAppUser" asp-route-id="@item.AppUserId">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
-                                        Düzenle
+                                        @Localizer["Düzenle"]
                                     </a>
                                     <form asp-action="DeleteAppUser" method="post" style="margin:0"
-                                          data-confirm="@($"\"{fullName}\" adlı müşteri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                                          data-confirm="@Localizer.GetString("\"{0}\" adlı müşteri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?", fullName).Value">
                                         <input type="hidden" name="id" value="@item.AppUserId" />
                                         <button type="submit" class="ct-btn is-danger">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
-                                            Sil
+                                            @Localizer["Sil"]
                                         </button>
                                     </form>
                                 </div>
@@ -131,14 +131,14 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="8">Aramanızla eşleşen müşteri bulunamadı.</td>
+                        <td class="ct-empty" colspan="8">@Localizer["Aramanızla eşleşen müşteri bulunamadı."]</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 
-    <div class="ct-foot">Toplam <b>@users.Count</b> müşteri</div>
+    <div class="ct-foot">@Localizer["Toplam"] <b>@users.Count</b> @Localizer["müşteri"]</div>
 </section>
 
 <script src="~/js/admin-list.js" asp-append-version="true"></script>

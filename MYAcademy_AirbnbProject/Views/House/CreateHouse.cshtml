@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.HouseDtos
 @model CreateHouseDto
 @{
-    ViewData["Title"] = "Yeni Konaklama";
+    ViewData["Title"] = Localizer["Yeni Konaklama"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
@@ -10,11 +10,11 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Konaklama</h1>
-        <p>Sitede listelenecek yeni bir konaklama ekleyin. Metinleri Türkçe girmeniz yeterli.</p>
+        <h1>@Localizer["Yeni Konaklama"]</h1>
+        <p>@Localizer["Sitede listelenecek yeni bir konaklama ekleyin. Metinleri Türkçe girmeniz yeterli."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="HouseList">← Konaklama Listesi</a>
+        <a class="cc-cancel" asp-action="HouseList">@Localizer["← Konaklama Listesi"]</a>
     </div>
 </section>
 
@@ -23,23 +23,23 @@
     <!-- ▼▼▼ Form ▼▼▼ -->
     <form class="card" id="houseForm" asp-action="CreateHouse" method="post" aria-labelledby="houseFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="houseFormTitle">Konaklama Bilgileri</h2>
-            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+            <h2 id="houseFormTitle">@Localizer["Konaklama Bilgileri"]</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> @Localizer["zorunlu alan"]</span>
         </div>
 
         <partial name="_HouseFormFields" model="Model" />
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="HouseList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="HouseList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Konaklamayı Kaydet
+                @Localizer["Konaklamayı Kaydet"]
             </button>
         </div>
     </form>
 
     <!-- ▼▼▼ Canlı önizleme ▼▼▼ -->
-    <aside class="cc-preview" aria-label="Önizleme">
+    <aside class="cc-preview" aria-label="@Localizer["Önizleme"]">
         <partial name="_HousePreview" />
     </aside>
 </div>

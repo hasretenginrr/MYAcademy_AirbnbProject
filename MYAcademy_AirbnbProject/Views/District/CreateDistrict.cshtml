@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.DistrictDtos
 @model CreateDistrictDto
 @{
-    ViewData["Title"] = "Yeni Bölge";
+    ViewData["Title"] = Localizer["Yeni Bölge"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
@@ -10,11 +10,11 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Bölge</h1>
-        <p>Konaklamaların listeleneceği yeni bir bölge ekleyin.</p>
+        <h1>@Localizer["Yeni Bölge"]</h1>
+        <p>@Localizer["Konaklamaların listeleneceği yeni bir bölge ekleyin."]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="DistrictList">← Bölge Listesi</a>
+        <a class="cc-cancel" asp-action="DistrictList">@Localizer["← Bölge Listesi"]</a>
     </div>
 </section>
 
@@ -23,109 +23,109 @@
     <!-- ▼▼▼ Form ▼▼▼ -->
     <form class="card" id="districtForm" asp-action="CreateDistrict" method="post" aria-labelledby="districtFormTitle">
         <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <h2 id="districtFormTitle">Bölge Bilgileri</h2>
-            <span class="meta"><span style="color:var(--danger)">*</span> zorunlu alan</span>
+            <h2 id="districtFormTitle">@Localizer["Bölge Bilgileri"]</h2>
+            <span class="meta"><span style="color:var(--danger)">*</span> @Localizer["zorunlu alan"]</span>
         </div>
 
         <div class="cc-body">
             <div asp-validation-summary="ModelOnly" class="cc-err"></div>
 
             <div class="cc-field">
-                <label asp-for="DistrictName">Bölge Adı (Türkçe)<span class="req">*</span></label>
-                <input asp-for="DistrictName" class="cc-input" placeholder="Örn. Mitte" maxlength="60" required autocomplete="off" />
+                <label asp-for="DistrictName">@Localizer["Bölge Adı (Türkçe)"]<span class="req">*</span></label>
+                <input asp-for="DistrictName" class="cc-input" placeholder="@Localizer["Örn. Mitte"]" maxlength="60" required autocomplete="off" />
                 <span asp-validation-for="DistrictName" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="DistrictNameEn">Bölge Adı (İngilizce)</label>
-                <input asp-for="DistrictNameEn" class="cc-input" placeholder="Ex. Mitte" maxlength="60" autocomplete="off" />
-                <div class="cc-hint"><span>Boş bırakılırsa İngilizce arayüzde Türkçe ad gösterilir.</span></div>
+                <label asp-for="DistrictNameEn">@Localizer["Bölge Adı (İngilizce)"]</label>
+                <input asp-for="DistrictNameEn" class="cc-input" placeholder="@Localizer["Ex. Mitte"]" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>@Localizer["Boş bırakılırsa İngilizce arayüzde Türkçe ad gösterilir."]</span></div>
                 <span asp-validation-for="DistrictNameEn" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="DistrictNameDe">Bölge Adı (Almanca)</label>
-                <input asp-for="DistrictNameDe" class="cc-input" placeholder="z. B. Mitte" maxlength="60" autocomplete="off" />
-                <div class="cc-hint"><span>Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir.</span></div>
+                <label asp-for="DistrictNameDe">@Localizer["Bölge Adı (Almanca)"]</label>
+                <input asp-for="DistrictNameDe" class="cc-input" placeholder="@Localizer["z. B. Mitte"]" maxlength="60" autocomplete="off" />
+                <div class="cc-hint"><span>@Localizer["Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir."]</span></div>
                 <span asp-validation-for="DistrictNameDe" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="Description">Açıklama (Türkçe)</label>
-                <textarea asp-for="Description" class="cc-input" rows="4" maxlength="500" placeholder="Bölgeyi misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…"></textarea>
+                <label asp-for="Description">@Localizer["Açıklama (Türkçe)"]</label>
+                <textarea asp-for="Description" class="cc-input" rows="4" maxlength="500" placeholder="@Localizer["Bölgeyi misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…"]"></textarea>
                 <div class="cc-hint">
-                    <span>Bölge sayfasında ve kartlarda gösterilir.</span>
+                    <span>@Localizer["Bölge sayfasında ve kartlarda gösterilir."]</span>
                     <span><span id="descCount">0</span>/500</span>
                 </div>
                 <span asp-validation-for="Description" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="DescriptionEn">Açıklama (İngilizce)</label>
-                <textarea asp-for="DescriptionEn" class="cc-input" rows="4" maxlength="500" placeholder="Short introduction for English-speaking guests…"></textarea>
+                <label asp-for="DescriptionEn">@Localizer["Açıklama (İngilizce)"]</label>
+                <textarea asp-for="DescriptionEn" class="cc-input" rows="4" maxlength="500" placeholder="@Localizer["Short introduction for English-speaking guests…"]"></textarea>
                 <span asp-validation-for="DescriptionEn" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="DescriptionDe">Açıklama (Almanca)</label>
-                <textarea asp-for="DescriptionDe" class="cc-input" rows="4" maxlength="500" placeholder="Kurze Vorstellung für deutschsprachige Gäste…"></textarea>
+                <label asp-for="DescriptionDe">@Localizer["Açıklama (Almanca)"]</label>
+                <textarea asp-for="DescriptionDe" class="cc-input" rows="4" maxlength="500" placeholder="@Localizer["Kurze Vorstellung für deutschsprachige Gäste…"]"></textarea>
                 <span asp-validation-for="DescriptionDe" class="cc-err"></span>
             </div>
 
             <div class="cc-field">
-                <label asp-for="ImageUrl">Kapak Görseli URL</label>
+                <label asp-for="ImageUrl">@Localizer["Kapak Görseli URL"]</label>
                 <div class="cc-input-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
                     <input asp-for="ImageUrl" type="url" class="cc-input" placeholder="https://…/kesan.jpg" maxlength="500" autocomplete="off" />
                 </div>
                 <div class="cc-hint">
-                    <span>Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür.</span>
+                    <span>@Localizer["Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür."]</span>
                 </div>
                 <span asp-validation-for="ImageUrl" class="cc-err"></span>
             </div>
 
             <label class="cc-switch" for="IsActive">
                 <span>
-                    <b>Yayında</b>
-                    <small>Kapalıysa bölge sitede listelenmez, sadece panelde görünür.</small>
+                    <b>@Localizer["Yayında"]</b>
+                    <small>@Localizer["Kapalıysa bölge sitede listelenmez, sadece panelde görünür."]</small>
                 </span>
                 <input asp-for="IsActive" type="checkbox" role="switch" />
             </label>
 
             <label class="cc-switch" for="IsFeatured">
                 <span>
-                    <b>Öne Çıkan</b>
-                    <small>Açıksa bölge ana sayfadaki öne çıkan bölgeler alanında gösterilir.</small>
+                    <b>@Localizer["Öne Çıkan"]</b>
+                    <small>@Localizer["Açıksa bölge ana sayfadaki öne çıkan bölgeler alanında gösterilir."]</small>
                 </span>
                 <input asp-for="IsFeatured" type="checkbox" role="switch" />
             </label>
         </div>
 
         <div class="cc-foot">
-            <a class="cc-cancel" asp-action="DistrictList">Vazgeç</a>
+            <a class="cc-cancel" asp-action="DistrictList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Bölgeyi Kaydet
+                @Localizer["Bölgeyi Kaydet"]
             </button>
         </div>
     </form>
 
     <!-- ▼▼▼ Canlı önizleme ▼▼▼ -->
-    <aside class="cc-preview" aria-label="Önizleme">
+    <aside class="cc-preview" aria-label="@Localizer["Önizleme"]">
         <div>
-            <div class="cc-pv-label">Önizleme</div>
+            <div class="cc-pv-label">@Localizer["Önizleme"]</div>
             <div class="card cc-pv-card">
                 <div class="cc-pv-img" id="pvImgWrap">
                     <img id="pvImg" alt="" />
                     <div class="cc-pv-empty">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M20.5 15.5l-4.5-4.5-8 8.5" /></svg>
-                        <span id="pvImgText">Görsel URL'si girildiğinde burada görünür</span>
+                        <span id="pvImgText">@Localizer["Görsel URL'si girildiğinde burada görünür"]</span>
                     </div>
                     <span class="cc-pv-status" id="pvStatus"></span>
                 </div>
                 <div class="cc-pv-body">
-                    <h3 id="pvName">Bölge adı</h3>
-                    <p class="cc-pv-desc" id="pvDesc">Açıklama burada görünecek.</p>
+                    <h3 id="pvName">@Localizer["Bölge adı"]</h3>
+                    <p class="cc-pv-desc" id="pvDesc">@Localizer["Açıklama burada görünecek."]</p>
                 </div>
             </div>
         </div>

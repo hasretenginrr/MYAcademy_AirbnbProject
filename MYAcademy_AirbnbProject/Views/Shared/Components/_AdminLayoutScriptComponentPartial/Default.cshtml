@@ -37,7 +37,7 @@
         function setCollapsed(collapsed, persist) {
             document.body.classList.toggle("sb-collapsed", collapsed);
             toggle.setAttribute("aria-expanded", String(!collapsed));
-            toggle.setAttribute("aria-label", collapsed ? "Menüyü genişlet" : "Menüyü daralt");
+            toggle.setAttribute("aria-label", collapsed ? T("Menüyü genişlet") : T("Menüyü daralt"));
             if (persist) { try { localStorage.setItem(SB_KEY, collapsed ? "1" : "0"); } catch (e) { } }
         }
 
@@ -46,7 +46,7 @@
             document.body.classList.toggle("no-scroll", open);
             if (backdrop) backdrop.classList.toggle("is-visible", open);
             toggle.setAttribute("aria-expanded", String(open));
-            toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+            toggle.setAttribute("aria-label", open ? T("Menüyü kapat") : T("Menüyü aç"));
         }
 
         // Başlangıç: kayıtlı tercih yoksa dar ekranlarda daraltılmış başla
@@ -70,7 +70,7 @@
         document.querySelectorAll("[data-soon]").forEach(function (el) {
             el.addEventListener("click", function (e) {
                 e.preventDefault();
-                toast((el.getAttribute("title") || "Bu bölüm") + " ekranı henüz hazırlanmadı.");
+                toast(T("{0} ekranı henüz hazırlanmadı.", el.getAttribute("title") || T("Bu bölüm")));
                 if (isMobile()) setDrawer(false);
             });
         });

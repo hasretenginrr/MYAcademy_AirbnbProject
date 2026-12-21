@@ -1,0 +1,37 @@
+@using System.Globalization
+@*
+    Admin JavaScript dosyalarının kullandığı metinler: seçili dile çevrilmiş halde window.STAYORA_T sözlüğüne yazılır.
+    JS'te T("Türkçe metin", arg0, arg1) çağrılır; sözlükte yoksa Türkçe metin döner, {0}/{1} yer tutucuları doldurulur.
+    Yeni bir JS metni eklenince buraya da eklenmelidir.
+*@
+@{
+    var keys = new[]
+    {
+        "Aktif", "Pasif", "Yayında", "Taslak", "Öne çıkan",
+        "Olanak adı", "Ad Soyad", "E-posta", "Ülke", "Bölge adı", "Açıklama burada görünecek.",
+        "Kategori adı", "Açıklama eklenmedi", "Kategori misafirlere gösterilir.", "Kategori kaydedilir ancak misafirlere gösterilmez.",
+        "Kategori adı zorunludur.", "Lütfen bir ikon seçin.", "Kaydediliyor…",
+        "Görsel URL'si girildiğinde burada görünür", "Geçerli bir http(s) adresi girin", "Yükleniyor…",
+        "Görsel yüklenemedi, adresi kontrol edin", "({0} seçili)", "Kapak görseli burada görünür",
+        "Konaklama başlığı", "Kategori · Bölge",
+        "Çıkış tarihi giriş tarihinden sonra olmalı.", "Bu konaklama en fazla {0} misafir alabilir.", "{0} gece",
+        "Bugün %{0}", "Gelir", "Doluluk", "bugün", "%{0} dolu",
+        "Analiz ediliyor…", "Analiz isteği gönderilemedi. Sayfayı yenileyip tekrar deneyin.",
+        "Menüyü genişlet", "Menüyü daralt", "Menüyü kapat", "Menüyü aç", "Bu bölüm", "{0} ekranı henüz hazırlanmadı.",
+        "Bu değerlendirme kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
+        "Daha az göster", "Devamını oku",
+        "En yeni yorumlar üstte", "En eski yorumlar üstte", "En yüksek puanlı yorumlar üstte", "En düşük puanlı yorumlar üstte",
+        "{0} yorum gösteriliyor"
+    };
+    var dictionary = keys.Distinct().ToDictionary(k => k, k => Localizer[k].Value);
+    var culture = CultureInfo.CurrentUICulture.Name;
+}
+<script>
+    window.STAYORA_LOCALE = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(culture));
+    window.STAYORA_T = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dictionary));
+    window.T = function (text) {
+        var value = Object.prototype.hasOwnProperty.call(window.STAYORA_T, text) ? window.STAYORA_T[text] : text;
+        for (var i = 1; i < arguments.length; i++) value = value.split("{" + (i - 1) + "}").join(String(arguments[i]));
+        return value;
+    };
+</script>

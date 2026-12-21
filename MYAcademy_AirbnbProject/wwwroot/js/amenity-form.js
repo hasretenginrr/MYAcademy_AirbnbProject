@@ -15,7 +15,7 @@
     }
 
     function sync() {
-        setText($("pvName"), nameIn.value, "Olanak adı");
+        setText($("pvName"), nameIn.value, T("Olanak adı"));
         setText($("pvNameEn"), nameEnIn.value, "English name");
 
         var icon = (iconIn.value || "").trim();
@@ -24,8 +24,8 @@
         pvIcon.classList.toggle("is-empty", !icon);
 
         $("pvStatus").innerHTML = activeIn.checked
-            ? '<span class="badge b-ok">Aktif</span>'
-            : '<span class="badge b-done">Pasif</span>';
+            ? '<span class="badge b-ok">' + T("Aktif") + '</span>'
+            : '<span class="badge b-done">' + T("Pasif") + '</span>';
     }
 
     [nameIn, nameEnIn, iconIn].forEach(function (el) { el.addEventListener("input", sync); });

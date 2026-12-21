@@ -1,7 +1,7 @@
 @using MYAcademy_AirbnbProject.Dtos.HouseDtos
 @model List<ResultHouseDto>
 @{
-    ViewData["Title"] = "Konaklamalar";
+    ViewData["Title"] = Localizer["Konaklamalar"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
@@ -17,13 +17,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Konaklamalar</h1>
-        <p>Konaklamaları ekleyin, yayınlayın ve vitrinde öne çıkarın.</p>
+        <h1>@Localizer["Konaklamalar"]</h1>
+        <p>@Localizer["Konaklamaları ekleyin, yayınlayın ve vitrinde öne çıkarın."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-accent" asp-action="CreateHouse">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Konaklama
+            @Localizer["Yeni Konaklama"]
         </a>
     </div>
 </section>
@@ -31,8 +31,8 @@
 <!-- ▼▼▼ Konaklama tablosu ▼▼▼ -->
 <section class="card" aria-labelledby="houseTableTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="houseTableTitle">Tüm Konaklamalar <span class="count-chip">@houses.Count</span></h2>
-        <span class="meta">En yeni kayıt üstte</span>
+        <h2 id="houseTableTitle">@Localizer["Tüm Konaklamalar"] <span class="count-chip">@houses.Count</span></h2>
+        <span class="meta">@Localizer["En yeni kayıt üstte"]</span>
     </div>
 
     @if (houses.Any())
@@ -40,9 +40,9 @@
         <div class="ct-tools">
             <label class="ct-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" data-table-search placeholder="Başlık, kategori, bölge veya adres ara…" aria-label="Konaklama ara" autocomplete="off" />
+                <input type="search" data-table-search placeholder="@Localizer["Başlık, kategori, bölge veya adres ara…"]" aria-label="@Localizer["Konaklama ara"]" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@publishedCount</b> yayında · <b>@draftCount</b> taslak · <b>@featuredCount</b> öne çıkan</span>
+            <span class="ct-stats"><b>@publishedCount</b> @Localizer["yayında ·"] <b>@draftCount</b> @Localizer["taslak ·"] <b>@featuredCount</b> @Localizer["öne çıkan"]</span>
         </div>
     }
 
@@ -51,11 +51,11 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Konaklama</th>
-                    <th scope="col">Kategori · Bölge</th>
-                    <th scope="col">Fiyat · Kapasite</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col" class="t-right">İşlemler</th>
+                    <th scope="col">@Localizer["Konaklama"]</th>
+                    <th scope="col">@Localizer["Kategori · Bölge"]</th>
+                    <th scope="col">@Localizer["Fiyat · Kapasite"]</th>
+                    <th scope="col">@Localizer["Durum"]</th>
+                    <th scope="col" class="t-right">@Localizer["İşlemler"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -63,7 +63,7 @@
                 {
                     <tr>
                         <td class="ct-empty" colspan="6">
-                            Henüz konaklama eklenmemiş. <a asp-action="CreateHouse">İlk konaklamayı ekleyin</a>.
+                            @Localizer["Henüz konaklama eklenmemiş."] <a asp-action="CreateHouse">@Localizer["İlk konaklamayı ekleyin"]</a>.
                         </td>
                     </tr>
                 }
@@ -74,7 +74,7 @@
                         rowNo++;
                         <tr data-search="@($"{item.Title} {item.TitleEn} {item.TitleDe} {item.CategoryDisplayName} {item.DistrictDisplayName} {item.Address}")">
                             <td class="c-no">@rowNo</td>
-                            <td class="c-district" data-label="Konaklama">
+                            <td class="c-district" data-label="@Localizer["Konaklama"]">
                                 <div class="ct-district">
                                     <span class="ct-thumb">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5" /></svg>
@@ -89,51 +89,51 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="c-desc" data-label="Kategori · Bölge">
+                            <td class="c-desc" data-label="@Localizer["Kategori · Bölge"]">
                                 @* Silinmiş/geçersiz referans hata vermez, uyarı olarak görünür *@
-                                <span class="@(item.CategoryDisplayName is null ? "hs-missing" : "")">@(item.CategoryDisplayName ?? "Kategori bulunamadı")</span>
-                                <small class="au-sub @(item.DistrictDisplayName is null ? "hs-missing" : "")">@(item.DistrictDisplayName ?? "Bölge bulunamadı")</small>
+                                <span class="@(item.CategoryDisplayName is null ? "hs-missing" : "")">@(item.CategoryDisplayName ?? Localizer["Kategori bulunamadı"].Value)</span>
+                                <small class="au-sub @(item.DistrictDisplayName is null ? "hs-missing" : "")">@(item.DistrictDisplayName ?? Localizer["Bölge bulunamadı"].Value)</small>
                             </td>
-                            <td class="c-desc" data-label="Fiyat · Kapasite">
-                                <b>@PriceFormat.Euro(item.PricePerNight)</b><span style="color:var(--muted)"> / gece</span>
-                                <small class="au-sub">@item.GuestCapacity kişi · @item.BedroomCount oda · @item.SquareMeters m²</small>
+                            <td class="c-desc" data-label="@Localizer["Fiyat · Kapasite"]">
+                                <b>@PriceFormat.Euro(item.PricePerNight)</b><span style="color:var(--muted)"> @Localizer["/ gece"]</span>
+                                <small class="au-sub">@Localizer["{0} kişi · {1} oda · {2} m²", item.GuestCapacity, item.BedroomCount, item.SquareMeters]</small>
                             </td>
-                            <td class="c-status" data-label="Durum">
+                            <td class="c-status" data-label="@Localizer["Durum"]">
                                 @if (item.IsPublished)
                                 {
-                                    <span class="badge b-ok">Yayında</span>
+                                    <span class="badge b-ok">@Localizer["Yayında"]</span>
                                 }
                                 else
                                 {
-                                    <span class="badge b-done">Taslak</span>
+                                    <span class="badge b-done">@Localizer["Taslak"]</span>
                                 }
                                 @if (item.IsFeatured)
                                 {
-                                    <span class="badge b-wait">Öne çıkan</span>
+                                    <span class="badge b-wait">@Localizer["Öne çıkan"]</span>
                                 }
                             </td>
                             <td class="c-act">
                                 <div class="ct-actions">
                                     <form asp-action="TogglePublished" method="post" style="margin:0">
                                         <input type="hidden" name="id" value="@item.HouseId" />
-                                        <button type="submit" class="ct-btn" title="@(item.IsPublished ? "Yayından kaldır (taslağa al)" : "Yayınla")">
-                                            @(item.IsPublished ? "Yayından Kaldır" : "Yayınla")
+                                        <button type="submit" class="ct-btn" title="@(item.IsPublished ? Localizer["Yayından kaldır (taslağa al)"] : Localizer["Yayınla"])">
+                                            @(item.IsPublished ? Localizer["Yayından Kaldır"] : Localizer["Yayınla"])
                                         </button>
                                     </form>
                                     <form asp-action="ToggleFeatured" method="post" style="margin:0">
                                         <input type="hidden" name="id" value="@item.HouseId" />
-                                        <button type="submit" class="ct-btn" title="@(item.IsFeatured ? "Vitrinden çıkar" : "Vitrinde öne çıkar")" aria-pressed="@(item.IsFeatured ? "true" : "false")">
+                                        <button type="submit" class="ct-btn" title="@(item.IsFeatured ? Localizer["Vitrinden çıkar"] : Localizer["Vitrinde öne çıkar"])" aria-pressed="@(item.IsFeatured ? "true" : "false")">
                                             @(item.IsFeatured ? "★" : "☆")
                                         </button>
                                     </form>
                                     <a class="ct-btn" asp-action="UpdateHouse" asp-route-id="@item.HouseId">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
-                                        Düzenle
+                                        @Localizer["Düzenle"]
                                     </a>
                                     <form asp-action="DeleteHouse" method="post" style="margin:0"
-                                          data-confirm="@($"\"{item.Title}\" konaklaması silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                                          data-confirm="@Localizer.GetString("\"{0}\" konaklaması silinecek. Bu işlem geri alınamaz. Devam edilsin mi?", item.Title).Value">
                                         <input type="hidden" name="id" value="@item.HouseId" />
-                                        <button type="submit" class="ct-btn is-danger" aria-label="Sil">
+                                        <button type="submit" class="ct-btn is-danger" aria-label="@Localizer["Sil"]">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
                                         </button>
                                     </form>
@@ -142,14 +142,14 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="6">Aramanızla eşleşen konaklama bulunamadı.</td>
+                        <td class="ct-empty" colspan="6">@Localizer["Aramanızla eşleşen konaklama bulunamadı."]</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 
-    <div class="ct-foot">Toplam <b>@houses.Count</b> konaklama</div>
+    <div class="ct-foot">@Localizer["Toplam"] <b>@houses.Count</b> @Localizer["konaklama"]</div>
 </section>
 
 <script src="~/js/admin-list.js" asp-append-version="true"></script>

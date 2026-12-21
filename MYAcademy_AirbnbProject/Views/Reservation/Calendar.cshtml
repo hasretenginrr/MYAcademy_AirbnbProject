@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Enums
 @model ReservationCalendarDto
 @{
-    ViewData["Title"] = "Takvim";
+    ViewData["Title"] = Localizer["Takvim"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     var today = DateTime.Today;
@@ -15,43 +15,43 @@
 
 <section class="page-head">
     <div>
-        <h1>Takvim</h1>
-        <p>@ReservationLabels.Date(Model.StartDate) – @ReservationLabels.Date(endDate) arası konaklama doluluğu.</p>
+        <h1>@Localizer["Takvim"]</h1>
+        <p>@Localizer["{0} – {1} arası konaklama doluluğu.", ReservationLabels.Date(Model.StartDate), ReservationLabels.Date(endDate)]</p>
     </div>
     <div class="page-actions">
-        <a class="cc-cancel" asp-action="ReservationList">← Rezervasyon Listesi</a>
+        <a class="cc-cancel" asp-action="ReservationList">@Localizer["← Rezervasyon Listesi"]</a>
         <a class="btn btn-accent" asp-action="CreateReservation">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Rezervasyon
+            @Localizer["Yeni Rezervasyon"]
         </a>
     </div>
 </section>
 
 <section class="card" aria-labelledby="calendarTitle">
     <div class="card-head rc-head">
-        <h2 id="calendarTitle">Haftalık Görünüm <span class="count-chip">@Model.Rows.Count</span></h2>
-        <nav class="rc-nav" aria-label="Hafta seçimi">
-            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.PreviousStart)" aria-label="Önceki hafta">‹ Önceki</a>
-            <a class="ct-btn" asp-action="Calendar">Bugün</a>
-            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.NextStart)" aria-label="Sonraki hafta">Sonraki ›</a>
+        <h2 id="calendarTitle">@Localizer["Haftalık Görünüm"] <span class="count-chip">@Model.Rows.Count</span></h2>
+        <nav class="rc-nav" aria-label="@Localizer["Hafta seçimi"]">
+            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.PreviousStart)" aria-label="@Localizer["Önceki hafta"]">@Localizer["‹ Önceki"]</a>
+            <a class="ct-btn" asp-action="Calendar">@Localizer["Bugün"]</a>
+            <a class="ct-btn" asp-action="Calendar" asp-route-start="@IsoDate(Model.NextStart)" aria-label="@Localizer["Sonraki hafta"]">@Localizer["Sonraki ›"]</a>
             <form asp-action="Calendar" method="get" class="rc-jump">
-                <input type="date" name="start" value="@IsoDate(Model.StartDate)" class="cc-input" aria-label="Başlangıç tarihi" onchange="this.form.submit()" />
+                <input type="date" name="start" value="@IsoDate(Model.StartDate)" class="cc-input" aria-label="@Localizer["Başlangıç tarihi"]" onchange="this.form.submit()" />
             </form>
         </nav>
     </div>
 
     <div class="rc-legend">
-        <span class="rc-key rc-pending">Beklemede</span>
-        <span class="rc-key rc-confirmed">Onaylandı</span>
-        <span class="rc-key rc-completed">Tamamlandı</span>
-        <span class="rc-note">İptal edilen rezervasyonlar gösterilmez. Çıkış günü boş sayılır.</span>
+        <span class="rc-key rc-pending">@Localizer["Beklemede"]</span>
+        <span class="rc-key rc-confirmed">@Localizer["Onaylandı"]</span>
+        <span class="rc-key rc-completed">@Localizer["Tamamlandı"]</span>
+        <span class="rc-note">@Localizer["İptal edilen rezervasyonlar gösterilmez. Çıkış günü boş sayılır."]</span>
     </div>
 
     <div class="table-wrap">
         <table class="rc-table">
             <thead>
                 <tr>
-                    <th scope="col" class="rc-house">Konaklama</th>
+                    <th scope="col" class="rc-house">@Localizer["Konaklama"]</th>
                     @foreach (var day in Model.Days)
                     {
                         <th scope="col" class="@(day.Date == today ? "is-today" : "")">
@@ -65,7 +65,7 @@
                 @if (!Model.Rows.Any())
                 {
                     <tr>
-                        <td class="ct-empty" colspan="@(ReservationCalendarDto.DayCount + 1)">Takvimde gösterilecek konaklama yok.</td>
+                        <td class="ct-empty" colspan="@(ReservationCalendarDto.DayCount + 1)">@Localizer["Takvimde gösterilecek konaklama yok."]</td>
                     </tr>
                 }
                 @foreach (var row in Model.Rows)
@@ -75,7 +75,7 @@
                             @row.Title
                             @if (!row.IsPublished)
                             {
-                                <small class="au-sub">Taslak</small>
+                                <small class="au-sub">@Localizer["Taslak"]</small>
                             }
                         </th>
                         @foreach (var segment in row.Segments)
@@ -93,22 +93,22 @@
                                 ReservationStatus.Confirmed => "rc-confirmed",
                                 _ => "rc-completed"
                             };
-                            var tooltip = $"{segment.CustomerFullName ?? "Silinmiş müşteri"} · {segment.GuestCount} misafir · {ReservationLabels.Date(segment.CheckInDate!.Value)} → {ReservationLabels.Date(segment.CheckOutDate!.Value)} · {ReservationLabels.Status(status)}";
+                            var tooltip = $"{segment.CustomerFullName ?? Localizer["Silinmiş müşteri"].Value} · {Localizer.GetString("{0} misafir", segment.GuestCount).Value} · {ReservationLabels.Date(segment.CheckInDate!.Value)} → {ReservationLabels.Date(segment.CheckOutDate!.Value)} · {ReservationLabels.Status(status)}";
 
                             <td colspan="@segment.Span" class="rc-cell">
                                 @if (ReservationStatusRules.IsEditable(status))
                                 {
                                     <a class="rc-bar @cssStatus @(segment.ContinuesBefore ? "cont-before" : "") @(segment.ContinuesAfter ? "cont-after" : "")"
                                        asp-action="UpdateReservation" asp-route-id="@segment.ReservationId" title="@tooltip">
-                                        <b>@(segment.CustomerFullName ?? "Silinmiş müşteri")</b>
-                                        <small>@segment.GuestCount kişi</small>
+                                        <b>@(segment.CustomerFullName ?? Localizer["Silinmiş müşteri"].Value)</b>
+                                        <small>@Localizer["{0} kişi", segment.GuestCount]</small>
                                     </a>
                                 }
                                 else
                                 {
                                     <span class="rc-bar @cssStatus @(segment.ContinuesBefore ? "cont-before" : "") @(segment.ContinuesAfter ? "cont-after" : "")" title="@tooltip">
-                                        <b>@(segment.CustomerFullName ?? "Silinmiş müşteri")</b>
-                                        <small>@segment.GuestCount kişi</small>
+                                        <b>@(segment.CustomerFullName ?? Localizer["Silinmiş müşteri"].Value)</b>
+                                        <small>@Localizer["{0} kişi", segment.GuestCount]</small>
                                     </span>
                                 }
                             </td>
@@ -120,7 +120,7 @@
             {
                 <tfoot>
                     <tr>
-                        <th scope="row" class="rc-house">Doluluk</th>
+                        <th scope="row" class="rc-house">@Localizer["Doluluk"]</th>
                         @for (var i = 0; i < Model.Days.Count; i++)
                         {
                             var percent = Model.OccupancyPercents[i];

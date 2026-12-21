@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Enums
 @model CreateReviewDto
 @{
-    ViewData["Title"] = "Yeni Değerlendirme";
+    ViewData["Title"] = Localizer["Yeni Değerlendirme"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Varsayılanlar (POST'tan hata ile dönülürse kullanıcının girdiği değerler korunur)
@@ -15,9 +15,9 @@
     // Enum değerini ekranda görünen metne çevirir (localization adımında .resx'e taşınacak)
     static string StatusLabel(ReviewStatus s) => s switch
     {
-        ReviewStatus.Approved => "Onaylandı",
-        ReviewStatus.Pending => "Beklemede",
-        ReviewStatus.Hidden => "Gizli",
+        ReviewStatus.Approved => AppText.Get("Onaylandı"),
+        ReviewStatus.Pending => AppText.Get("Beklemede"),
+        ReviewStatus.Hidden => AppText.Get("Gizli"),
         _ => s.ToString()
     };
 }
@@ -315,13 +315,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Yeni Değerlendirme</h1>
-        <p>Bir konaklama için misafir adına değerlendirme ekleyin.</p>
+        <h1>@Localizer["Yeni Değerlendirme"]</h1>
+        <p>@Localizer["Bir konaklama için misafir adına değerlendirme ekleyin."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-ghost" asp-action="ReviewList">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
-            Listeye Dön
+            @Localizer["Listeye Dön"]
         </a>
     </div>
 </section>
@@ -329,8 +329,8 @@
 <!-- ▼▼▼ Form ▼▼▼ -->
 <section class="card" aria-labelledby="reviewFormTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="reviewFormTitle">Değerlendirme Bilgileri</h2>
-        <span class="meta"><span class="rc-req">*</span> zorunlu alanlar</span>
+        <h2 id="reviewFormTitle">@Localizer["Değerlendirme Bilgileri"]</h2>
+        <span class="meta"><span class="rc-req">*</span> @Localizer["zorunlu alanlar"]</span>
     </div>
 
     <form asp-action="CreateReview" method="post">
@@ -341,23 +341,23 @@
 
                 <!-- Konaklama Id -->
                 <div class="rc-field">
-                    <label asp-for="HouseId">Konaklama Id <span class="rc-req">*</span></label>
+                    <label asp-for="HouseId">@Localizer["Konaklama Id"] <span class="rc-req">*</span></label>
                     <input asp-for="HouseId" class="rc-input is-id" required autocomplete="off" spellcheck="false"
-                           placeholder="Örn. 665f1c2a9b3e4d0012ab34cd" />
+                           placeholder="@Localizer["Örn. 665f1c2a9b3e4d0012ab34cd"]" />
                     <span asp-validation-for="HouseId"></span>
                 </div>
 
                 <!-- Kullanıcı Id -->
                 <div class="rc-field">
-                    <label asp-for="AppUserId">Kullanıcı Id <span class="rc-req">*</span></label>
+                    <label asp-for="AppUserId">@Localizer["Kullanıcı Id"] <span class="rc-req">*</span></label>
                     <input asp-for="AppUserId" class="rc-input is-id" required autocomplete="off" spellcheck="false"
-                           placeholder="Örn. 665f1d7e9b3e4d0012ab35ef" />
+                           placeholder="@Localizer["Örn. 665f1d7e9b3e4d0012ab35ef"]" />
                     <span asp-validation-for="AppUserId"></span>
                 </div>
 
                 <!-- Tarih -->
                 <div class="rc-field">
-                    <label asp-for="CreatedDate">Değerlendirme tarihi</label>
+                    <label asp-for="CreatedDate">@Localizer["Değerlendirme tarihi"]</label>
                     <input asp-for="CreatedDate" type="datetime-local" class="rc-input"
                            value="@createdDate.ToString("yyyy-MM-ddTHH:mm")" />
                     <span asp-validation-for="CreatedDate"></span>
@@ -365,15 +365,15 @@
 
                 <!-- Puan -->
                 <div class="rc-field">
-                    <span class="rc-label" id="ratingLabel">Puan <span class="rc-req">*</span></span>
+                    <span class="rc-label" id="ratingLabel">@Localizer["Puan"] <span class="rc-req">*</span></span>
                     <div class="rc-stars-wrap">
                         <div class="rc-stars" role="radiogroup" aria-labelledby="ratingLabel">
                             @for (var i = 5; i >= 1; i--)
                             {
                                 <input type="radio" id="rating@(i)" name="Rating" value="@i" @(i == rating ? "checked" : "") />
-                                <label for="rating@(i)" title="@i yıldız">
+                                <label for="rating@(i)" title="@Localizer["{0} yıldız", i]">
                                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
-                                    <span class="sr-only">@i yıldız</span>
+                                    <span class="sr-only">@Localizer["{0} yıldız", i]</span>
                                 </label>
                             }
                         </div>
@@ -384,7 +384,7 @@
 
                 <!-- Durum -->
                 <div class="rc-field">
-                    <label asp-for="Status">Onay durumu</label>
+                    <label asp-for="Status">@Localizer["Onay durumu"]</label>
                     <select asp-for="Status" class="rc-select">
                         @foreach (var s in Enum.GetValues<ReviewStatus>())
                         {
@@ -396,9 +396,9 @@
 
                 <!-- Yorum -->
                 <div class="rc-field full">
-                    <label asp-for="Comment">Yorum <span class="rc-req">*</span></label>
+                    <label asp-for="Comment">@Localizer["Yorum"] <span class="rc-req">*</span></label>
                     <textarea asp-for="Comment" class="rc-textarea" maxlength="1000" required
-                              placeholder="Misafirin konaklama deneyimini yazın…"></textarea>
+                              placeholder="@Localizer["Misafirin konaklama deneyimini yazın…"]"></textarea>
                     <div class="rc-hint">
                         <span asp-validation-for="Comment"></span>
                         <span><span id="commentCount">@(Model?.Comment?.Length ?? 0)</span>/1000</span>
@@ -409,10 +409,10 @@
         </div>
 
         <div class="rc-foot">
-            <a class="btn btn-ghost" asp-action="ReviewList">Vazgeç</a>
+            <a class="btn btn-ghost" asp-action="ReviewList">@Localizer["Vazgeç"]</a>
             <button type="submit" class="btn btn-accent">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                Değerlendirmeyi Kaydet
+                @Localizer["Değerlendirmeyi Kaydet"]
             </button>
         </div>
     </form>

@@ -5,12 +5,12 @@
 
 <header class="topbar">
     <div class="tb-left">
-        <button type="button" class="icon-btn" id="sbToggle" aria-label="Menüyü daralt" aria-controls="sidebar" aria-expanded="true">
+        <button type="button" class="icon-btn" id="sbToggle" aria-label="@Localizer["Menüyü daralt"]" aria-controls="sidebar" aria-expanded="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M9.5 4.5v15" /></svg>
         </button>
-        <nav class="breadcrumb" aria-label="Sayfa konumu">
+        <nav class="breadcrumb" aria-label="@Localizer["Sayfa konumu"]">
             <ol>
-                <li><span>Yönetim Paneli</span></li>
+                <li><span>@Localizer["Yönetim Paneli"]</span></li>
                 @if (!string.IsNullOrWhiteSpace(pageTitle))
                 {
                     <li><span aria-current="page">@pageTitle</span></li>

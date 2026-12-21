@@ -2,7 +2,7 @@
     // Sil butonları: silmeden önce onay iste
     document.querySelectorAll("[data-confirm]").forEach(function (a) {
         a.addEventListener("click", function (e) {
-            if (!confirm("Bu değerlendirme kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")) e.preventDefault();
+            if (!confirm(T("Bu değerlendirme kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?"))) e.preventDefault();
         });
     });
 
@@ -11,7 +11,7 @@
         btn.addEventListener("click", function () {
             var text = btn.previousElementSibling;
             var open = text.classList.toggle("is-clamped") === false;
-            btn.textContent = open ? "Daha az göster" : "Devamını oku";
+            btn.textContent = open ? T("Daha az göster") : T("Devamını oku");
             btn.setAttribute("aria-expanded", open);
         });
     });
@@ -31,7 +31,7 @@
         var items = Array.prototype.slice.call(list.querySelectorAll(".rl-item"));
         var activeTab = "all";
         var norm = function (s) { return (s || "").toLocaleLowerCase("tr-TR").trim(); };
-        var sortLabels = { newest: "En yeni yorumlar üstte", oldest: "En eski yorumlar üstte", high: "En yüksek puanlı yorumlar üstte", low: "En düşük puanlı yorumlar üstte" };
+        var sortLabels = { newest: T("En yeni yorumlar üstte"), oldest: T("En eski yorumlar üstte"), high: T("En yüksek puanlı yorumlar üstte"), low: T("En düşük puanlı yorumlar üstte") };
 
         function apply() {
             var q = norm(search.value), r = ratingSel.value, visible = 0;
@@ -43,7 +43,7 @@
                 if (show) visible++;
             });
             noMatch.hidden = visible !== 0;
-            meta.innerHTML = "<b>" + visible + "</b> yorum gösteriliyor";
+            meta.innerHTML = T("{0} yorum gösteriliyor", "<b>" + visible + "</b>");
         }
 
         function sort() {

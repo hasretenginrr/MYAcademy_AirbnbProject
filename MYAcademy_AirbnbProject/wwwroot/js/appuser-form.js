@@ -20,12 +20,12 @@
         var initials = (first.charAt(0) + last.charAt(0)).toLocaleUpperCase("tr-TR");
 
         $("pvInitials").textContent = initials || "?";
-        setText($("pvName"), (first + " " + last).trim(), "Ad Soyad");
-        setText($("pvEmail"), emailIn.value, "E-posta");
-        setText($("pvCountry"), countryIn.value, "Ülke");
+        setText($("pvName"), (first + " " + last).trim(), T("Ad Soyad"));
+        setText($("pvEmail"), emailIn.value, T("E-posta"));
+        setText($("pvCountry"), countryIn.value, T("Ülke"));
         $("pvStatus").innerHTML = activeIn.checked
-            ? '<span class="badge b-ok">Aktif</span>'
-            : '<span class="badge b-done">Pasif</span>';
+            ? '<span class="badge b-ok">' + T("Aktif") + '</span>'
+            : '<span class="badge b-done">' + T("Pasif") + '</span>';
     }
 
     form.addEventListener("input", syncPreview);

@@ -17,59 +17,59 @@
     <div asp-validation-summary="ModelOnly" class="cc-err"></div>
 
     <!-- ▼ Temel bilgiler ▼ -->
-    <h3 class="hs-sec">Temel Bilgiler</h3>
+    <h3 class="hs-sec">@Localizer["Temel Bilgiler"]</h3>
 
     <div class="cc-field">
-        <label asp-for="Title">Başlık<span class="req">*</span></label>
-        <input asp-for="Title" class="cc-input" placeholder="Örn. Spree manzaralı Altbau daire" maxlength="100" required autocomplete="off" />
+        <label asp-for="Title">@Localizer["Başlık"]<span class="req">*</span></label>
+        <input asp-for="Title" class="cc-input" placeholder="@Localizer["Örn. Spree manzaralı Altbau daire"]" maxlength="100" required autocomplete="off" />
         <span asp-validation-for="Title" class="cc-err"></span>
     </div>
 
     <div class="cc-field">
-        <label asp-for="Description">Açıklama<span class="req">*</span></label>
-        <textarea asp-for="Description" class="cc-input" rows="5" maxlength="2000" required placeholder="Konaklamayı misafirlere anlatın: konum, atmosfer, öne çıkan özellikler…"></textarea>
+        <label asp-for="Description">@Localizer["Açıklama"]<span class="req">*</span></label>
+        <textarea asp-for="Description" class="cc-input" rows="5" maxlength="2000" required placeholder="@Localizer["Konaklamayı misafirlere anlatın: konum, atmosfer, öne çıkan özellikler…"]"></textarea>
         <span asp-validation-for="Description" class="cc-err"></span>
     </div>
 
     <details class="hs-tr" @(openTranslations ? "open" : "")>
         <summary>
-            Çeviriler (İngilizce / Almanca)
-            <small>Opsiyonel. Boş kalan dilde Türkçe metin gösterilir.</small>
+            @Localizer["Çeviriler (İngilizce / Almanca)"]
+            <small>@Localizer["Opsiyonel. Boş kalan dilde Türkçe metin gösterilir."]</small>
         </summary>
 
         <div class="cc-field">
-            <label asp-for="TitleEn">Başlık (İngilizce)</label>
-            <input asp-for="TitleEn" class="cc-input" placeholder="Ex. Altbau flat with Spree view" maxlength="100" autocomplete="off" />
+            <label asp-for="TitleEn">@Localizer["Başlık (İngilizce)"]</label>
+            <input asp-for="TitleEn" class="cc-input" placeholder="@Localizer["Ex. Altbau flat with Spree view"]" maxlength="100" autocomplete="off" />
             <span asp-validation-for="TitleEn" class="cc-err"></span>
         </div>
 
         <div class="cc-field">
-            <label asp-for="DescriptionEn">Açıklama (İngilizce)</label>
+            <label asp-for="DescriptionEn">@Localizer["Açıklama (İngilizce)"]</label>
             <textarea asp-for="DescriptionEn" class="cc-input" rows="4" maxlength="2000"></textarea>
             <span asp-validation-for="DescriptionEn" class="cc-err"></span>
         </div>
 
         <div class="cc-field">
-            <label asp-for="TitleDe">Başlık (Almanca)</label>
-            <input asp-for="TitleDe" class="cc-input" placeholder="z. B. Altbauwohnung mit Spreeblick" maxlength="100" autocomplete="off" />
+            <label asp-for="TitleDe">@Localizer["Başlık (Almanca)"]</label>
+            <input asp-for="TitleDe" class="cc-input" placeholder="@Localizer["z. B. Altbauwohnung mit Spreeblick"]" maxlength="100" autocomplete="off" />
             <span asp-validation-for="TitleDe" class="cc-err"></span>
         </div>
 
         <div class="cc-field">
-            <label asp-for="DescriptionDe">Açıklama (Almanca)</label>
+            <label asp-for="DescriptionDe">@Localizer["Açıklama (Almanca)"]</label>
             <textarea asp-for="DescriptionDe" class="cc-input" rows="4" maxlength="2000"></textarea>
             <span asp-validation-for="DescriptionDe" class="cc-err"></span>
         </div>
     </details>
 
     <!-- ▼ Konum ve kategori ▼ -->
-    <h3 class="hs-sec">Konum ve Kategori</h3>
+    <h3 class="hs-sec">@Localizer["Konum ve Kategori"]</h3>
 
     <div class="hs-cols">
         <div class="cc-field">
-            <label asp-for="CategoryId">Kategori<span class="req">*</span></label>
+            <label asp-for="CategoryId">@Localizer["Kategori"]<span class="req">*</span></label>
             <select asp-for="CategoryId" class="cc-input" required>
-                <option value="">Kategori seçin…</option>
+                <option value="">@Localizer["Kategori seçin…"]</option>
                 @foreach (var c in options.Categories)
                 {
                     <option value="@c.Id">@c.Name@(c.IsActive ? "" : " (pasif)")</option>
@@ -79,9 +79,9 @@
         </div>
 
         <div class="cc-field">
-            <label asp-for="DistrictId">Bölge<span class="req">*</span></label>
+            <label asp-for="DistrictId">@Localizer["Bölge"]<span class="req">*</span></label>
             <select asp-for="DistrictId" class="cc-input" required>
-                <option value="">Bölge seçin…</option>
+                <option value="">@Localizer["Bölge seçin…"]</option>
                 @foreach (var d in options.Districts)
                 {
                     <option value="@d.Id">@d.Name@(d.IsActive ? "" : " (pasif)")</option>
@@ -92,54 +92,54 @@
     </div>
 
     <div class="cc-field">
-        <label asp-for="Address">Adres<span class="req">*</span></label>
-        <input asp-for="Address" class="cc-input" placeholder="Örn. Saraçlar Caddesi No: 12, Merkez" maxlength="200" required autocomplete="off" />
-        <div class="cc-hint"><span>Adres çevrilmez; tüm dillerde aynı gösterilir.</span></div>
+        <label asp-for="Address">@Localizer["Adres"]<span class="req">*</span></label>
+        <input asp-for="Address" class="cc-input" placeholder="@Localizer["Örn. Saraçlar Caddesi No: 12, Merkez"]" maxlength="200" required autocomplete="off" />
+        <div class="cc-hint"><span>@Localizer["Adres çevrilmez; tüm dillerde aynı gösterilir."]</span></div>
         <span asp-validation-for="Address" class="cc-err"></span>
     </div>
 
     <!-- ▼ Fiyat ve kapasite ▼ -->
-    <h3 class="hs-sec">Fiyat ve Kapasite</h3>
+    <h3 class="hs-sec">@Localizer["Fiyat ve Kapasite"]</h3>
 
     <div class="hs-cols hs-cols-3">
         <div class="cc-field">
-            <label asp-for="PricePerNight">Gecelik Fiyat (€)<span class="req">*</span></label>
+            <label asp-for="PricePerNight">@Localizer["Gecelik Fiyat (€)"]<span class="req">*</span></label>
             <input asp-for="PricePerNight" asp-format="{0:0}" type="number" min="1" max="1000000" step="1" class="cc-input" required />
             <span asp-validation-for="PricePerNight" class="cc-err"></span>
         </div>
         <div class="cc-field">
-            <label asp-for="GuestCapacity">Kapasite (kişi)<span class="req">*</span></label>
+            <label asp-for="GuestCapacity">@Localizer["Kapasite (kişi)"]<span class="req">*</span></label>
             <input asp-for="GuestCapacity" type="number" min="1" max="30" step="1" class="cc-input" required />
             <span asp-validation-for="GuestCapacity" class="cc-err"></span>
         </div>
         <div class="cc-field">
-            <label asp-for="SquareMeters">Alan (m²)<span class="req">*</span></label>
+            <label asp-for="SquareMeters">@Localizer["Alan (m²)"]<span class="req">*</span></label>
             <input asp-for="SquareMeters" type="number" min="10" max="5000" step="1" class="cc-input" required />
             <span asp-validation-for="SquareMeters" class="cc-err"></span>
         </div>
         <div class="cc-field">
-            <label asp-for="BedroomCount">Yatak Odası</label>
+            <label asp-for="BedroomCount">@Localizer["Yatak Odası"]</label>
             <input asp-for="BedroomCount" type="number" min="0" max="20" step="1" class="cc-input" required />
             <span asp-validation-for="BedroomCount" class="cc-err"></span>
         </div>
         <div class="cc-field">
-            <label asp-for="BedCount">Yatak<span class="req">*</span></label>
+            <label asp-for="BedCount">@Localizer["Yatak"]<span class="req">*</span></label>
             <input asp-for="BedCount" type="number" min="1" max="50" step="1" class="cc-input" required />
             <span asp-validation-for="BedCount" class="cc-err"></span>
         </div>
         <div class="cc-field">
-            <label asp-for="BathroomCount">Banyo</label>
+            <label asp-for="BathroomCount">@Localizer["Banyo"]</label>
             <input asp-for="BathroomCount" type="number" min="0" max="20" step="1" class="cc-input" required />
             <span asp-validation-for="BathroomCount" class="cc-err"></span>
         </div>
     </div>
 
     <!-- ▼ Olanaklar ▼ -->
-    <h3 class="hs-sec">Olanaklar <small id="amenityCount"></small></h3>
+    <h3 class="hs-sec">@Localizer["Olanaklar"] <small id="amenityCount"></small></h3>
 
     @if (options.Amenities.Count == 0)
     {
-        <p class="cc-hint">Henüz olanak eklenmemiş. <a asp-controller="Amenity" asp-action="CreateAmenity">Olanak ekleyin</a>.</p>
+        <p class="cc-hint">@Localizer["Henüz olanak eklenmemiş."] <a asp-controller="Amenity" asp-action="CreateAmenity">@Localizer["Olanak ekleyin"]</a>.</p>
     }
     else
     {
@@ -157,42 +157,42 @@
     }
 
     <!-- ▼ Görseller ▼ -->
-    <h3 class="hs-sec">Görseller</h3>
-    <div class="cc-hint" style="margin-top:-6px"><span>İlk görsel kapak görselidir. En fazla @HouseFormRules.MaxImages görsel, http(s) adresi.</span></div>
+    <h3 class="hs-sec">@Localizer["Görseller"]</h3>
+    <div class="cc-hint" style="margin-top:-6px"><span>@Localizer["İlk görsel kapak görselidir. En fazla {0} görsel, http(s) adresi.", HouseFormRules.MaxImages]</span></div>
 
     <div class="hs-images" id="imageList">
         @foreach (var url in images)
         {
             <div class="hs-img-row">
                 <input type="url" name="Images" value="@url" class="cc-input" placeholder="https://…/gorsel.jpg" maxlength="@HouseFormRules.MaxImageUrlLength" autocomplete="off" />
-                <button type="button" class="ct-btn is-danger" data-remove-image aria-label="Görseli kaldır">✕</button>
+                <button type="button" class="ct-btn is-danger" data-remove-image aria-label="@Localizer["Görseli kaldır"]">✕</button>
             </div>
         }
     </div>
     <template id="imageRowTemplate">
         <div class="hs-img-row">
             <input type="url" name="Images" class="cc-input" placeholder="https://…/gorsel.jpg" maxlength="@HouseFormRules.MaxImageUrlLength" autocomplete="off" />
-            <button type="button" class="ct-btn is-danger" data-remove-image aria-label="Görseli kaldır">✕</button>
+            <button type="button" class="ct-btn is-danger" data-remove-image aria-label="@Localizer["Görseli kaldır"]">✕</button>
         </div>
     </template>
-    <button type="button" class="cc-cancel" id="addImageBtn" data-max="@HouseFormRules.MaxImages" style="justify-self:start">+ Görsel ekle</button>
+    <button type="button" class="cc-cancel" id="addImageBtn" data-max="@HouseFormRules.MaxImages" style="justify-self:start">@Localizer["+ Görsel ekle"]</button>
     <span asp-validation-for="Images" class="cc-err"></span>
 
     <!-- ▼ Yayın ▼ -->
-    <h3 class="hs-sec">Yayın</h3>
+    <h3 class="hs-sec">@Localizer["Yayın"]</h3>
 
     <label class="cc-switch" for="IsPublished">
         <span>
-            <b>Yayında</b>
-            <small>Kapalıysa konaklama sitede listelenmez (taslak), sadece panelde görünür.</small>
+            <b>@Localizer["Yayında"]</b>
+            <small>@Localizer["Kapalıysa konaklama sitede listelenmez (taslak), sadece panelde görünür."]</small>
         </span>
         <input asp-for="IsPublished" type="checkbox" role="switch" />
     </label>
 
     <label class="cc-switch" for="IsFeatured">
         <span>
-            <b>Öne Çıkan</b>
-            <small>Açıksa konaklama ana sayfadaki vitrin alanında gösterilir.</small>
+            <b>@Localizer["Öne Çıkan"]</b>
+            <small>@Localizer["Açıksa konaklama ana sayfadaki vitrin alanında gösterilir."]</small>
         </span>
         <input asp-for="IsFeatured" type="checkbox" role="switch" />
     </label>

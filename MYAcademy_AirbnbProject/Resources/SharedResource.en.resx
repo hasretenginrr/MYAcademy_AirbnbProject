@@ -609,4 +609,1405 @@
   <data name="AI beklenmeyen bir cevap döndürdü. Lütfen tekrar deneyin." xml:space="preserve">
     <value>The AI returned an unexpected response. Please try again.</value>
   </data>
+  <data name="&quot;{0}&quot; adlı müşteri silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>Customer "{0}" will be deleted. This cannot be undone. Continue?</value>
+  </data>
+  <data name="&quot;{0}&quot; bölgesi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>District "{0}" will be deleted. This cannot be undone. Continue?</value>
+  </data>
+  <data name="&quot;{0}&quot; kategorisi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>Category "{0}" will be deleted. This cannot be undone. Continue?</value>
+  </data>
+  <data name="&quot;{0}&quot; konaklaması silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>Stay "{0}" will be deleted. This cannot be undone. Continue?</value>
+  </data>
+  <data name="&quot;{0}&quot; olanağı silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>Amenity "{0}" will be deleted. This cannot be undone. Continue?</value>
+  </data>
+  <data name="+ Görsel ekle" xml:space="preserve">
+    <value>+ Add image</value>
+  </data>
+  <data name="/ gece" xml:space="preserve">
+    <value>/ night</value>
+  </data>
+  <data name="/ gece ·" xml:space="preserve">
+    <value>/ night ·</value>
+  </data>
+  <data name="1 yıldız" xml:space="preserve">
+    <value>1 star</value>
+  </data>
+  <data name="2 yıldız" xml:space="preserve">
+    <value>2 stars</value>
+  </data>
+  <data name="3 yıldız" xml:space="preserve">
+    <value>3 stars</value>
+  </data>
+  <data name="4 yıldız" xml:space="preserve">
+    <value>4 stars</value>
+  </data>
+  <data name="5 yıldız" xml:space="preserve">
+    <value>5 stars</value>
+  </data>
+  <data name="5 üzerinden {0}" xml:space="preserve">
+    <value>{0} out of 5</value>
+  </data>
+  <data name="5 üzerinden {0} puan" xml:space="preserve">
+    <value>Rated {0} out of 5</value>
+  </data>
+  <data name="AI Yorum Analizi" xml:space="preserve">
+    <value>AI Review Analysis</value>
+  </data>
+  <data name="Ad" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Ad Soyad" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Ad, e-posta, telefon veya ülke ara…" xml:space="preserve">
+    <value>Search name, email, phone or country…</value>
+  </data>
+  <data name="Adres" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Adres çevrilmez; tüm dillerde aynı gösterilir." xml:space="preserve">
+    <value>The address is not translated; it is shown the same in all languages.</value>
+  </data>
+  <data name="Aktif" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Aktif rezervasyon" xml:space="preserve">
+    <value>Active reservations</value>
+  </data>
+  <data name="Alan (m²)" xml:space="preserve">
+    <value>Area (m²)</value>
+  </data>
+  <data name="Anahtar" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="Arama, puan veya sekme seçimini değiştirerek tekrar deneyin." xml:space="preserve">
+    <value>Try changing the search, rating or tab.</value>
+  </data>
+  <data name="Aramanızla eşleşen bölge bulunamadı." xml:space="preserve">
+    <value>No district matches your search.</value>
+  </data>
+  <data name="Aramanızla eşleşen kategori bulunamadı." xml:space="preserve">
+    <value>No category matches your search.</value>
+  </data>
+  <data name="Aramanızla eşleşen konaklama bulunamadı." xml:space="preserve">
+    <value>No stay matches your search.</value>
+  </data>
+  <data name="Aramanızla eşleşen müşteri bulunamadı." xml:space="preserve">
+    <value>No customer matches your search.</value>
+  </data>
+  <data name="Aramanızla eşleşen olanak bulunamadı." xml:space="preserve">
+    <value>No amenity matches your search.</value>
+  </data>
+  <data name="Aramanızla eşleşen rezervasyon bulunamadı." xml:space="preserve">
+    <value>No reservation matches your search.</value>
+  </data>
+  <data name="Ay" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Aylık gelir" xml:space="preserve">
+    <value>Monthly revenue</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Açıklama (Almanca)" xml:space="preserve">
+    <value>Description (German)</value>
+  </data>
+  <data name="Açıklama (Türkçe)" xml:space="preserve">
+    <value>Description (Turkish)</value>
+  </data>
+  <data name="Açıklama (İngilizce)" xml:space="preserve">
+    <value>Description (English)</value>
+  </data>
+  <data name="Açıklama burada görünecek." xml:space="preserve">
+    <value>The description will appear here.</value>
+  </data>
+  <data name="Açıklama, kategorinin hangi konaklamaları kapsadığını anlatmalı." xml:space="preserve">
+    <value>The description should explain which stays the category covers.</value>
+  </data>
+  <data name="Açıksa bölge ana sayfadaki öne çıkan bölgeler alanında gösterilir." xml:space="preserve">
+    <value>If on, the district appears among the featured districts on the home page.</value>
+  </data>
+  <data name="Açıksa kategori ana sayfada öne çıkarılır." xml:space="preserve">
+    <value>If on, the category is featured on the home page.</value>
+  </data>
+  <data name="Açıksa konaklama ana sayfadaki vitrin alanında gösterilir." xml:space="preserve">
+    <value>If on, the stay appears in the featured section on the home page.</value>
+  </data>
+  <data name="Banyo" xml:space="preserve">
+    <value>Bathrooms</value>
+  </data>
+  <data name="Başlangıç tarihi" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="Başlık" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Başlık (Almanca)" xml:space="preserve">
+    <value>Title (German)</value>
+  </data>
+  <data name="Başlık (İngilizce)" xml:space="preserve">
+    <value>Title (English)</value>
+  </data>
+  <data name="Başlık, kategori, bölge veya adres ara…" xml:space="preserve">
+    <value>Search title, category, district or address…</value>
+  </data>
+  <data name="Beklemede veya onaylı, çıkışı gelmemiş" xml:space="preserve">
+    <value>Pending or confirmed, not yet checked out</value>
+  </data>
+  <data name="Belirgin bir tema bulunamadı." xml:space="preserve">
+    <value>No clear theme was found.</value>
+  </data>
+  <data name="Bir emoji yazın. Listelerde ve konaklama kartlarında gösterilir." xml:space="preserve">
+    <value>Type an emoji. It is shown in lists and on stay cards.</value>
+  </data>
+  <data name="Bir konaklama için misafir adına değerlendirme ekleyin." xml:space="preserve">
+    <value>Add a review for a stay on behalf of a guest.</value>
+  </data>
+  <data name="Boş bırakılırsa Almanca arayüzde Türkçe ad gösterilir." xml:space="preserve">
+    <value>If left empty, the Turkish name is shown in the German interface.</value>
+  </data>
+  <data name="Boş bırakılırsa İngilizce arayüzde Türkçe ad gösterilir." xml:space="preserve">
+    <value>If left empty, the Turkish name is shown in the English interface.</value>
+  </data>
+  <data name="Bu analiz yapay zekâ tarafından üretildi; karar vermeden önce yorumların kendisini de inceleyin." xml:space="preserve">
+    <value>This analysis was generated by AI; review the comments themselves before making decisions.</value>
+  </data>
+  <data name="Bu ayın geliri" xml:space="preserve">
+    <value>This month's revenue</value>
+  </data>
+  <data name="Bugün" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Bugünden {0} gün önce – {1} gün sonra · iptaller hariç" xml:space="preserve">
+    <value>{0} days before – {1} days after today · cancellations excluded</value>
+  </data>
+  <data name="Bugünkü doluluk" xml:space="preserve">
+    <value>Today's occupancy</value>
+  </data>
+  <data name="Bölge" xml:space="preserve">
+    <value>District</value>
+  </data>
+  <data name="Bölge Adı (Almanca)" xml:space="preserve">
+    <value>District name (German)</value>
+  </data>
+  <data name="Bölge Adı (Türkçe)" xml:space="preserve">
+    <value>District name (Turkish)</value>
+  </data>
+  <data name="Bölge Adı (İngilizce)" xml:space="preserve">
+    <value>District name (English)</value>
+  </data>
+  <data name="Bölge Bilgileri" xml:space="preserve">
+    <value>District details</value>
+  </data>
+  <data name="Bölge adı" xml:space="preserve">
+    <value>District name</value>
+  </data>
+  <data name="Bölge ara" xml:space="preserve">
+    <value>Search districts</value>
+  </data>
+  <data name="Bölge ara…" xml:space="preserve">
+    <value>Search districts…</value>
+  </data>
+  <data name="Bölge bulunamadı" xml:space="preserve">
+    <value>District not found</value>
+  </data>
+  <data name="Bölge kalıcı olarak silinir. Sadece listeden gizlemek istiyorsanız &quot;Yayında&quot; anahtarını kapatın." xml:space="preserve">
+    <value>The district is deleted permanently. To only hide it from the list, turn off "Published".</value>
+  </data>
+  <data name="Bölge sayfasında ve kartlarda gösterilir." xml:space="preserve">
+    <value>Shown on the district page and on cards.</value>
+  </data>
+  <data name="Bölge seçin…" xml:space="preserve">
+    <value>Select a district…</value>
+  </data>
+  <data name="Bölgeler" xml:space="preserve">
+    <value>Districts</value>
+  </data>
+  <data name="Bölgeyi Düzenle" xml:space="preserve">
+    <value>Edit District</value>
+  </data>
+  <data name="Bölgeyi Kaydet" xml:space="preserve">
+    <value>Save District</value>
+  </data>
+  <data name="Bölgeyi Sil" xml:space="preserve">
+    <value>Delete District</value>
+  </data>
+  <data name="Bölgeyi misafirlere kısaca tanıtın: öne çıkan yerler, atmosfer, ne zaman gidilmeli…" xml:space="preserve">
+    <value>Briefly introduce the district to guests: highlights, atmosphere, best time to visit…</value>
+  </data>
+  <data name="Bölgeyi sil" xml:space="preserve">
+    <value>Delete district</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dağ" xml:space="preserve">
+    <value>Mountain</value>
+  </data>
+  <data name="Devamını oku" xml:space="preserve">
+    <value>Read more</value>
+  </data>
+  <data name="Değerlendirme Bilgileri" xml:space="preserve">
+    <value>Review details</value>
+  </data>
+  <data name="Değerlendirme durumu" xml:space="preserve">
+    <value>Review status</value>
+  </data>
+  <data name="Değerlendirme tarihi" xml:space="preserve">
+    <value>Review date</value>
+  </data>
+  <data name="Değerlendirme özeti" xml:space="preserve">
+    <value>Review summary</value>
+  </data>
+  <data name="Değerlendirmeler" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Değerlendirmeyi Kaydet" xml:space="preserve">
+    <value>Save Review</value>
+  </data>
+  <data name="Değişiklikleri Kaydet" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Doluluk" xml:space="preserve">
+    <value>Occupancy</value>
+  </data>
+  <data name="Durum" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Durum dağılımı" xml:space="preserve">
+    <value>Status breakdown</value>
+  </data>
+  <data name="Düzenle" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="E-posta" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="En Beğenilen Konaklamalar" xml:space="preserve">
+    <value>Top-Rated Stays</value>
+  </data>
+  <data name="En az {0} yayındaki yorumu olan konaklama yok." xml:space="preserve">
+    <value>No stay has at least {0} published reviews.</value>
+  </data>
+  <data name="En düşük puan" xml:space="preserve">
+    <value>Lowest rating</value>
+  </data>
+  <data name="En eski" xml:space="preserve">
+    <value>Oldest</value>
+  </data>
+  <data name="En yeni" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="En yeni kayıt üstte" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="En yeni yorumlar üstte" xml:space="preserve">
+    <value>Newest reviews first</value>
+  </data>
+  <data name="En yüksek puan" xml:space="preserve">
+    <value>Highest rating</value>
+  </data>
+  <data name="Eşleşen değerlendirme bulunamadı" xml:space="preserve">
+    <value>No matching reviews</value>
+  </data>
+  <data name="Fiyat ve Kapasite" xml:space="preserve">
+    <value>Price and Capacity</value>
+  </data>
+  <data name="Fiyat · Kapasite" xml:space="preserve">
+    <value>Price · Capacity</value>
+  </data>
+  <data name="Gece sayısı" xml:space="preserve">
+    <value>Nights</value>
+  </data>
+  <data name="Gecelik Fiyat (€)" xml:space="preserve">
+    <value>Nightly Price (€)</value>
+  </data>
+  <data name="Gecelik fiyat" xml:space="preserve">
+    <value>Nightly price</value>
+  </data>
+  <data name="Gecelik fiyat rezervasyon anındaki değerde sabit:" xml:space="preserve">
+    <value>The nightly price is fixed at its value at booking time:</value>
+  </data>
+  <data name="Gelir" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="Gelir, doluluk, müşteri ve değerlendirme özetleri." xml:space="preserve">
+    <value>Revenue, occupancy, customer and review summaries.</value>
+  </data>
+  <data name="Genel" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Geri Al" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Geçen ay gelir yok" xml:space="preserve">
+    <value>No revenue last month</value>
+  </data>
+  <data name="Giriş Yap" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Giriş tarihi" xml:space="preserve">
+    <value>Check-in date</value>
+  </data>
+  <data name="Giriş tarihi en yeni üstte" xml:space="preserve">
+    <value>Latest check-in first</value>
+  </data>
+  <data name="Giriş · Çıkış" xml:space="preserve">
+    <value>Check-in · Check-out</value>
+  </data>
+  <data name="Gizlenen" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Gizlenmemiş son {0} yorumun yalnızca metni ve puanı Gemini&#x27;ye gönderilir. Müşteri adı gönderilmez; metindeki e-posta ve telefonlar maskelenir." xml:space="preserve">
+    <value>Only the text and rating of the latest {0} non-hidden reviews are sent to Gemini. Customer names are not sent; emails and phone numbers in the text are masked.</value>
+  </data>
+  <data name="Görsel URL&#x27;si girildiğinde burada görünür" xml:space="preserve">
+    <value>Appears here once an image URL is entered</value>
+  </data>
+  <data name="Görseli kaldır" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="Görseller" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="Gün" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Günlük doluluk" xml:space="preserve">
+    <value>Daily occupancy</value>
+  </data>
+  <data name="Günlük doluluk oranı, çizgi grafik" xml:space="preserve">
+    <value>Daily occupancy rate, line chart</value>
+  </data>
+  <data name="Hafta seçimi" xml:space="preserve">
+    <value>Week selection</value>
+  </data>
+  <data name="Haftalık Görünüm" xml:space="preserve">
+    <value>Weekly View</value>
+  </data>
+  <data name="Henüz bölge eklenmemiş." xml:space="preserve">
+    <value>No districts yet.</value>
+  </data>
+  <data name="Henüz değerlendirme yok" xml:space="preserve">
+    <value>No reviews yet</value>
+  </data>
+  <data name="Henüz kategori eklenmemiş." xml:space="preserve">
+    <value>No categories yet.</value>
+  </data>
+  <data name="Henüz konaklama eklenmemiş." xml:space="preserve">
+    <value>No stays yet.</value>
+  </data>
+  <data name="Henüz müşteri eklenmemiş." xml:space="preserve">
+    <value>No customers yet.</value>
+  </data>
+  <data name="Henüz olanak eklenmemiş." xml:space="preserve">
+    <value>No amenities yet.</value>
+  </data>
+  <data name="Henüz rezervasyon yok." xml:space="preserve">
+    <value>No reservations yet.</value>
+  </data>
+  <data name="Kapak Görseli URL" xml:space="preserve">
+    <value>Cover Image URL</value>
+  </data>
+  <data name="Kapak görseli burada görünür" xml:space="preserve">
+    <value>The cover image appears here</value>
+  </data>
+  <data name="Kapalıysa bölge sitede listelenmez, sadece panelde görünür." xml:space="preserve">
+    <value>If off, the district is not listed on the site, only in the panel.</value>
+  </data>
+  <data name="Kapalıysa konaklama sitede listelenmez (taslak), sadece panelde görünür." xml:space="preserve">
+    <value>If off, the stay is not listed on the site (draft), only in the panel.</value>
+  </data>
+  <data name="Kapalıysa olanak konaklama formlarında ve sitede seçilemez." xml:space="preserve">
+    <value>If off, the amenity cannot be selected in stay forms or on the site.</value>
+  </data>
+  <data name="Kapasite (kişi)" xml:space="preserve">
+    <value>Capacity (guests)</value>
+  </data>
+  <data name="Kategori" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Kategori Listesi" xml:space="preserve">
+    <value>Category List</value>
+  </data>
+  <data name="Kategori adı (Almanca)" xml:space="preserve">
+    <value>Category name (German)</value>
+  </data>
+  <data name="Kategori adı (Türkçe)" xml:space="preserve">
+    <value>Category name (Turkish)</value>
+  </data>
+  <data name="Kategori adı (İngilizce)" xml:space="preserve">
+    <value>Category name (English)</value>
+  </data>
+  <data name="Kategori adı misafirlerin gördüğü kategori çubuğunda kullanılır." xml:space="preserve">
+    <value>The category name is used in the category bar guests see.</value>
+  </data>
+  <data name="Kategori ara" xml:space="preserve">
+    <value>Search categories</value>
+  </data>
+  <data name="Kategori ara…" xml:space="preserve">
+    <value>Search categories…</value>
+  </data>
+  <data name="Kategori bulunamadı" xml:space="preserve">
+    <value>Category not found</value>
+  </data>
+  <data name="Kategori ikonu" xml:space="preserve">
+    <value>Category icon</value>
+  </data>
+  <data name="Kategori kalıcı olarak silinir. Sadece gizlemek istiyorsanız &quot;Aktif&quot; anahtarını kapatın." xml:space="preserve">
+    <value>The category is deleted permanently. To only hide it, turn off "Active".</value>
+  </data>
+  <data name="Kategori kaydedilir ancak misafirlere gösterilmez." xml:space="preserve">
+    <value>The category is saved but not shown to guests.</value>
+  </data>
+  <data name="Kategori misafirlere gösterilir." xml:space="preserve">
+    <value>The category is shown to guests.</value>
+  </data>
+  <data name="Kategori seçin…" xml:space="preserve">
+    <value>Select a category…</value>
+  </data>
+  <data name="Kategori · Bölge" xml:space="preserve">
+    <value>Category · District</value>
+  </data>
+  <data name="Kategoriler" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Kategoriyi Düzenle" xml:space="preserve">
+    <value>Edit Category</value>
+  </data>
+  <data name="Kategoriyi Kaydet" xml:space="preserve">
+    <value>Save Category</value>
+  </data>
+  <data name="Kategoriyi Sil" xml:space="preserve">
+    <value>Delete Category</value>
+  </data>
+  <data name="Kategoriyi sil" xml:space="preserve">
+    <value>Delete category</value>
+  </data>
+  <data name="Kategoriyi temsil eden ikonu seçin." xml:space="preserve">
+    <value>Choose the icon that represents the category.</value>
+  </data>
+  <data name="Kaydedilmemiş değişiklikler var" xml:space="preserve">
+    <value>There are unsaved changes</value>
+  </data>
+  <data name="Kayıt Tarihi" xml:space="preserve">
+    <value>Registration Date</value>
+  </data>
+  <data name="Kayıt sırasına göre" xml:space="preserve">
+    <value>In order of creation</value>
+  </data>
+  <data name="Konaklama" xml:space="preserve">
+    <value>Stay</value>
+  </data>
+  <data name="Konaklama Bilgileri" xml:space="preserve">
+    <value>Stay details</value>
+  </data>
+  <data name="Konaklama Id" xml:space="preserve">
+    <value>Stay Id</value>
+  </data>
+  <data name="Konaklama Yönetimi" xml:space="preserve">
+    <value>Stay Management</value>
+  </data>
+  <data name="Konaklama ara" xml:space="preserve">
+    <value>Search stays</value>
+  </data>
+  <data name="Konaklama başlığı" xml:space="preserve">
+    <value>Stay title</value>
+  </data>
+  <data name="Konaklama kalıcı olarak silinir. Rezervasyonu olan konaklamaları silmek yerine &quot;Yayında&quot; anahtarını kapatın." xml:space="preserve">
+    <value>The stay is deleted permanently. For stays with reservations, turn off "Published" instead of deleting.</value>
+  </data>
+  <data name="Konaklama seçin…" xml:space="preserve">
+    <value>Select a stay…</value>
+  </data>
+  <data name="Konaklama veya müşteri değişecekse bu rezervasyonu iptal edip yeni rezervasyon oluşturun." xml:space="preserve">
+    <value>To change the stay or customer, cancel this reservation and create a new one.</value>
+  </data>
+  <data name="Konaklama · Müşteri" xml:space="preserve">
+    <value>Stay · Customer</value>
+  </data>
+  <data name="Konaklama · Ort. Fiyat" xml:space="preserve">
+    <value>Stays · Avg. Price</value>
+  </data>
+  <data name="Konaklama, müşteri ve tarihleri seçin. Tutar, evin güncel gecelik fiyatıyla hesaplanıp sabitlenir." xml:space="preserve">
+    <value>Select the stay, customer and dates. The total is calculated from the current nightly price and fixed.</value>
+  </data>
+  <data name="Konaklama, müşteri veya durum ara…" xml:space="preserve">
+    <value>Search stay, customer or status…</value>
+  </data>
+  <data name="Konaklamalar" xml:space="preserve">
+    <value>Stays</value>
+  </data>
+  <data name="Konaklamalara git →" xml:space="preserve">
+    <value>Go to stays →</value>
+  </data>
+  <data name="Konaklamalarda seçilebilecek yeni bir olanak ekleyin." xml:space="preserve">
+    <value>Add a new amenity that can be selected for stays.</value>
+  </data>
+  <data name="Konaklamalarda sunulan olanakları (Wi-Fi, klima, otopark vb.) görüntüleyin ve yönetin." xml:space="preserve">
+    <value>View and manage the amenities offered at stays (Wi-Fi, air conditioning, parking, etc.).</value>
+  </data>
+  <data name="Konaklamaları ekleyin, yayınlayın ve vitrinde öne çıkarın." xml:space="preserve">
+    <value>Add stays, publish them and feature them on the home page.</value>
+  </data>
+  <data name="Konaklamaların gruplanacağı yeni bir kategori oluşturun. Önizleme sağ tarafta anlık güncellenir." xml:space="preserve">
+    <value>Create a new category to group stays. The preview on the right updates instantly.</value>
+  </data>
+  <data name="Konaklamaların gruplandığı kategorileri görüntüleyin ve yönetin." xml:space="preserve">
+    <value>View and manage the categories that group stays.</value>
+  </data>
+  <data name="Konaklamaların listelendiği bölgeleri görüntüleyin ve yönetin." xml:space="preserve">
+    <value>View and manage the districts where stays are listed.</value>
+  </data>
+  <data name="Konaklamaların listeleneceği yeni bir bölge ekleyin." xml:space="preserve">
+    <value>Add a new district for listing stays.</value>
+  </data>
+  <data name="Konaklamayı Düzenle" xml:space="preserve">
+    <value>Edit Stay</value>
+  </data>
+  <data name="Konaklamayı Kaydet" xml:space="preserve">
+    <value>Save Stay</value>
+  </data>
+  <data name="Konaklamayı Sil" xml:space="preserve">
+    <value>Delete Stay</value>
+  </data>
+  <data name="Konaklamayı misafirlere anlatın: konum, atmosfer, öne çıkan özellikler…" xml:space="preserve">
+    <value>Describe the stay to guests: location, atmosphere, highlights…</value>
+  </data>
+  <data name="Konaklamayı sil" xml:space="preserve">
+    <value>Delete stay</value>
+  </data>
+  <data name="Konum ve Kategori" xml:space="preserve">
+    <value>Location and Category</value>
+  </data>
+  <data name="Kullanıcı Id" xml:space="preserve">
+    <value>User Id</value>
+  </data>
+  <data name="Kullanıcı adı" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Kısa ve akılda kalıcı bir ad seçin (1–3 kelime)." xml:space="preserve">
+    <value>Choose a short, memorable name (1–3 words).</value>
+  </data>
+  <data name="Listeye Dön" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="Menüyü daralt" xml:space="preserve">
+    <value>Collapse menu</value>
+  </data>
+  <data name="Misafir" xml:space="preserve">
+    <value>Guest</value>
+  </data>
+  <data name="Misafir Yorumları" xml:space="preserve">
+    <value>Guest Reviews</value>
+  </data>
+  <data name="Misafir görünümü" xml:space="preserve">
+    <value>Guest view</value>
+  </data>
+  <data name="Misafir sayısı" xml:space="preserve">
+    <value>Number of guests</value>
+  </data>
+  <data name="Misafir yorumlarını inceleyin, yayına alın veya gizleyin." xml:space="preserve">
+    <value>Review guest comments, publish or hide them.</value>
+  </data>
+  <data name="Misafirin konaklama deneyimini yazın…" xml:space="preserve">
+    <value>Write the guest's experience…</value>
+  </data>
+  <data name="Misafirler yorum bıraktığında burada listelenir." xml:space="preserve">
+    <value>Reviews appear here when guests leave them.</value>
+  </data>
+  <data name="Moderasyon" xml:space="preserve">
+    <value>Moderation</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Müşteri Bilgileri" xml:space="preserve">
+    <value>Customer details</value>
+  </data>
+  <data name="Müşteri Yönetimi" xml:space="preserve">
+    <value>Customer Management</value>
+  </data>
+  <data name="Müşteri ara" xml:space="preserve">
+    <value>Search customers</value>
+  </data>
+  <data name="Müşteri kalıcı olarak silinir. Rezervasyon ve yorum geçmişi olan müşterileri silmek yerine &quot;Aktif&quot; anahtarını kapatın." xml:space="preserve">
+    <value>The customer is deleted permanently. For customers with reservations or reviews, turn off "Active" instead of deleting.</value>
+  </data>
+  <data name="Müşteri kayıtlarını görüntüleyin ve yönetin." xml:space="preserve">
+    <value>View and manage customer records.</value>
+  </data>
+  <data name="Müşteri seçin…" xml:space="preserve">
+    <value>Select a customer…</value>
+  </data>
+  <data name="Müşteriler" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Müşteriyi Düzenle" xml:space="preserve">
+    <value>Edit Customer</value>
+  </data>
+  <data name="Müşteriyi Kaydet" xml:space="preserve">
+    <value>Save Customer</value>
+  </data>
+  <data name="Müşteriyi Sil" xml:space="preserve">
+    <value>Delete Customer</value>
+  </data>
+  <data name="Müşteriyi sil" xml:space="preserve">
+    <value>Delete customer</value>
+  </data>
+  <data name="Olanak" xml:space="preserve">
+    <value>Amenity</value>
+  </data>
+  <data name="Olanak Adı (Almanca)" xml:space="preserve">
+    <value>Amenity name (German)</value>
+  </data>
+  <data name="Olanak Adı (Türkçe)" xml:space="preserve">
+    <value>Amenity name (Turkish)</value>
+  </data>
+  <data name="Olanak Adı (İngilizce)" xml:space="preserve">
+    <value>Amenity name (English)</value>
+  </data>
+  <data name="Olanak Bilgileri" xml:space="preserve">
+    <value>Amenity details</value>
+  </data>
+  <data name="Olanak adı" xml:space="preserve">
+    <value>Amenity name</value>
+  </data>
+  <data name="Olanak ara" xml:space="preserve">
+    <value>Search amenities</value>
+  </data>
+  <data name="Olanak ara…" xml:space="preserve">
+    <value>Search amenities…</value>
+  </data>
+  <data name="Olanak ekleyin" xml:space="preserve">
+    <value>Add amenities</value>
+  </data>
+  <data name="Olanak kalıcı olarak silinir. Sadece gizlemek istiyorsanız &quot;Aktif&quot; anahtarını kapatın." xml:space="preserve">
+    <value>The amenity is deleted permanently. To only hide it, turn off "Active".</value>
+  </data>
+  <data name="Olanaklar" xml:space="preserve">
+    <value>Amenities</value>
+  </data>
+  <data name="Olanağı Düzenle" xml:space="preserve">
+    <value>Edit Amenity</value>
+  </data>
+  <data name="Olanağı Kaydet" xml:space="preserve">
+    <value>Save Amenity</value>
+  </data>
+  <data name="Olanağı Sil" xml:space="preserve">
+    <value>Delete Amenity</value>
+  </data>
+  <data name="Olanağı sil" xml:space="preserve">
+    <value>Delete amenity</value>
+  </data>
+  <data name="Olumlu Oran" xml:space="preserve">
+    <value>Positive Rate</value>
+  </data>
+  <data name="Olumlu oran:" xml:space="preserve">
+    <value>Positive rate:</value>
+  </data>
+  <data name="Onay Bekleyen" xml:space="preserve">
+    <value>Pending Approval</value>
+  </data>
+  <data name="Onay bekleyen" xml:space="preserve">
+    <value>Pending approval</value>
+  </data>
+  <data name="Onay bekleyen rezervasyon" xml:space="preserve">
+    <value>Reservations awaiting approval</value>
+  </data>
+  <data name="Onay bekleyen yorum" xml:space="preserve">
+    <value>Reviews awaiting approval</value>
+  </data>
+  <data name="Onay durumu" xml:space="preserve">
+    <value>Approval status</value>
+  </data>
+  <data name="Opsiyonel. Boş kalan dilde Türkçe metin gösterilir." xml:space="preserve">
+    <value>Optional. The Turkish text is shown for any language left empty.</value>
+  </data>
+  <data name="Ortalama Puan" xml:space="preserve">
+    <value>Average Rating</value>
+  </data>
+  <data name="Ortalama puan" xml:space="preserve">
+    <value>Average rating</value>
+  </data>
+  <data name="Pasif" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Pasif kategoriler listede kalır, misafirlere gösterilmez." xml:space="preserve">
+    <value>Inactive categories stay in the list but are not shown to guests.</value>
+  </data>
+  <data name="Pasif müşteriler için yeni rezervasyon oluşturulmaz, geçmiş kayıtları korunur." xml:space="preserve">
+    <value>No new reservations can be created for inactive customers; their history is kept.</value>
+  </data>
+  <data name="Pasif müşteriler listede yer almaz." xml:space="preserve">
+    <value>Inactive customers are not listed.</value>
+  </data>
+  <data name="Puan" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Puan Dağılımı" xml:space="preserve">
+    <value>Rating Distribution</value>
+  </data>
+  <data name="Puan analizi" xml:space="preserve">
+    <value>Rating analysis</value>
+  </data>
+  <data name="Puana göre filtrele" xml:space="preserve">
+    <value>Filter by rating</value>
+  </data>
+  <data name="Rezervasyon Bilgileri" xml:space="preserve">
+    <value>Reservation details</value>
+  </data>
+  <data name="Rezervasyon Listesi" xml:space="preserve">
+    <value>Reservation List</value>
+  </data>
+  <data name="Rezervasyon Yönetimi" xml:space="preserve">
+    <value>Reservation Management</value>
+  </data>
+  <data name="Rezervasyon ara" xml:space="preserve">
+    <value>Search reservations</value>
+  </data>
+  <data name="Rezervasyon iptal edilecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>The reservation will be cancelled. This cannot be undone. Continue?</value>
+  </data>
+  <data name="Rezervasyon ve yorumlarda kullanılacak yeni bir müşteri kaydı ekleyin." xml:space="preserve">
+    <value>Add a new customer record to use in reservations and reviews.</value>
+  </data>
+  <data name="Rezervasyon · Gelir" xml:space="preserve">
+    <value>Reservations · Revenue</value>
+  </data>
+  <data name="Rezervasyon · Harcama" xml:space="preserve">
+    <value>Reservations · Spending</value>
+  </data>
+  <data name="Rezervasyonlar" xml:space="preserve">
+    <value>Reservations</value>
+  </data>
+  <data name="Rezervasyonlara git →" xml:space="preserve">
+    <value>Go to reservations →</value>
+  </data>
+  <data name="Rezervasyonları oluşturun, onaylayın ve ödeme durumunu takip edin." xml:space="preserve">
+    <value>Create and confirm reservations and track payment status.</value>
+  </data>
+  <data name="Rezervasyonu Düzenle" xml:space="preserve">
+    <value>Edit Reservation</value>
+  </data>
+  <data name="Rezervasyonu Oluştur" xml:space="preserve">
+    <value>Create Reservation</value>
+  </data>
+  <data name="Sayfa konumu" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="Sil" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Silinmiş konaklama" xml:space="preserve">
+    <value>Deleted stay</value>
+  </data>
+  <data name="Silinmiş müşteri" xml:space="preserve">
+    <value>Deleted customer</value>
+  </data>
+  <data name="Simge" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Sistem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Sistem Yöneticisi" xml:space="preserve">
+    <value>System Administrator</value>
+  </data>
+  <data name="Sitede listelenecek yeni bir konaklama ekleyin. Metinleri Türkçe girmeniz yeterli." xml:space="preserve">
+    <value>Add a new stay to list on the site. Entering the texts in Turkish is enough.</value>
+  </data>
+  <data name="Son 30 günde" xml:space="preserve">
+    <value>In the last 30 days</value>
+  </data>
+  <data name="Son Konaklama" xml:space="preserve">
+    <value>Last Stay</value>
+  </data>
+  <data name="Son {0} ay · giriş tarihine göre, ödenmiş" xml:space="preserve">
+    <value>Last {0} months · by check-in date, paid</value>
+  </data>
+  <data name="Son {0} ayın aylık geliri, sütun grafik" xml:space="preserve">
+    <value>Monthly revenue of the last {0} months, bar chart</value>
+  </data>
+  <data name="Sonraki hafta" xml:space="preserve">
+    <value>Next week</value>
+  </data>
+  <data name="Sonraki ›" xml:space="preserve">
+    <value>Next ›</value>
+  </data>
+  <data name="Soyad" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Sıralama" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Tablo görünümü" xml:space="preserve">
+    <value>Table view</value>
+  </data>
+  <data name="Takvim" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Takvim Görünümü" xml:space="preserve">
+    <value>Calendar View</value>
+  </data>
+  <data name="Takvim →" xml:space="preserve">
+    <value>Calendar →</value>
+  </data>
+  <data name="Takvimde gösterilecek konaklama yok." xml:space="preserve">
+    <value>No stays to show on the calendar.</value>
+  </data>
+  <data name="Tarih ve Misafir" xml:space="preserve">
+    <value>Dates and Guests</value>
+  </data>
+  <data name="Tarihler" xml:space="preserve">
+    <value>Dates</value>
+  </data>
+  <data name="Taslak" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Tekrarlayan bir şikâyet yok." xml:space="preserve">
+    <value>No recurring complaints.</value>
+  </data>
+  <data name="Tekrarlayan şikâyetler" xml:space="preserve">
+    <value>Recurring complaints</value>
+  </data>
+  <data name="Telefon" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Telefon · Ülke" xml:space="preserve">
+    <value>Phone · Country</value>
+  </data>
+  <data name="Temel Bilgiler" xml:space="preserve">
+    <value>Basic Information</value>
+  </data>
+  <data name="Temel bilgiler" xml:space="preserve">
+    <value>Basic information</value>
+  </data>
+  <data name="Toplam" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Toplam Değerlendirme" xml:space="preserve">
+    <value>Total Reviews</value>
+  </data>
+  <data name="Toplam tahsil edilen gelir" xml:space="preserve">
+    <value>Total collected revenue</value>
+  </data>
+  <data name="Tutar" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Tutar Özeti" xml:space="preserve">
+    <value>Amount Summary</value>
+  </data>
+  <data name="Tüm Bölgeler" xml:space="preserve">
+    <value>All Districts</value>
+  </data>
+  <data name="Tüm Kategoriler" xml:space="preserve">
+    <value>All Categories</value>
+  </data>
+  <data name="Tüm Konaklamalar" xml:space="preserve">
+    <value>All Stays</value>
+  </data>
+  <data name="Tüm Müşteriler" xml:space="preserve">
+    <value>All Customers</value>
+  </data>
+  <data name="Tüm Olanaklar" xml:space="preserve">
+    <value>All Amenities</value>
+  </data>
+  <data name="Tüm Rezervasyonlar" xml:space="preserve">
+    <value>All Reservations</value>
+  </data>
+  <data name="Tüm değerlendirmeler" xml:space="preserve">
+    <value>All reviews</value>
+  </data>
+  <data name="Tüm puanlar" xml:space="preserve">
+    <value>All ratings</value>
+  </data>
+  <data name="Tüm yorumlar" xml:space="preserve">
+    <value>All reviews</value>
+  </data>
+  <data name="Tümü" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="VIP: en az {0} harcama veya {1} tamamlanmış konaklama" xml:space="preserve">
+    <value>VIP: at least {0} spent or {1} completed stays</value>
+  </data>
+  <data name="Vazgeç" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Vitrinde öne çıkar" xml:space="preserve">
+    <value>Feature on home page</value>
+  </data>
+  <data name="Vitrinden çıkar" xml:space="preserve">
+    <value>Remove from featured</value>
+  </data>
+  <data name="Yaklaşan girişler" xml:space="preserve">
+    <value>Upcoming check-ins</value>
+  </data>
+  <data name="Yatak" xml:space="preserve">
+    <value>Beds</value>
+  </data>
+  <data name="Yatak Odası" xml:space="preserve">
+    <value>Bedrooms</value>
+  </data>
+  <data name="Yatay (4:3 veya 16:9) bir görsel önerilir. Önizleme sağda görünür." xml:space="preserve">
+    <value>A landscape (4:3 or 16:9) image is recommended. The preview appears on the right.</value>
+  </data>
+  <data name="Yayın" xml:space="preserve">
+    <value>Publishing</value>
+  </data>
+  <data name="Yayın durumu" xml:space="preserve">
+    <value>Publishing status</value>
+  </data>
+  <data name="Yayında konaklama yok. Önce bir konaklamayı yayınlayın." xml:space="preserve">
+    <value>No published stays. Publish a stay first.</value>
+  </data>
+  <data name="Yayındaki konaklama" xml:space="preserve">
+    <value>Published stays</value>
+  </data>
+  <data name="Yayındaki yorumlar" xml:space="preserve">
+    <value>Published reviews</value>
+  </data>
+  <data name="Yayından Kaldır" xml:space="preserve">
+    <value>Unpublish</value>
+  </data>
+  <data name="Yayından kaldır (taslağa al)" xml:space="preserve">
+    <value>Unpublish (move to draft)</value>
+  </data>
+  <data name="Yayınla" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="Yeni Bölge" xml:space="preserve">
+    <value>New District</value>
+  </data>
+  <data name="Yeni Değerlendirme" xml:space="preserve">
+    <value>New Review</value>
+  </data>
+  <data name="Yeni Kategori" xml:space="preserve">
+    <value>New Category</value>
+  </data>
+  <data name="Yeni Konaklama" xml:space="preserve">
+    <value>New Stay</value>
+  </data>
+  <data name="Yeni Müşteri" xml:space="preserve">
+    <value>New Customer</value>
+  </data>
+  <data name="Yeni Olanak" xml:space="preserve">
+    <value>New Amenity</value>
+  </data>
+  <data name="Yeni Rezervasyon" xml:space="preserve">
+    <value>New Reservation</value>
+  </data>
+  <data name="Yorum" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Yorum, konaklama veya müşteri ara…" xml:space="preserve">
+    <value>Search comment, stay or customer…</value>
+  </data>
+  <data name="Yorumlara git →" xml:space="preserve">
+    <value>Go to reviews →</value>
+  </data>
+  <data name="Yorumlarda ara" xml:space="preserve">
+    <value>Search reviews</value>
+  </data>
+  <data name="Yorumları analiz et" xml:space="preserve">
+    <value>Analyze reviews</value>
+  </data>
+  <data name="Yönetici Girişi" xml:space="preserve">
+    <value>Admin Sign In</value>
+  </data>
+  <data name="Yönetim Paneli" xml:space="preserve">
+    <value>Admin Panel</value>
+  </data>
+  <data name="Yönetim menüsü" xml:space="preserve">
+    <value>Admin menu</value>
+  </data>
+  <data name="Yönetim paneline giriş yapın" xml:space="preserve">
+    <value>Sign in to the admin panel</value>
+  </data>
+  <data name="Ziyaretçilere gösterilmez" xml:space="preserve">
+    <value>Not shown to visitors</value>
+  </data>
+  <data name="adlı müşterinin bilgilerini güncelleyin." xml:space="preserve">
+    <value>— update this customer's details.</value>
+  </data>
+  <data name="aktif ·" xml:space="preserve">
+    <value>active ·</value>
+  </data>
+  <data name="beklemede ·" xml:space="preserve">
+    <value>pending ·</value>
+  </data>
+  <data name="bugün" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="bölge" xml:space="preserve">
+    <value>districts</value>
+  </data>
+  <data name="bölgesinin bilgilerini güncelleyin." xml:space="preserve">
+    <value>— update this district's details.</value>
+  </data>
+  <data name="değerlendirme" xml:space="preserve">
+    <value>reviews</value>
+  </data>
+  <data name="değerlendirmeden" xml:space="preserve">
+    <value>reviews</value>
+  </data>
+  <data name="iptal" xml:space="preserve">
+    <value>cancelled</value>
+  </data>
+  <data name="kategori" xml:space="preserve">
+    <value>categories</value>
+  </data>
+  <data name="kategorisinin bilgilerini güncelleyin. Önizleme sağ tarafta anlık güncellenir." xml:space="preserve">
+    <value>— update this category's details. The preview on the right updates instantly.</value>
+  </data>
+  <data name="kişi" xml:space="preserve">
+    <value>guests</value>
+  </data>
+  <data name="konaklama" xml:space="preserve">
+    <value>stays</value>
+  </data>
+  <data name="konaklamasının bilgilerini güncelleyin." xml:space="preserve">
+    <value>— update this stay's details.</value>
+  </data>
+  <data name="müşteri" xml:space="preserve">
+    <value>customers</value>
+  </data>
+  <data name="olanak" xml:space="preserve">
+    <value>amenities</value>
+  </data>
+  <data name="olanağının bilgilerini güncelleyin." xml:space="preserve">
+    <value>— update this amenity's details.</value>
+  </data>
+  <data name="onaylı ·" xml:space="preserve">
+    <value>confirmed ·</value>
+  </data>
+  <data name="pasif" xml:space="preserve">
+    <value>inactive</value>
+  </data>
+  <data name="pasif ·" xml:space="preserve">
+    <value>inactive ·</value>
+  </data>
+  <data name="pasif · toplam gelir" xml:space="preserve">
+    <value>inactive · total revenue</value>
+  </data>
+  <data name="rezervasyon" xml:space="preserve">
+    <value>reservations</value>
+  </data>
+  <data name="taslak ·" xml:space="preserve">
+    <value>draft ·</value>
+  </data>
+  <data name="ve üzeri puanlı yorumlar" xml:space="preserve">
+    <value>and above rated reviews</value>
+  </data>
+  <data name="yayında ·" xml:space="preserve">
+    <value>published ·</value>
+  </data>
+  <data name="yeni yorum" xml:space="preserve">
+    <value>new reviews</value>
+  </data>
+  <data name="yorum gösteriliyor" xml:space="preserve">
+    <value>reviews shown</value>
+  </data>
+  <data name="yorum yayında" xml:space="preserve">
+    <value>reviews published</value>
+  </data>
+  <data name="zorunlu alan" xml:space="preserve">
+    <value>required field</value>
+  </data>
+  <data name="zorunlu alanlar" xml:space="preserve">
+    <value>required fields</value>
+  </data>
+  <data name="{0} / gece" xml:space="preserve">
+    <value>{0} / night</value>
+  </data>
+  <data name="{0} VIP müşteri" xml:space="preserve">
+    <value>{0} VIP customers</value>
+  </data>
+  <data name="{0} değerlendirme" xml:space="preserve">
+    <value>{0} reviews</value>
+  </data>
+  <data name="{0} gece" xml:space="preserve">
+    <value>{0} nights</value>
+  </data>
+  <data name="{0} kişi" xml:space="preserve">
+    <value>{0} guests</value>
+  </data>
+  <data name="{0} kişi · {1} oda · {2} m²" xml:space="preserve">
+    <value>{0} guests · {1} rooms · {2} m²</value>
+  </data>
+  <data name="{0} misafir" xml:space="preserve">
+    <value>{0} guests</value>
+  </data>
+  <data name="{0} rezervasyon" xml:space="preserve">
+    <value>{0} reservations</value>
+  </data>
+  <data name="{0} rezervasyon · {1} konaklama" xml:space="preserve">
+    <value>{0} reservations · {1} stays</value>
+  </data>
+  <data name="{0} ve üzeri puan" xml:space="preserve">
+    <value>rating {0} and above</value>
+  </data>
+  <data name="{0} yayındaki konaklama" xml:space="preserve">
+    <value>{0} published stays</value>
+  </data>
+  <data name="{0} yorum" xml:space="preserve">
+    <value>{0} reviews</value>
+  </data>
+  <data name="{0} yorum · ortalama {1} puan · {2}" xml:space="preserve">
+    <value>{0} reviews · average rating {1} · {2}</value>
+  </data>
+  <data name="{0} yıldız" xml:space="preserve">
+    <value>{0} stars</value>
+  </data>
+  <data name="{0} – {1} arası konaklama doluluğu." xml:space="preserve">
+    <value>Stay occupancy from {0} to {1}.</value>
+  </data>
+  <data name="{0} — {1} / gece · en fazla {2} kişi" xml:space="preserve">
+    <value>{0} — {1} / night · up to {2} guests</value>
+  </data>
+  <data name="{0}%{1} geçen aya göre" xml:space="preserve">
+    <value>{0}{1}% vs. last month</value>
+  </data>
+  <data name="Çeviriler (İngilizce / Almanca)" xml:space="preserve">
+    <value>Translations (English / German)</value>
+  </data>
+  <data name="Çıkış Yap" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="Çıkış tarihi" xml:space="preserve">
+    <value>Check-out date</value>
+  </data>
+  <data name="Ödenmiş rezervasyonlar · ortalama {0} / rezervasyon" xml:space="preserve">
+    <value>Paid reservations · average {0} / reservation</value>
+  </data>
+  <data name="Önceki hafta" xml:space="preserve">
+    <value>Previous week</value>
+  </data>
+  <data name="Öne Çıkan" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Öne çıkan" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Öne çıkan olumlu yönler" xml:space="preserve">
+    <value>Highlighted strengths</value>
+  </data>
+  <data name="Öneri" xml:space="preserve">
+    <value>Suggestion</value>
+  </data>
+  <data name="Önizleme" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Önizlemedir; kesin tutarı kayıt sırasında sunucu hesaplar." xml:space="preserve">
+    <value>This is a preview; the server calculates the final amount when saving.</value>
+  </data>
+  <data name="Önümüzdeki {0} gün" xml:space="preserve">
+    <value>Next {0} days</value>
+  </data>
+  <data name="Önümüzdeki {0} günde giriş yok." xml:space="preserve">
+    <value>No check-ins in the next {0} days.</value>
+  </data>
+  <data name="Örn. Ayşe" xml:space="preserve">
+    <value>e.g. Anna</value>
+  </data>
+  <data name="Örn. Denize yürüme mesafesinde, manzaralı konaklamalar." xml:space="preserve">
+    <value>e.g. Stays with a view, within walking distance of the sea.</value>
+  </data>
+  <data name="Örn. Mitte" xml:space="preserve">
+    <value>e.g. Mitte</value>
+  </data>
+  <data name="Örn. Sahil Kenarı" xml:space="preserve">
+    <value>e.g. Seaside</value>
+  </data>
+  <data name="Örn. Saraçlar Caddesi No: 12, Merkez" xml:space="preserve">
+    <value>e.g. Oranienburger Straße 12, 10178 Berlin</value>
+  </data>
+  <data name="Örn. Spree manzaralı Altbau daire" xml:space="preserve">
+    <value>e.g. Altbau flat with Spree view</value>
+  </data>
+  <data name="Örn. Türkiye" xml:space="preserve">
+    <value>e.g. Germany</value>
+  </data>
+  <data name="Örn. Yılmaz" xml:space="preserve">
+    <value>e.g. Schmidt</value>
+  </data>
+  <data name="Örn. Ücretsiz Wi-Fi" xml:space="preserve">
+    <value>e.g. Free Wi-Fi</value>
+  </data>
+  <data name="Örn. 📶" xml:space="preserve">
+    <value>e.g. 📶</value>
+  </data>
+  <data name="Özet" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Ülke" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="öne çıkan" xml:space="preserve">
+    <value>featured</value>
+  </data>
+  <data name="İkon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="İlk bölgeyi ekleyin" xml:space="preserve">
+    <value>Add the first district</value>
+  </data>
+  <data name="İlk değerlendirmeyi ekleyin" xml:space="preserve">
+    <value>Add the first review</value>
+  </data>
+  <data name="İlk görsel kapak görselidir. En fazla {0} görsel, http(s) adresi." xml:space="preserve">
+    <value>The first image is the cover. Up to {0} images, http(s) URLs.</value>
+  </data>
+  <data name="İlk kategoriyi oluşturun" xml:space="preserve">
+    <value>Create the first category</value>
+  </data>
+  <data name="İlk konaklamayı ekleyin" xml:space="preserve">
+    <value>Add the first stay</value>
+  </data>
+  <data name="İlk müşteriyi ekleyin" xml:space="preserve">
+    <value>Add the first customer</value>
+  </data>
+  <data name="İlk olanağı ekleyin" xml:space="preserve">
+    <value>Add the first amenity</value>
+  </data>
+  <data name="İlk rezervasyonu oluşturun" xml:space="preserve">
+    <value>Create the first reservation</value>
+  </data>
+  <data name="İptal edilen rezervasyonlar gösterilmez. Çıkış günü boş sayılır." xml:space="preserve">
+    <value>Cancelled reservations are not shown. The check-out day counts as free.</value>
+  </data>
+  <data name="İpuçları" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Şifre" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="‹ Önceki" xml:space="preserve">
+    <value>‹ Previous</value>
+  </data>
+  <data name="← Bölge Listesi" xml:space="preserve">
+    <value>← District List</value>
+  </data>
+  <data name="← Konaklama Listesi" xml:space="preserve">
+    <value>← Stay List</value>
+  </data>
+  <data name="← Müşteri Listesi" xml:space="preserve">
+    <value>← Customer List</value>
+  </data>
+  <data name="← Olanak Listesi" xml:space="preserve">
+    <value>← Amenity List</value>
+  </data>
+  <data name="← Rezervasyon Listesi" xml:space="preserve">
+    <value>← Reservation List</value>
+  </data>
+  <data name="Açıklama eklenmedi" xml:space="preserve">
+    <value>No description added</value>
+  </data>
+  <data name="Kaydediliyor…" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="Geçerli bir http(s) adresi girin" xml:space="preserve">
+    <value>Enter a valid http(s) URL</value>
+  </data>
+  <data name="Yükleniyor…" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Görsel yüklenemedi, adresi kontrol edin" xml:space="preserve">
+    <value>Image could not be loaded, check the URL</value>
+  </data>
+  <data name="({0} seçili)" xml:space="preserve">
+    <value>({0} selected)</value>
+  </data>
+  <data name="Çıkış tarihi giriş tarihinden sonra olmalı." xml:space="preserve">
+    <value>Check-out date must be after check-in.</value>
+  </data>
+  <data name="Bugün %{0}" xml:space="preserve">
+    <value>Today {0}%</value>
+  </data>
+  <data name="%{0} dolu" xml:space="preserve">
+    <value>{0}% booked</value>
+  </data>
+  <data name="Analiz ediliyor…" xml:space="preserve">
+    <value>Analyzing…</value>
+  </data>
+  <data name="Analiz isteği gönderilemedi. Sayfayı yenileyip tekrar deneyin." xml:space="preserve">
+    <value>The analysis request could not be sent. Refresh the page and try again.</value>
+  </data>
+  <data name="Menüyü genişlet" xml:space="preserve">
+    <value>Expand menu</value>
+  </data>
+  <data name="Menüyü kapat" xml:space="preserve">
+    <value>Close menu</value>
+  </data>
+  <data name="Menüyü aç" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
+  <data name="Bu bölüm" xml:space="preserve">
+    <value>This section</value>
+  </data>
+  <data name="{0} ekranı henüz hazırlanmadı." xml:space="preserve">
+    <value>The {0} screen is not ready yet.</value>
+  </data>
+  <data name="Bu değerlendirme kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?" xml:space="preserve">
+    <value>This review will be deleted permanently. This cannot be undone. Continue?</value>
+  </data>
+  <data name="Daha az göster" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="En eski yorumlar üstte" xml:space="preserve">
+    <value>Oldest reviews first</value>
+  </data>
+  <data name="En yüksek puanlı yorumlar üstte" xml:space="preserve">
+    <value>Highest rated first</value>
+  </data>
+  <data name="En düşük puanlı yorumlar üstte" xml:space="preserve">
+    <value>Lowest rated first</value>
+  </data>
+  <data name="{0} yorum gösteriliyor" xml:space="preserve">
+    <value>{0} reviews shown</value>
+  </data>
+  <data name="Kategori adı" xml:space="preserve">
+    <value>Category name</value>
+  </data>
+  <data name="Ev" xml:space="preserve">
+    <value>House</value>
+  </data>
+  <data name="Plaj" xml:space="preserve">
+    <value>Beach</value>
+  </data>
+  <data name="Şehir" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Havuz" xml:space="preserve">
+    <value>Pool</value>
+  </data>
+  <data name="Göl" xml:space="preserve">
+    <value>Lake</value>
+  </data>
+  <data name="Orman" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Tarihi" xml:space="preserve">
+    <value>Historic</value>
+  </data>
+  <data name="Lüks" xml:space="preserve">
+    <value>Luxury</value>
+  </data>
+  <data name="Aile" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Kayak" xml:space="preserve">
+    <value>Ski</value>
+  </data>
+  <data name="Kamp" xml:space="preserve">
+    <value>Camping</value>
+  </data>
 </root>

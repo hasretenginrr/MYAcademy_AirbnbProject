@@ -28,8 +28,8 @@
     function updatePreview() {
         var name = nameInput.value.trim();
         var desc = descInput.value.trim();
-        document.querySelectorAll(".pv-name").forEach(function (el) { setText(el, name, "Kategori adı"); });
-        setText(document.getElementById("pvDesc"), desc, "Açıklama eklenmedi");
+        document.querySelectorAll(".pv-name").forEach(function (el) { setText(el, name, T("Kategori adı")); });
+        setText(document.getElementById("pvDesc"), desc, T("Açıklama eklenmedi"));
 
         var checked = form.querySelector('input[name="Icon"]:checked');
         var svg = checked ? form.querySelector('label[for="' + checked.id + '"] svg').outerHTML : EMPTY_ICON;
@@ -38,11 +38,11 @@
         var on = activeInput.checked;
         var badge = document.getElementById("pvStatus");
         badge.className = "badge " + (on ? "b-ok" : "b-done");
-        badge.textContent = on ? "Aktif" : "Pasif";
-        document.getElementById("activeTitle").textContent = on ? "Aktif" : "Pasif";
+        badge.textContent = on ? T("Aktif") : T("Pasif");
+        document.getElementById("activeTitle").textContent = on ? T("Aktif") : T("Pasif");
         document.getElementById("activeHint").textContent = on
-            ? "Kategori misafirlere gösterilir."
-            : "Kategori kaydedilir ancak misafirlere gösterilmez.";
+            ? T("Kategori misafirlere gösterilir.")
+            : T("Kategori kaydedilir ancak misafirlere gösterilmez.");
 
         updateCounters();
     }
@@ -53,8 +53,8 @@
     // İstemci doğrulaması: sunucuya gitmeden boş ad / seçilmemiş ikon uyarısı (asıl kontrol DTO'da)
     form.addEventListener("submit", function (e) {
         var errors = [];
-        if (!nameInput.value.trim()) errors.push({ el: nameInput, msg: "Kategori adı zorunludur." });
-        if (!form.querySelector('input[name="Icon"]:checked')) errors.push({ el: form.querySelector('input[name="Icon"]'), msg: "Lütfen bir ikon seçin." });
+        if (!nameInput.value.trim()) errors.push({ el: nameInput, msg: T("Kategori adı zorunludur.") });
+        if (!form.querySelector('input[name="Icon"]:checked')) errors.push({ el: form.querySelector('input[name="Icon"]'), msg: T("Lütfen bir ikon seçin.") });
 
         form.querySelectorAll(".cc-client-error").forEach(function (x) { x.remove(); });
         nameInput.classList.remove("input-validation-error");
@@ -79,7 +79,7 @@
         // Çift gönderimi engelle
         var btn = document.getElementById("saveBtn");
         btn.disabled = true;
-        btn.lastChild.textContent = " Kaydediliyor…";
+        btn.lastChild.textContent = " " + T("Kaydediliyor…");
     });
 
     updatePreview();

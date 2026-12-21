@@ -1,45 +1,45 @@
 ﻿@using MYAcademy_AirbnbProject.Dtos.ReviewDtos
 @model ReviewStatisticsDto
 
-<section class="rl-stats" aria-label="Değerlendirme özeti">
+<section class="rl-stats" aria-label="@Localizer["Değerlendirme özeti"]">
     <article class="rl-stat">
         <div class="rl-stat-top">
             <span class="rl-stat-icon ic-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z" /></svg></span>
-            <span class="rl-stat-label">Ortalama Puan</span>
+            <span class="rl-stat-label">@Localizer["Ortalama Puan"]</span>
         </div>
         <div class="rl-stat-value">@Model.AverageRating.ToString("0.0")<small>/ 5</small></div>
-        <p class="rl-stat-note"><b>@Model.TotalCount</b> değerlendirmeden</p>
+        <p class="rl-stat-note"><b>@Model.TotalCount</b> @Localizer["değerlendirmeden"]</p>
     </article>
     <article class="rl-stat">
         <div class="rl-stat-top">
             <span class="rl-stat-icon ic-total"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1 1 0 011 1v9a1 1 0 01-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 01-1-1v-9a1 1 0 011-1z" /><path d="M8 9.5h8M8 12.5h5" /></svg></span>
-            <span class="rl-stat-label">Toplam Değerlendirme</span>
+            <span class="rl-stat-label">@Localizer["Toplam Değerlendirme"]</span>
         </div>
         <div class="rl-stat-value">@Model.TotalCount</div>
-        <p class="rl-stat-note">Son 30 günde <b>@Model.Last30DaysCount</b> yeni yorum</p>
+        <p class="rl-stat-note">@Localizer["Son 30 günde"] <b>@Model.Last30DaysCount</b> @Localizer["yeni yorum"]</p>
     </article>
     <article class="rl-stat">
         <div class="rl-stat-top">
             <span class="rl-stat-icon ic-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg></span>
-            <span class="rl-stat-label">Onay Bekleyen</span>
+            <span class="rl-stat-label">@Localizer["Onay Bekleyen"]</span>
         </div>
         <div class="rl-stat-value">@Model.PendingCount</div>
-        <p class="rl-stat-note"><b>@Model.ApprovedCount</b> yorum yayında</p>
+        <p class="rl-stat-note"><b>@Model.ApprovedCount</b> @Localizer["yorum yayında"]</p>
     </article>
     <article class="rl-stat">
         <div class="rl-stat-top">
             <span class="rl-stat-icon ic-reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" /></svg></span>
-            <span class="rl-stat-label">Gizlenen</span>
+            <span class="rl-stat-label">@Localizer["Gizlenen"]</span>
         </div>
         <div class="rl-stat-value">@Model.HiddenCount</div>
-        <p class="rl-stat-note">Ziyaretçilere gösterilmez</p>
+        <p class="rl-stat-note">@Localizer["Ziyaretçilere gösterilmez"]</p>
     </article>
     <article class="rl-stat">
         <div class="rl-stat-top">
             <span class="rl-stat-icon ic-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M8.5 12.2l2.4 2.4 4.6-4.9" /></svg></span>
-            <span class="rl-stat-label">Olumlu Oran</span>
+            <span class="rl-stat-label">@Localizer["Olumlu Oran"]</span>
         </div>
         <div class="rl-stat-value">%@Model.PositivePercent</div>
-        <p class="rl-stat-note"><b>@ReviewStatisticsDto.PositiveMinRating</b> ve üzeri puanlı yorumlar</p>
+        <p class="rl-stat-note"><b>@ReviewStatisticsDto.PositiveMinRating</b> @Localizer["ve üzeri puanlı yorumlar"]</p>
     </article>
 </section>

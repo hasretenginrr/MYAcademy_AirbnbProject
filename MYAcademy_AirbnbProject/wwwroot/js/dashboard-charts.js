@@ -13,8 +13,8 @@
     var surface = token("--card", "#FFFFFF");
     var font = token("--font-body", "system-ui, sans-serif");
 
-    var euro = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-    var compact = new Intl.NumberFormat("tr-TR", { notation: "compact", maximumFractionDigits: 1 });
+    var euro = new Intl.NumberFormat(window.STAYORA_LOCALE || "tr-TR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    var compact = new Intl.NumberFormat(window.STAYORA_LOCALE || "tr-TR", { notation: "compact", maximumFractionDigits: 1 });
 
     function read(id) {
         var el = document.getElementById(id);
@@ -85,7 +85,7 @@
             ctx.font = "12px " + font;
             ctx.textAlign = "center";
             ctx.textBaseline = "top";
-            ctx.fillText("Bugün %" + points[index].value, x, area.top);
+            ctx.fillText(T("Bugün %{0}", points[index].value), x, area.top);
             ctx.restore();
         }
     };
@@ -98,7 +98,7 @@
             data: {
                 labels: revenue.map(function (p) { return p.label; }),
                 datasets: [{
-                    label: "Gelir",
+                    label: T("Gelir"),
                     data: revenue.map(function (p) { return p.value; }),
                     backgroundColor: series,
                     hoverBackgroundColor: hexToRgba(series, 0.8),
@@ -141,7 +141,7 @@
             data: {
                 labels: occupancy.map(function (p) { return p.label; }),
                 datasets: [{
-                    label: "Doluluk",
+                    label: T("Doluluk"),
                     data: occupancy.map(function (p) { return p.value; }),
                     borderColor: series,
                     borderWidth: 2,
@@ -167,9 +167,9 @@
                         callbacks: {
                             title: function (items) {
                                 var p = occupancy[items[0].dataIndex];
-                                return p.current ? p.label + " (bugün)" : p.label;
+                                return p.current ? p.label + " (" + T("bugün") + ")" : p.label;
                             },
-                            label: function (c) { return "%" + c.parsed.y + " dolu"; }
+                            label: function (c) { return T("%{0} dolu", c.parsed.y); }
                         }
                     })
                 },

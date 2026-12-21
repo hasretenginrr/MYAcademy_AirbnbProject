@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Dtos.CategoryDtos
 @model List<ResultCategoryDto>
 @{
-    ViewData["Title"] = "Kategoriler";
+    ViewData["Title"] = Localizer["Kategoriler"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
@@ -17,13 +17,13 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Kategoriler</h1>
-        <p>Konaklamaların gruplandığı kategorileri görüntüleyin ve yönetin.</p>
+        <h1>@Localizer["Kategoriler"]</h1>
+        <p>@Localizer["Konaklamaların gruplandığı kategorileri görüntüleyin ve yönetin."]</p>
     </div>
     <div class="page-actions">
         <a class="btn btn-accent" asp-action="CreateCategory">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Kategori
+            @Localizer["Yeni Kategori"]
         </a>
     </div>
 </section>
@@ -31,8 +31,8 @@
 <!-- ▼▼▼ Kategori tablosu ▼▼▼ -->
 <section class="card" aria-labelledby="categoryTableTitle">
     <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
-        <h2 id="categoryTableTitle">Tüm Kategoriler <span class="count-chip">@categories.Count</span></h2>
-        <span class="meta">Kayıt sırasına göre</span>
+        <h2 id="categoryTableTitle">@Localizer["Tüm Kategoriler"] <span class="count-chip">@categories.Count</span></h2>
+        <span class="meta">@Localizer["Kayıt sırasına göre"]</span>
     </div>
 
     @if (categories.Any())
@@ -40,9 +40,9 @@
         <div class="ct-tools">
             <label class="ct-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" data-table-search placeholder="Kategori ara…" aria-label="Kategori ara" autocomplete="off" />
+                <input type="search" data-table-search placeholder="@Localizer["Kategori ara…"]" aria-label="@Localizer["Kategori ara"]" autocomplete="off" />
             </label>
-            <span class="ct-stats"><b>@activeCount</b> aktif · <b>@passiveCount</b> pasif</span>
+            <span class="ct-stats"><b>@activeCount</b> @Localizer["aktif ·"] <b>@passiveCount</b> @Localizer["pasif"]</span>
         </div>
     }
 
@@ -51,10 +51,10 @@
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Açıklama</th>
-                    <th scope="col">Durum</th>
-                    <th scope="col" class="t-right">İşlemler</th>
+                    <th scope="col">@Localizer["Kategori"]</th>
+                    <th scope="col">@Localizer["Açıklama"]</th>
+                    <th scope="col">@Localizer["Durum"]</th>
+                    <th scope="col" class="t-right">@Localizer["İşlemler"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -62,7 +62,7 @@
                 {
                     <tr>
                         <td class="ct-empty" colspan="5">
-                            Henüz kategori eklenmemiş. <a asp-action="CreateCategory">İlk kategoriyi oluşturun</a>.
+                            @Localizer["Henüz kategori eklenmemiş."] <a asp-action="CreateCategory">@Localizer["İlk kategoriyi oluşturun"]</a>.
                         </td>
                     </tr>
                 }
@@ -74,9 +74,9 @@
                         var icon = CategoryIcons.Find(item.Icon);
                         <tr data-search="@($"{item.CategoryName} {item.CategoryNameEn} {item.CategoryNameDe}")">
                             <td class="c-no">@rowNo</td>
-                            <td data-label="Kategori">
+                            <td data-label="@Localizer["Kategori"]">
                                 <div class="ct-district">
-                                    <span class="am-icon @(icon is null ? "is-empty" : "")" title="@icon?.Label">
+                                    <span class="am-icon @(icon is null ? "is-empty" : "")" title="@(icon is null ? "" : Localizer[icon.Label].Value)">
                                         @if (icon is null)
                                         {
                                             @:—
@@ -96,35 +96,35 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="c-desc" data-label="Açıklama">
+                            <td class="c-desc" data-label="@Localizer["Açıklama"]">
                                 <div class="ct-desc" title="@item.DisplayDescription">@(string.IsNullOrWhiteSpace(item.DisplayDescription) ? "—" : item.DisplayDescription)</div>
                             </td>
-                            <td class="c-status" data-label="Durum">
+                            <td class="c-status" data-label="@Localizer["Durum"]">
                                 @if (item.IsActive)
                                 {
-                                    <span class="badge b-ok">Aktif</span>
+                                    <span class="badge b-ok">@Localizer["Aktif"]</span>
                                 }
                                 else
                                 {
-                                    <span class="badge b-done">Pasif</span>
+                                    <span class="badge b-done">@Localizer["Pasif"]</span>
                                 }
                                 @if (item.IsFeatured)
                                 {
-                                    <span class="badge b-wait">Öne çıkan</span>
+                                    <span class="badge b-wait">@Localizer["Öne çıkan"]</span>
                                 }
                             </td>
                             <td class="c-act">
                                 <div class="ct-actions">
                                     <a class="ct-btn" asp-action="UpdateCategory" asp-route-id="@item.CategoryId">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4" /></svg>
-                                        Düzenle
+                                        @Localizer["Düzenle"]
                                     </a>
                                     <form asp-action="DeleteCategory" method="post" style="margin:0"
-                                          data-confirm="@($"\"{item.CategoryName}\" kategorisi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")">
+                                          data-confirm="@Localizer.GetString("\"{0}\" kategorisi silinecek. Bu işlem geri alınamaz. Devam edilsin mi?", item.CategoryName).Value">
                                         <input type="hidden" name="id" value="@item.CategoryId" />
                                         <button type="submit" class="ct-btn is-danger">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" /></svg>
-                                            Sil
+                                            @Localizer["Sil"]
                                         </button>
                                     </form>
                                 </div>
@@ -132,14 +132,14 @@
                         </tr>
                     }
                     <tr id="noMatchRow" hidden>
-                        <td class="ct-empty" colspan="5">Aramanızla eşleşen kategori bulunamadı.</td>
+                        <td class="ct-empty" colspan="5">@Localizer["Aramanızla eşleşen kategori bulunamadı."]</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 
-    <div class="ct-foot">Toplam <b>@categories.Count</b> kategori</div>
+    <div class="ct-foot">@Localizer["Toplam"] <b>@categories.Count</b> @Localizer["kategori"]</div>
 </section>
 
 <script src="~/js/admin-list.js" asp-append-version="true"></script>

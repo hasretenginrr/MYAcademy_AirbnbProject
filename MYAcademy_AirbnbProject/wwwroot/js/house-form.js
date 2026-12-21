@@ -37,12 +37,12 @@
         var counter = $("amenityCount");
         if (!counter) return;
         var n = form.querySelectorAll('input[name="AmenityIds"]:checked').length;
-        counter.textContent = n ? "(" + n + " seçili)" : "";
+        counter.textContent = n ? T("({0} seçili)", n) : "";
     }
 
     // --- Önizleme ---
     var pvImg = $("pvImg"), pvWrap = $("pvImgWrap"), pvImgText = $("pvImgText");
-    var IMG_HINT = "Kapak görseli burada görünür";
+    var IMG_HINT = T("Kapak görseli burada görünür");
     var lastUrl = null;
 
     function selectedText(id) {
@@ -65,32 +65,32 @@
         if (!/^https?:\/\//i.test(first)) {
             pvWrap.classList.remove("has-img");
             pvImg.removeAttribute("src");
-            pvImgText.textContent = first ? "Geçerli bir http(s) adresi girin" : IMG_HINT;
+            pvImgText.textContent = first ? T("Geçerli bir http(s) adresi girin") : IMG_HINT;
             return;
         }
-        pvImgText.textContent = "Yükleniyor…";
+        pvImgText.textContent = T("Yükleniyor…");
         pvImg.src = first;
     }
     pvImg.addEventListener("load", function () { pvWrap.classList.add("has-img"); });
     pvImg.addEventListener("error", function () {
         pvWrap.classList.remove("has-img");
-        pvImgText.textContent = "Görsel yüklenemedi, adresi kontrol edin";
+        pvImgText.textContent = T("Görsel yüklenemedi, adresi kontrol edin");
     });
 
     function syncPreview() {
-        setText($("pvTitle"), $("Title").value, "Konaklama başlığı");
+        setText($("pvTitle"), $("Title").value, T("Konaklama başlığı"));
 
         var meta = [selectedText("CategoryId"), selectedText("DistrictId")].filter(Boolean).join(" · ");
-        setText($("pvMeta"), meta, "Kategori · Bölge");
+        setText($("pvMeta"), meta, T("Kategori · Bölge"));
 
         var price = parseInt($("PricePerNight").value, 10);
-        $("pvPrice").textContent = price > 0 ? price.toLocaleString("tr-TR") + " €" : "—";
+        $("pvPrice").textContent = price > 0 ? price.toLocaleString(window.STAYORA_LOCALE || "tr-TR") + " €" : "—";
         $("pvGuests").textContent = $("GuestCapacity").value || "—";
 
         var published = $("IsPublished").checked, featured = $("IsFeatured").checked;
         $("pvStatus").innerHTML =
-            (published ? '<span class="badge b-ok">Yayında</span>' : '<span class="badge b-done">Taslak</span>') +
-            (featured ? ' <span class="badge b-wait">Öne çıkan</span>' : "");
+            (published ? '<span class="badge b-ok">' + T("Yayında") + '</span>' : '<span class="badge b-done">' + T("Taslak") + '</span>') +
+            (featured ? ' <span class="badge b-wait">' + T("Öne çıkan") + '</span>' : "");
 
         syncCover();
         syncAmenities();

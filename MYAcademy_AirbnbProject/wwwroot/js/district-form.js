@@ -9,7 +9,7 @@
     if (!form || !nameIn || !descIn || !imgIn || !activeIn) return;
 
     var pvImg = $("pvImg"), pvWrap = $("pvImgWrap"), pvImgText = $("pvImgText");
-    var IMG_HINT = "Görsel URL'si girildiğinde burada görünür";
+    var IMG_HINT = T("Görsel URL'si girildiğinde burada görünür");
 
     // --- Önizleme ---
     function setText(el, value, fallback) {
@@ -23,25 +23,25 @@
         if (!/^https?:\/\//i.test(url)) {
             pvWrap.classList.remove("has-img");
             pvImg.removeAttribute("src");
-            pvImgText.textContent = url ? "Geçerli bir http(s) adresi girin" : IMG_HINT;
+            pvImgText.textContent = url ? T("Geçerli bir http(s) adresi girin") : IMG_HINT;
             return;
         }
-        pvImgText.textContent = "Yükleniyor…";
+        pvImgText.textContent = T("Yükleniyor…");
         pvImg.src = url;
     }
     pvImg.addEventListener("load", function () { pvWrap.classList.add("has-img"); });
     pvImg.addEventListener("error", function () {
         pvWrap.classList.remove("has-img");
-        pvImgText.textContent = "Görsel yüklenemedi, adresi kontrol edin";
+        pvImgText.textContent = T("Görsel yüklenemedi, adresi kontrol edin");
     });
 
     function syncPreview() {
-        setText($("pvName"), nameIn.value, "Bölge adı");
-        setText($("pvDesc"), descIn.value, "Açıklama burada görünecek.");
+        setText($("pvName"), nameIn.value, T("Bölge adı"));
+        setText($("pvDesc"), descIn.value, T("Açıklama burada görünecek."));
         $("descCount").textContent = descIn.value.length;
         $("pvStatus").innerHTML = activeIn.checked
-            ? '<span class="badge b-ok">Aktif</span>'
-            : '<span class="badge b-done">Pasif</span>';
+            ? '<span class="badge b-ok">' + T("Aktif") + '</span>'
+            : '<span class="badge b-done">' + T("Pasif") + '</span>';
     }
 
     var imgTimer;

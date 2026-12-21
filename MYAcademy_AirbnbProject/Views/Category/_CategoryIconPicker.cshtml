@@ -3,14 +3,14 @@
 @* Kategori ikon seçici. Model: seçili ikon anahtarı (yoksa null). Seçenekler CategoryIcons kataloğundan gelir. *@
 
 <fieldset class="cc-icons">
-    <legend class="sr-only">Kategori ikonu</legend>
+    <legend class="sr-only">@Localizer["Kategori ikonu"]</legend>
     @foreach (var icon in CategoryIcons.All)
     {
         <div class="cc-icon">
             <input type="radio" name="Icon" id="icon-@icon.Key" value="@icon.Key" checked="@(Model == icon.Key)" required />
-            <label for="icon-@icon.Key" data-label="@icon.Label">
+            <label for="icon-@icon.Key" data-label="@Localizer[icon.Label]">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(icon.SvgPaths)</svg>
-                @icon.Label
+                @Localizer[icon.Label]
             </label>
         </div>
     }
