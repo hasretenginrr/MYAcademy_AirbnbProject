@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using MYAcademy_AirbnbProject.Localization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -40,7 +41,7 @@ namespace MYAcademy_AirbnbProject.Controllers
             var admin = await _adminService.ValidateCredentialsAsync(loginDto);
             if (admin is null)
             {
-                ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
+                ModelState.AddModelError(string.Empty, AppText.Get("Kullanıcı adı veya şifre hatalı."));
                 return View(loginDto);
             }
 

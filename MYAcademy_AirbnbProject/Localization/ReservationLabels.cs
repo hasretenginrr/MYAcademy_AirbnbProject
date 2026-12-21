@@ -6,18 +6,18 @@ namespace MYAcademy_AirbnbProject.Localization
     {
         public static string Status(ReservationStatus status) => status switch
         {
-            ReservationStatus.Pending => "Beklemede",
-            ReservationStatus.Confirmed => "Onaylandı",
-            ReservationStatus.Completed => "Tamamlandı",
-            ReservationStatus.Cancelled => "İptal edildi",
+            ReservationStatus.Pending => AppText.Get("Beklemede"),
+            ReservationStatus.Confirmed => AppText.Get("Onaylandı"),
+            ReservationStatus.Completed => AppText.Get("Tamamlandı"),
+            ReservationStatus.Cancelled => AppText.Get("İptal edildi"),
             _ => status.ToString()
         };
 
         public static string StatusAction(ReservationStatus status) => status switch
         {
-            ReservationStatus.Confirmed => "Onayla",
-            ReservationStatus.Completed => "Tamamla",
-            ReservationStatus.Cancelled => "İptal Et",
+            ReservationStatus.Confirmed => AppText.Get("Onayla"),
+            ReservationStatus.Completed => AppText.Get("Tamamla"),
+            ReservationStatus.Cancelled => AppText.Get("İptal Et"),
             _ => status.ToString()
         };
 
@@ -32,16 +32,16 @@ namespace MYAcademy_AirbnbProject.Localization
 
         public static string Payment(PaymentStatus status) => status switch
         {
-            PaymentStatus.Unpaid => "Ödenmedi",
-            PaymentStatus.Paid => "Ödendi",
-            PaymentStatus.Refunded => "İade edildi",
+            PaymentStatus.Unpaid => AppText.Get("Ödenmedi"),
+            PaymentStatus.Paid => AppText.Get("Ödendi"),
+            PaymentStatus.Refunded => AppText.Get("İade edildi"),
             _ => status.ToString()
         };
 
         public static string PaymentAction(PaymentStatus status) => status switch
         {
-            PaymentStatus.Paid => "Ödendi İşaretle",
-            PaymentStatus.Refunded => "İade Et",
+            PaymentStatus.Paid => AppText.Get("Ödendi İşaretle"),
+            PaymentStatus.Refunded => AppText.Get("İade Et"),
             _ => status.ToString()
         };
 

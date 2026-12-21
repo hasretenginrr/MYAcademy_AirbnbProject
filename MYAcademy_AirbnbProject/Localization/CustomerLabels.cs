@@ -20,8 +20,8 @@ namespace MYAcademy_AirbnbProject.Localization
         public static string Segment(CustomerSegment segment) => segment switch
         {
             CustomerSegment.Vip => "VIP",
-            CustomerSegment.Regular => "Düzenli",
-            _ => "Yeni"
+            CustomerSegment.Regular => AppText.Get("Düzenli"),
+            _ => AppText.Get("Yeni")
         };
 
         public static string SegmentBadge(CustomerSegment segment) => segment switch

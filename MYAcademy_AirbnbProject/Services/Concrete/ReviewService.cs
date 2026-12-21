@@ -94,10 +94,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         {
             var current = await FindAsync(id);
             if (current is null)
-                return "Değerlendirme bulunamadı.";
+                return AppText.Get("Değerlendirme bulunamadı.");
 
             if (!ReviewStatusRules.CanChange(current.Status, newStatus))
-                return $"\"{ReviewLabels.Status(current.Status)}\" durumundaki değerlendirme \"{ReviewLabels.Status(newStatus)}\" yapılamaz.";
+                return AppText.Get("\"{0}\" durumundaki değerlendirme \"{1}\" yapılamaz.", ReviewLabels.Status(current.Status), ReviewLabels.Status(newStatus));
 
             await _reviewCollection.UpdateOneAsync(
                 x => x.ReviewId == current.ReviewId,

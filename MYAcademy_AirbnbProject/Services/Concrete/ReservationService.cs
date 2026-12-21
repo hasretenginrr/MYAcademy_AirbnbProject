@@ -187,25 +187,25 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 : null;
 
             if (house is null || !house.IsPublished)
-                errors[nameof(CreateReservationDto.HouseId)] = "Seçilen konaklama bulunamadı veya yayında değil.";
+                errors[nameof(CreateReservationDto.HouseId)] = AppText.Get("Seçilen konaklama bulunamadı veya yayında değil.");
             else if (guestCount > house.GuestCapacity)
-                errors[nameof(CreateReservationDto.GuestCount)] = $"Bu konaklama en fazla {house.GuestCapacity} misafir alabilir.";
+                errors[nameof(CreateReservationDto.GuestCount)] = AppText.Get("Bu konaklama en fazla {0} misafir alabilir.", house.GuestCapacity);
 
             var appUser = ObjectId.TryParse(dto.AppUserId, out _)
                 ? await _appUserCollection.Find(x => x.AppUserId == dto.AppUserId).FirstOrDefaultAsync()
                 : null;
 
             if (appUser is null)
-                errors[nameof(CreateReservationDto.AppUserId)] = "Seçilen müşteri bulunamadı.";
+                errors[nameof(CreateReservationDto.AppUserId)] = AppText.Get("Seçilen müşteri bulunamadı.");
             else if (!appUser.IsActive)
-                errors[nameof(CreateReservationDto.AppUserId)] = "Pasif müşteri için rezervasyon oluşturulamaz.";
+                errors[nameof(CreateReservationDto.AppUserId)] = AppText.Get("Pasif müşteri için rezervasyon oluşturulamaz.");
 
             if (errors.Count > 0)
                 return errors;
 
             if (await HasOverlapAsync(house!.HouseId, checkIn, checkOut, excludeReservationId: null))
             {
-                errors[nameof(CreateReservationDto.CheckInDate)] = "Bu tarihlerde konaklama dolu.";
+                errors[nameof(CreateReservationDto.CheckInDate)] = AppText.Get("Bu tarihlerde konaklama dolu.");
                 return errors;
             }
 
@@ -231,13 +231,13 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             var current = await FindAsync(dto.ReservationId);
             if (current is null)
             {
-                errors[string.Empty] = "Rezervasyon bulunamadı.";
+                errors[string.Empty] = AppText.Get("Rezervasyon bulunamadı.");
                 return errors;
             }
 
             if (!ReservationStatusRules.IsEditable(current.Status))
             {
-                errors[string.Empty] = "Tamamlanmış veya iptal edilmiş rezervasyon düzenlenemez.";
+                errors[string.Empty] = AppText.Get("Tamamlanmış veya iptal edilmiş rezervasyon düzenlenemez.");
                 return errors;
             }
 
@@ -253,16 +253,16 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 : null;
 
             if (house is null)
-                errors[string.Empty] = "Rezervasyonun konaklaması silinmiş; düzenleme yapılamaz.";
+                errors[string.Empty] = AppText.Get("Rezervasyonun konaklaması silinmiş; düzenleme yapılamaz.");
             else if (guestCount > house.GuestCapacity)
-                errors[nameof(UpdateReservationDto.GuestCount)] = $"Bu konaklama en fazla {house.GuestCapacity} misafir alabilir.";
+                errors[nameof(UpdateReservationDto.GuestCount)] = AppText.Get("Bu konaklama en fazla {0} misafir alabilir.", house.GuestCapacity);
 
             if (errors.Count > 0)
                 return errors;
 
             if (await HasOverlapAsync(current.HouseId, checkIn, checkOut, excludeReservationId: current.ReservationId))
             {
-                errors[nameof(UpdateReservationDto.CheckInDate)] = "Bu tarihlerde konaklama dolu.";
+                errors[nameof(UpdateReservationDto.CheckInDate)] = AppText.Get("Bu tarihlerde konaklama dolu.");
                 return errors;
             }
 
@@ -280,13 +280,13 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         {
             var current = await FindAsync(id);
             if (current is null)
-                return "Rezervasyon bulunamadı.";
+                return AppText.Get("Rezervasyon bulunamadı.");
 
             if (!ReservationStatusRules.CanChange(current.Status, newStatus))
-                return $"\"{ReservationLabels.Status(current.Status)}\" durumundaki rezervasyon \"{ReservationLabels.Status(newStatus)}\" yapılamaz.";
+                return AppText.Get("\"{0}\" durumundaki rezervasyon \"{1}\" yapılamaz.", ReservationLabels.Status(current.Status), ReservationLabels.Status(newStatus));
 
             if (newStatus == ReservationStatus.Completed && current.CheckOutDate > Today())
-                return "Çıkış tarihi gelmeden rezervasyon tamamlanamaz.";
+                return AppText.Get("Çıkış tarihi gelmeden rezervasyon tamamlanamaz.");
 
             var update = Builders<Reservation>.Update.Set(x => x.Status, newStatus);
 
@@ -301,10 +301,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         {
             var current = await FindAsync(id);
             if (current is null)
-                return "Rezervasyon bulunamadı.";
+                return AppText.Get("Rezervasyon bulunamadı.");
 
             if (!ReservationStatusRules.CanChangePayment(current.Status, current.PaymentStatus, newPaymentStatus))
-                return $"Ödeme durumu \"{ReservationLabels.Payment(current.PaymentStatus)}\" iken \"{ReservationLabels.Payment(newPaymentStatus)}\" yapılamaz.";
+                return AppText.Get("Ödeme durumu \"{0}\" iken \"{1}\" yapılamaz.", ReservationLabels.Payment(current.PaymentStatus), ReservationLabels.Payment(newPaymentStatus));
 
             await _reservationCollection.UpdateOneAsync(
                 x => x.ReservationId == current.ReservationId,
@@ -353,10 +353,10 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             Dictionary<string, string> errors, string checkInKey, string checkOutKey)
         {
             if (mustNotBePast && checkIn < Today())
-                errors[checkInKey] = "Giriş tarihi geçmiş bir tarih olamaz.";
+                errors[checkInKey] = AppText.Get("Giriş tarihi geçmiş bir tarih olamaz.");
 
             if (checkOut <= checkIn)
-                errors[checkOutKey] = "Çıkış tarihi giriş tarihinden sonra olmalıdır.";
+                errors[checkOutKey] = AppText.Get("Çıkış tarihi giriş tarihinden sonra olmalıdır.");
         }
 
         private static decimal CalculateTotal(DateTime checkIn, DateTime checkOut, decimal nightlyPrice) =>

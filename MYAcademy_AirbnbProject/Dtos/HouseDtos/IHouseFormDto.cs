@@ -1,3 +1,4 @@
+using MYAcademy_AirbnbProject.Localization;
 using System.ComponentModel.DataAnnotations;
 
 namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
@@ -38,10 +39,10 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
             var urls = (dto.Images ?? new()).Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
 
             if (urls.Count == 0)
-                yield return new ValidationResult("En az bir görsel URL'si girin.", [nameof(IHouseFormDto.Images)]);
+                yield return new ValidationResult(AppText.Get("En az bir görsel URL'si girin."), [nameof(IHouseFormDto.Images)]);
 
             if (urls.Count > MaxImages)
-                yield return new ValidationResult($"En fazla {MaxImages} görsel eklenebilir.", [nameof(IHouseFormDto.Images)]);
+                yield return new ValidationResult(AppText.Get("En fazla {0} görsel eklenebilir.", MaxImages), [nameof(IHouseFormDto.Images)]);
 
             foreach (var url in urls)
             {
@@ -50,7 +51,7 @@ namespace MYAcademy_AirbnbProject.Dtos.HouseDtos
 
                 if (!isHttp || url.Length > MaxImageUrlLength)
                 {
-                    yield return new ValidationResult($"Geçersiz görsel adresi: {url}", [nameof(IHouseFormDto.Images)]);
+                    yield return new ValidationResult(AppText.Get("Geçersiz görsel adresi: {0}", url), [nameof(IHouseFormDto.Images)]);
                     yield break;
                 }
             }

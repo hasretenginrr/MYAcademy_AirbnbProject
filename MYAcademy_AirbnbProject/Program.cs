@@ -52,9 +52,30 @@ builder.Services.AddScoped<MongoIndexInitializer>();
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
+// Doğrulama mesajları da SharedResource'tan çevrilir: DTO'lardaki Türkçe ErrorMessage metni anahtar olarak kullanılır
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()
-    .AddDataAnnotationsLocalization();
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(MYAcademy_AirbnbProject.SharedResource)));
+
+// Model binding'in İngilizce varsayılan mesajları ("The value '' is invalid") seçili dile çevrilir
+builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
+    .Configure<Microsoft.Extensions.Localization.IStringLocalizerFactory>((options, factory) =>
+    {
+        var localizer = factory.Create(typeof(MYAcademy_AirbnbProject.SharedResource));
+        var messages = options.ModelBindingMessageProvider;
+        messages.SetValueMustNotBeNullAccessor(_ => localizer["Bu alan zorunludur."]);
+        messages.SetMissingBindRequiredValueAccessor(_ => localizer["Bu alan zorunludur."]);
+        messages.SetMissingKeyOrValueAccessor(() => localizer["Bu alan zorunludur."]);
+        messages.SetMissingRequestBodyRequiredValueAccessor(() => localizer["Bu alan zorunludur."]);
+        messages.SetAttemptedValueIsInvalidAccessor((value, _) => localizer["\"{0}\" geçerli bir değer değil.", value]);
+        messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => localizer["\"{0}\" geçerli bir değer değil.", value]);
+        messages.SetUnknownValueIsInvalidAccessor(_ => localizer["Girilen değer geçerli değil."]);
+        messages.SetNonPropertyUnknownValueIsInvalidAccessor(() => localizer["Girilen değer geçerli değil."]);
+        messages.SetValueIsInvalidAccessor(value => localizer["\"{0}\" geçerli bir değer değil.", value]);
+        messages.SetValueMustBeANumberAccessor(_ => localizer["Bu alana bir sayı girin."]);
+        messages.SetNonPropertyValueMustBeANumberAccessor(() => localizer["Bu alana bir sayı girin."]);
+    });
 
 var supportedCultures = AppCultures.All
     .Select(x => new CultureInfo(x.Code))
@@ -81,6 +102,8 @@ builder.Services
 
 
 var app = builder.Build();
+MYAcademy_AirbnbProject.Localization.AppText.Initialize(
+    app.Services.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizerFactory>());
 using (var scope = app.Services.CreateScope())
 {
     await scope.ServiceProvider.GetRequiredService<MongoIndexInitializer>().EnsureIndexesAsync();

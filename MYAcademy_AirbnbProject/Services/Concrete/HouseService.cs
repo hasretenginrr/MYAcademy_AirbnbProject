@@ -238,7 +238,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                     && await _categoryCollection.Find(x => x.CategoryId == dto.CategoryId).AnyAsync();
 
                 if (!categoryExists)
-                    errors[nameof(IHouseFormDto.CategoryId)] = "Seçilen kategori bulunamadı.";
+                    errors[nameof(IHouseFormDto.CategoryId)] = AppText.Get("Seçilen kategori bulunamadı.");
             }
 
             if (!string.IsNullOrEmpty(dto.DistrictId))
@@ -247,7 +247,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                     && await _districtCollection.Find(x => x.DistrictId == dto.DistrictId).AnyAsync();
 
                 if (!districtExists)
-                    errors[nameof(IHouseFormDto.DistrictId)] = "Seçilen bölge bulunamadı.";
+                    errors[nameof(IHouseFormDto.DistrictId)] = AppText.Get("Seçilen bölge bulunamadı.");
             }
 
             return errors;

@@ -285,4 +285,328 @@
   <data name="Sort_RatingDesc" xml:space="preserve">
     <value>Beste Bewertung</value>
   </data>
+  <data name="Ad en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Der Vorname darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Ad zorunludur." xml:space="preserve">
+    <value>Vorname ist erforderlich.</value>
+  </data>
+  <data name="Adres en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die Adresse darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Adres zorunludur." xml:space="preserve">
+    <value>Adresse ist erforderlich.</value>
+  </data>
+  <data name="Alan {1} ile {2} m² arasında olmalıdır." xml:space="preserve">
+    <value>Die Fläche muss zwischen {1} und {2} m² liegen.</value>
+  </data>
+  <data name="Almanca ad en fazla 50 karakter olabilir." xml:space="preserve">
+    <value>Der deutsche Name darf höchstens 50 Zeichen lang sein.</value>
+  </data>
+  <data name="Almanca ad en fazla 60 karakter olabilir." xml:space="preserve">
+    <value>Der deutsche Name darf höchstens 60 Zeichen lang sein.</value>
+  </data>
+  <data name="Almanca açıklama en fazla 250 karakter olabilir." xml:space="preserve">
+    <value>Die deutsche Beschreibung darf höchstens 250 Zeichen lang sein.</value>
+  </data>
+  <data name="Almanca açıklama en fazla 500 karakter olabilir." xml:space="preserve">
+    <value>Die deutsche Beschreibung darf höchstens 500 Zeichen lang sein.</value>
+  </data>
+  <data name="Almanca açıklama en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die deutsche Beschreibung darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Almanca başlık en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Der deutsche Titel darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Açıklama en fazla 250 karakter olabilir." xml:space="preserve">
+    <value>Die Beschreibung darf höchstens 250 Zeichen lang sein.</value>
+  </data>
+  <data name="Açıklama en fazla 500 karakter olabilir." xml:space="preserve">
+    <value>Die Beschreibung darf höchstens 500 Zeichen lang sein.</value>
+  </data>
+  <data name="Açıklama en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die Beschreibung darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Açıklama zorunludur." xml:space="preserve">
+    <value>Beschreibung ist erforderlich.</value>
+  </data>
+  <data name="Banyo sayısı {1} ile {2} arasında olmalıdır." xml:space="preserve">
+    <value>Die Anzahl der Bäder muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="Başlık en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Der Titel darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Başlık zorunludur." xml:space="preserve">
+    <value>Titel ist erforderlich.</value>
+  </data>
+  <data name="Bölge adı en fazla 60 karakter olabilir." xml:space="preserve">
+    <value>Der Bezirksname darf höchstens 60 Zeichen lang sein.</value>
+  </data>
+  <data name="Bölge adı zorunludur." xml:space="preserve">
+    <value>Bezirksname ist erforderlich.</value>
+  </data>
+  <data name="Bölge seçin." xml:space="preserve">
+    <value>Bezirk auswählen.</value>
+  </data>
+  <data name="E-posta en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die E-Mail darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="E-posta zorunludur." xml:space="preserve">
+    <value>E-Mail ist erforderlich.</value>
+  </data>
+  <data name="Gecelik fiyat {1} ile {2} arasında olmalıdır." xml:space="preserve">
+    <value>Der Preis pro Nacht muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="Geçerli bir e-posta adresi girin." xml:space="preserve">
+    <value>Gib eine gültige E-Mail-Adresse ein.</value>
+  </data>
+  <data name="Geçerli bir görsel adresi girin (http/https)." xml:space="preserve">
+    <value>Gib eine gültige Bild-URL ein (http/https).</value>
+  </data>
+  <data name="Geçerli bir telefon numarası girin." xml:space="preserve">
+    <value>Gib eine gültige Telefonnummer ein.</value>
+  </data>
+  <data name="Giriş tarihi zorunludur." xml:space="preserve">
+    <value>Anreisedatum ist erforderlich.</value>
+  </data>
+  <data name="Görsel adresi en fazla 500 karakter olabilir." xml:space="preserve">
+    <value>Die Bild-URL darf höchstens 500 Zeichen lang sein.</value>
+  </data>
+  <data name="Kapasite {1} ile {2} kişi arasında olmalıdır." xml:space="preserve">
+    <value>Die Kapazität muss zwischen {1} und {2} Gästen liegen.</value>
+  </data>
+  <data name="Kategori adı en fazla 50 karakter olabilir." xml:space="preserve">
+    <value>Der Kategoriename darf höchstens 50 Zeichen lang sein.</value>
+  </data>
+  <data name="Kategori adı zorunludur." xml:space="preserve">
+    <value>Kategoriename ist erforderlich.</value>
+  </data>
+  <data name="Kategori seçin." xml:space="preserve">
+    <value>Kategorie auswählen.</value>
+  </data>
+  <data name="Konaklama seçimi zorunludur." xml:space="preserve">
+    <value>Bitte wähle eine Unterkunft.</value>
+  </data>
+  <data name="Lütfen bir ikon seçin." xml:space="preserve">
+    <value>Bitte wähle ein Symbol.</value>
+  </data>
+  <data name="Misafir sayısı zorunludur." xml:space="preserve">
+    <value>Gästeanzahl ist erforderlich.</value>
+  </data>
+  <data name="Misafir sayısı {1} ile {2} arasında olmalıdır." xml:space="preserve">
+    <value>Die Gästeanzahl muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="Müşteri seçimi zorunludur." xml:space="preserve">
+    <value>Bitte wähle einen Kunden.</value>
+  </data>
+  <data name="Olanak adı en fazla 60 karakter olabilir." xml:space="preserve">
+    <value>Der Ausstattungsname darf höchstens 60 Zeichen lang sein.</value>
+  </data>
+  <data name="Olanak adı zorunludur." xml:space="preserve">
+    <value>Ausstattungsname ist erforderlich.</value>
+  </data>
+  <data name="Simge en fazla 10 karakter olabilir." xml:space="preserve">
+    <value>Das Symbol darf höchstens 10 Zeichen lang sein.</value>
+  </data>
+  <data name="Soyad en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Der Nachname darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Soyad zorunludur." xml:space="preserve">
+    <value>Nachname ist erforderlich.</value>
+  </data>
+  <data name="Telefon en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die Telefonnummer darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Yatak odası sayısı {1} ile {2} arasında olmalıdır." xml:space="preserve">
+    <value>Die Anzahl der Schlafzimmer muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="Yatak sayısı {1} ile {2} arasında olmalıdır." xml:space="preserve">
+    <value>Die Anzahl der Betten muss zwischen {1} und {2} liegen.</value>
+  </data>
+  <data name="Çıkış tarihi zorunludur." xml:space="preserve">
+    <value>Abreisedatum ist erforderlich.</value>
+  </data>
+  <data name="Ülke en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Das Land darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Ülke zorunludur." xml:space="preserve">
+    <value>Land ist erforderlich.</value>
+  </data>
+  <data name="İngilizce ad en fazla 50 karakter olabilir." xml:space="preserve">
+    <value>Der englische Name darf höchstens 50 Zeichen lang sein.</value>
+  </data>
+  <data name="İngilizce ad en fazla 60 karakter olabilir." xml:space="preserve">
+    <value>Der englische Name darf höchstens 60 Zeichen lang sein.</value>
+  </data>
+  <data name="İngilizce açıklama en fazla 250 karakter olabilir." xml:space="preserve">
+    <value>Die englische Beschreibung darf höchstens 250 Zeichen lang sein.</value>
+  </data>
+  <data name="İngilizce açıklama en fazla 500 karakter olabilir." xml:space="preserve">
+    <value>Die englische Beschreibung darf höchstens 500 Zeichen lang sein.</value>
+  </data>
+  <data name="İngilizce açıklama en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Die englische Beschreibung darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="İngilizce başlık en fazla {1} karakter olabilir." xml:space="preserve">
+    <value>Der englische Titel darf höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Bu alan zorunludur." xml:space="preserve">
+    <value>Dieses Feld ist erforderlich.</value>
+  </data>
+  <data name="&quot;{0}&quot; geçerli bir değer değil." xml:space="preserve">
+    <value>"{0}" ist kein gültiger Wert.</value>
+  </data>
+  <data name="Girilen değer geçerli değil." xml:space="preserve">
+    <value>Der eingegebene Wert ist ungültig.</value>
+  </data>
+  <data name="Bu alana bir sayı girin." xml:space="preserve">
+    <value>Gib in dieses Feld eine Zahl ein.</value>
+  </data>
+  <data name="Beklemede" xml:space="preserve">
+    <value>Ausstehend</value>
+  </data>
+  <data name="Onaylandı" xml:space="preserve">
+    <value>Bestätigt</value>
+  </data>
+  <data name="Tamamlandı" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="İptal edildi" xml:space="preserve">
+    <value>Storniert</value>
+  </data>
+  <data name="Onayla" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Tamamla" xml:space="preserve">
+    <value>Abschließen</value>
+  </data>
+  <data name="İptal Et" xml:space="preserve">
+    <value>Stornieren</value>
+  </data>
+  <data name="Ödenmedi" xml:space="preserve">
+    <value>Unbezahlt</value>
+  </data>
+  <data name="Ödendi" xml:space="preserve">
+    <value>Bezahlt</value>
+  </data>
+  <data name="İade edildi" xml:space="preserve">
+    <value>Erstattet</value>
+  </data>
+  <data name="Ödendi İşaretle" xml:space="preserve">
+    <value>Als bezahlt markieren</value>
+  </data>
+  <data name="İade Et" xml:space="preserve">
+    <value>Erstatten</value>
+  </data>
+  <data name="Yayında" xml:space="preserve">
+    <value>Veröffentlicht</value>
+  </data>
+  <data name="Gizli" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="Gizle" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="Genel olarak olumlu" xml:space="preserve">
+    <value>Überwiegend positiv</value>
+  </data>
+  <data name="Karışık" xml:space="preserve">
+    <value>Gemischt</value>
+  </data>
+  <data name="Genel olarak olumsuz" xml:space="preserve">
+    <value>Überwiegend negativ</value>
+  </data>
+  <data name="Düzenli" xml:space="preserve">
+    <value>Stammkunde</value>
+  </data>
+  <data name="Yeni" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Seçilen kategori bulunamadı." xml:space="preserve">
+    <value>Die gewählte Kategorie wurde nicht gefunden.</value>
+  </data>
+  <data name="Seçilen bölge bulunamadı." xml:space="preserve">
+    <value>Der gewählte Bezirk wurde nicht gefunden.</value>
+  </data>
+  <data name="Seçilen konaklama bulunamadı veya yayında değil." xml:space="preserve">
+    <value>Die gewählte Unterkunft wurde nicht gefunden oder ist nicht veröffentlicht.</value>
+  </data>
+  <data name="Seçilen müşteri bulunamadı." xml:space="preserve">
+    <value>Der gewählte Kunde wurde nicht gefunden.</value>
+  </data>
+  <data name="Pasif müşteri için rezervasyon oluşturulamaz." xml:space="preserve">
+    <value>Für inaktive Kunden kann keine Buchung erstellt werden.</value>
+  </data>
+  <data name="Tamamlanmış veya iptal edilmiş rezervasyon düzenlenemez." xml:space="preserve">
+    <value>Abgeschlossene oder stornierte Buchungen können nicht bearbeitet werden.</value>
+  </data>
+  <data name="Rezervasyonun konaklaması silinmiş; düzenleme yapılamaz." xml:space="preserve">
+    <value>Die Unterkunft dieser Buchung wurde gelöscht; sie kann nicht bearbeitet werden.</value>
+  </data>
+  <data name="Çıkış tarihi gelmeden rezervasyon tamamlanamaz." xml:space="preserve">
+    <value>Eine Buchung kann nicht vor dem Abreisedatum abgeschlossen werden.</value>
+  </data>
+  <data name="Giriş tarihi geçmiş bir tarih olamaz." xml:space="preserve">
+    <value>Das Anreisedatum darf nicht in der Vergangenheit liegen.</value>
+  </data>
+  <data name="Çıkış tarihi giriş tarihinden sonra olmalıdır." xml:space="preserve">
+    <value>Das Abreisedatum muss nach dem Anreisedatum liegen.</value>
+  </data>
+  <data name="Bu tarihlerde konaklama dolu." xml:space="preserve">
+    <value>Die Unterkunft ist an diesen Tagen belegt.</value>
+  </data>
+  <data name="Rezervasyon bulunamadı." xml:space="preserve">
+    <value>Buchung nicht gefunden.</value>
+  </data>
+  <data name="Bu konaklama en fazla {0} misafir alabilir." xml:space="preserve">
+    <value>Diese Unterkunft bietet Platz für höchstens {0} Gäste.</value>
+  </data>
+  <data name="&quot;{0}&quot; durumundaki rezervasyon &quot;{1}&quot; yapılamaz." xml:space="preserve">
+    <value>Eine Buchung im Status "{0}" kann nicht auf "{1}" gesetzt werden.</value>
+  </data>
+  <data name="Ödeme durumu &quot;{0}&quot; iken &quot;{1}&quot; yapılamaz." xml:space="preserve">
+    <value>Der Zahlungsstatus kann nicht von "{0}" auf "{1}" geändert werden.</value>
+  </data>
+  <data name="Değerlendirme bulunamadı." xml:space="preserve">
+    <value>Bewertung nicht gefunden.</value>
+  </data>
+  <data name="&quot;{0}&quot; durumundaki değerlendirme &quot;{1}&quot; yapılamaz." xml:space="preserve">
+    <value>Eine Bewertung im Status "{0}" kann nicht auf "{1}" gesetzt werden.</value>
+  </data>
+  <data name="Kullanıcı adı veya şifre hatalı." xml:space="preserve">
+    <value>Benutzername oder Passwort ist falsch.</value>
+  </data>
+  <data name="En az bir görsel URL&#x27;si girin." xml:space="preserve">
+    <value>Gib mindestens eine Bild-URL ein.</value>
+  </data>
+  <data name="En fazla {0} görsel eklenebilir." xml:space="preserve">
+    <value>Es können höchstens {0} Bilder hinzugefügt werden.</value>
+  </data>
+  <data name="Geçersiz görsel adresi: {0}" xml:space="preserve">
+    <value>Ungültige Bild-URL: {0}</value>
+  </data>
+  <data name="Analiz için en az {0} yorum gerekli." xml:space="preserve">
+    <value>Für die Analyse sind mindestens {0} Bewertungen nötig.</value>
+  </data>
+  <data name="İsteğinizi en fazla {0} karakterle yazın." xml:space="preserve">
+    <value>Schreibe deine Anfrage mit höchstens {0} Zeichen.</value>
+  </data>
+  <data name="AI özelliği yapılandırılmamış (Gemini API anahtarı bulunamadı)." xml:space="preserve">
+    <value>KI ist nicht konfiguriert (Gemini-API-Schlüssel fehlt).</value>
+  </data>
+  <data name="AI ayarları geçersiz (API anahtarı veya model adı). Uygulama ayarlarını kontrol edin." xml:space="preserve">
+    <value>KI-Einstellungen sind ungültig (API-Schlüssel oder Modellname). Prüfe die App-Einstellungen.</value>
+  </data>
+  <data name="AI kullanım kotası şu an dolu. Birkaç dakika sonra tekrar deneyin." xml:space="preserve">
+    <value>Das KI-Kontingent ist derzeit erschöpft. Versuche es in ein paar Minuten erneut.</value>
+  </data>
+  <data name="AI zamanında cevap vermedi. Lütfen tekrar deneyin." xml:space="preserve">
+    <value>Die KI hat nicht rechtzeitig geantwortet. Bitte versuche es erneut.</value>
+  </data>
+  <data name="AI servisine şu an ulaşılamıyor. Diğer işlemleriniz etkilenmez." xml:space="preserve">
+    <value>Der KI-Dienst ist gerade nicht erreichbar. Deine anderen Vorgänge sind nicht betroffen.</value>
+  </data>
+  <data name="AI beklenmeyen bir cevap döndürdü. Lütfen tekrar deneyin." xml:space="preserve">
+    <value>Die KI hat eine unerwartete Antwort geliefert. Bitte versuche es erneut.</value>
+  </data>
 </root>

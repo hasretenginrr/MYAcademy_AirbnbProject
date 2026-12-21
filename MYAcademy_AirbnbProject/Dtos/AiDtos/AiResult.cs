@@ -1,10 +1,13 @@
+using MYAcademy_AirbnbProject.Localization;
+
 namespace MYAcademy_AirbnbProject.Dtos.AiDtos
 {
     public sealed record AiResult<T>(bool Success, T? Value, string? ErrorMessage)
     {
         public static AiResult<T> Ok(T value) => new(true, value, null);
 
-        public static AiResult<T> Fail(string message) => new(false, default, message);
+        // Mesaj isteğin seçili diline çevrilir (AiErrors sabitleri Türkçe anahtardır)
+        public static AiResult<T> Fail(string message) => new(false, default, AppText.Get(message));
     }
 
     public static class AiErrors

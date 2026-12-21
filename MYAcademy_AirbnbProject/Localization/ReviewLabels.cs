@@ -6,16 +6,16 @@ namespace MYAcademy_AirbnbProject.Localization
     {
         public static string Status(ReviewStatus status) => status switch
         {
-            ReviewStatus.Pending => "Beklemede",
-            ReviewStatus.Approved => "Yayında",
-            ReviewStatus.Hidden => "Gizli",
+            ReviewStatus.Pending => AppText.Get("Beklemede"),
+            ReviewStatus.Approved => AppText.Get("Yayında"),
+            ReviewStatus.Hidden => AppText.Get("Gizli"),
             _ => status.ToString()
         };
 
         public static string StatusAction(ReviewStatus status) => status switch
         {
-            ReviewStatus.Approved => "Onayla",
-            ReviewStatus.Hidden => "Gizle",
+            ReviewStatus.Approved => AppText.Get("Onayla"),
+            ReviewStatus.Hidden => AppText.Get("Gizle"),
             _ => status.ToString()
         };
 
@@ -28,9 +28,9 @@ namespace MYAcademy_AirbnbProject.Localization
 
         public static string Sentiment(ReviewSentiment sentiment) => sentiment switch
         {
-            ReviewSentiment.Positive => "Genel olarak olumlu",
-            ReviewSentiment.Mixed => "Karışık",
-            ReviewSentiment.Negative => "Genel olarak olumsuz",
+            ReviewSentiment.Positive => AppText.Get("Genel olarak olumlu"),
+            ReviewSentiment.Mixed => AppText.Get("Karışık"),
+            ReviewSentiment.Negative => AppText.Get("Genel olarak olumsuz"),
             _ => sentiment.ToString()
         };
 

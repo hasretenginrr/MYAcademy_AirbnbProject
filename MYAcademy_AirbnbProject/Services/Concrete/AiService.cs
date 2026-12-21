@@ -5,6 +5,7 @@ using MYAcademy_AirbnbProject.Dtos.AiDtos;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Enums;
+using MYAcademy_AirbnbProject.Localization;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
 namespace MYAcademy_AirbnbProject.Services.Concrete
@@ -113,7 +114,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
                 .ToListAsync(cancellationToken);
 
             if (reviews.Count < ReviewAnalysisDto.MinReviews)
-                return AiResult<ReviewAnalysisDto>.Fail($"Analiz için en az {ReviewAnalysisDto.MinReviews} yorum gerekli.");
+                return AiResult<ReviewAnalysisDto>.Fail(AppText.Get("Analiz için en az {0} yorum gerekli.", ReviewAnalysisDto.MinReviews));
 
             var lines = reviews.Select((x, i) => $"[{i + 1}] Puan: {x.Rating}/5 | {Shorten(PersonalDataMasker.Mask(x.Comment))}");
 
@@ -140,7 +141,7 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         public async Task<AiResult<StayRequestDto>> ParseStayRequestAsync(string? request, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(request) || request.Length > MaxRequestLength)
-                return AiResult<StayRequestDto>.Fail($"İsteğinizi en fazla {MaxRequestLength} karakterle yazın.");
+                return AiResult<StayRequestDto>.Fail(AppText.Get("İsteğinizi en fazla {0} karakterle yazın.", MaxRequestLength));
 
             if (!_geminiClient.IsConfigured)
                 return AiResult<StayRequestDto>.Fail(AiErrors.NotConfigured);
